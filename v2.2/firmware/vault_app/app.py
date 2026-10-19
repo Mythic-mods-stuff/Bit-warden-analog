@@ -1,0 +1,569 @@
+import gc
+import time
+from vault_app import crypto
+from vault_app.auth import Attempts
+from vault_app.companion import StatusProtocol
+from vault_app.hid import Sender, plan_output
+from vault_app.input import Input
+from vault_app.maintenance import MaintenanceConfig
+from vault_app.pairing import Pairing
+from vault_app.reset import Reset
+from vault_app.screens import Editor, Menu
+from vault_app.settings import AUTOLOCK, DEFAULT_SETTINGS, MAX_ENTRIES, MIN_PIN, MAX_PIN, VERSION
+from vault_app.storage import Store
+
+
+class App:
+    def __init__(self, hardware):
+        self.hw = hardware
+        self.input = Input(hardware.encoder, hardware.button, time.monotonic(),
+                           getattr(hardware, "encoder_counts_per_step", 1))
+        self.reset = Reset(hardware)
+        self.attempts = Attempts()
+        self.maintenance = MaintenanceConfig()
+        self.store = Store()
+        self.sender = None
+        self.pairing = Pairing()
+        self.companion = None
+        self.remote_armed = False
+        self.remote_choice = False
+        self.state = "boot"
+        self.screen = None
+        self.selections = {}
+        self.entries = []
+        self.keys = None
+        self.material = None
+        self.settings = dict(DEFAULT_SETTINGS)
+        self.unlocked = False
+        self.last_activity = time.monotonic()
+        self.delay_until = 0
+        self.pending_pin = ""
+        self.import_entries = None
+        self.draft = None
+        self.entry_index = None
+        self.editing = False
+        self.recovery = False
+        self.usb_was_connected = hardware.usb_connected()
+
+    def menu(self, state, title, items):
+        self.state = state
+        self.screen = Menu(title, items, self.selections.get(state, 0))
+        self.input.reset()
+
+    def notice(self, title, second, third="", target="boot"):
+        self.state = "notice"
+        self.screen = None
+        self.notice_lines = [title, second, third, "Click to continue"]
+        self.notice_return = target
+
+    def clear_session(self):
+        if self.companion is not None:
+            self.companion.cancel()
+        self.unlocked = False
+        self.keys = None
+        self.material = None
+        self.entries = []
+        self.draft = None
+        self.pending_pin = ""
+        self.import_entries = None
+        self.screen = None
+        self.selections = {}
+        self.entry_index = None
+        self.recovery = False
+        if self.sender is not None:
+            try:
+                self.sender.cancel()
+            except Exception:
+                pass
+        gc.collect()
+
+    def lock(self):
+        self.clear_session()
+        self.route("locked")
+
+    def initialize(self):
+        self.clear_session()
+        self.store = Store()
+        pending = self.reset.pending()
+        try:
+            self.hw.connect_sd()
+        except Exception:
+            if pending and self.hw.sd is not None:
+                self.route("reset_warning")
+            else:
+                self.notice("SD not ready", "Check card and wires", "Unplug and retry")
+            return
+        if pending:
+            self.route("reset_warning")
+            return
+        self.delay_until = time.monotonic() + self.attempts.delay()
+        status = self.store.status()
+        if status == "new":
+            self.menu("welcome", "New vault", [("Create new PIN", "setup"), ("Device information", "info")])
+        elif status == "legacy":
+            self.menu("legacy", "v1.1 vault found", [("Import into v2", "import"), ("Device information", "info")])
+        elif status == "incomplete":
+            self.notice("Vault files missing", "Keep the SD files", "Restore from backup")
+        else:
+            self.route("locked")
+
+    def route(self, state):
+        if state == "boot":
+            self.initialize()
+        elif state == "locked":
+            self.menu("locked", "Vault locked", [("Unlock", "unlock"), ("Device information", "info")])
+        elif state == "main":
+            self.menu("main", "Vault unlocked", [("Credentials", "accounts"), ("Add credential", "add"),
+                                                  ("Settings", "settings"), ("Lock", "lock")])
+        elif state == "accounts":
+            if not self.entries:
+                self.notice("No credentials", "Use Add credential", target="main")
+            else:
+                self.order = sorted(range(len(self.entries)), key=lambda i: self.entries[i]["site"].lower())
+                self.menu("accounts", "Credentials", [(self.entries[i]["site"], "entry:" + str(i)) for i in self.order] + [("Back", "main")])
+        elif state == "detail":
+            entry = self.entries[self.entry_index]
+            self.menu("detail", entry["site"], [("Type username", "type:username"), ("Type password", "type:password"),
+                                               ("Type both + Enter", "type:both"), ("View username", "metadata"),
+                                               ("Edit", "edit"), ("Delete", "delete"), ("Back", "accounts")])
+        elif state == "settings":
+            self.menu("settings", "Settings", [("Auto-lock", "timeout"), ("Keyboard: " + self.settings["keyboard_layout"], "layout"),
+                                                ("SD in maint.: " + ("On" if self.maintenance.enabled() else "Off"), "maintenance_sd"),
+                                                ("Companion PC", "companion_settings"), ("Device information", "info"),
+                                                ("Factory reset", "reset_warning"), ("Back", "main")])
+        elif state == "companion_settings":
+            paired = self.pairing.read() is not None
+            items = [("Forget paired PC", "forget_pc")] if paired else [("Pair computer", "pair_pc")]
+            self.menu("companion_settings", "PC: " + ("Paired" if paired else "Not paired"), items + [("Back", "settings")])
+        elif state == "timeout":
+            items = [("Off" if seconds == 0 else str(seconds) + " seconds", "seconds:" + str(seconds)) for seconds in AUTOLOCK]
+            self.menu("timeout", "Auto-lock", items + [("Back", "settings")])
+        elif state == "layout":
+            self.menu("layout", "Host keyboard layout", [("US", "layout:US"), ("German ISO", "layout:DE"), ("Back", "settings")])
+        elif state == "info":
+            target = "settings" if self.unlocked else "boot"
+            self.notice("Pico vault " + VERSION, "RP2040 / LCD 20x4", "USB companion v0.2", target)
+        elif state == "setup":
+            self.pending_pin = ""
+            self.state = "new_pin"
+            self.screen = Editor("Create PIN (6-10)", limit=MAX_PIN, minimum=MIN_PIN, secret=True, pin=True)
+        elif state in ("unlock", "import"):
+            if time.monotonic() < self.delay_until:
+                self.state = "delay"
+                self.delay_return = state
+                self.screen = None
+            else:
+                self.state = "import_pin" if state == "import" else "unlock_pin"
+                self.screen = Editor("Old PIN" if state == "import" else "Unlock PIN", limit=MAX_PIN, minimum=1, secret=True, pin=True)
+        elif state == "recovery":
+            self.menu("recovery", "Vault needs recovery", [("Cancel", "boot"), ("Recover saved copy", "recover")])
+        elif state == "reset_warning":
+            self.menu("reset_warning", "ERASE ENTIRE SD CARD", [("Cancel", "reset_cancel"), ("Erase ALL files", "reset_hold")])
+            self.screen.selected = 0
+        elif state == "reset_hold":
+            self.state = "reset_hold"
+            self.screen = None
+        else:
+            raise ValueError("SCREEN")
+
+    def save_payload(self, entries=None, settings=None):
+        payload = {"entries": self.entries if entries is None else entries,
+                   "settings": self.settings if settings is None else settings}
+        self.store.save(payload, self.material, self.keys)
+        self.entries = payload["entries"]
+        self.settings = payload["settings"]
+        self.last_activity = time.monotonic()
+
+    def start_edit(self, editing):
+        if not editing and len(self.entries) >= MAX_ENTRIES:
+            self.notice("Vault full", "Limit: 24 entries", target="main")
+            return
+        self.editing = editing
+        self.draft = dict(self.entries[self.entry_index]) if editing else {"site": "", "username": "", "password": ""}
+        self.field_index = 0
+        self.edit_field()
+
+    def edit_field(self):
+        field = ("site", "username", "password")[self.field_index]
+        self.state = "edit_field"
+        self.screen = Editor({"site": "Account/site", "username": "Username", "password": "Password"}[field],
+                             value=self.draft[field], limit=32 if field == "site" else 64,
+                             minimum=0 if field == "username" else 1, secret=field == "password",
+                             allow_random=field in ("username", "password"), layout=self.settings["keyboard_layout"])
+
+    def failed_pin(self, target):
+        self.delay_until = time.monotonic() + self.attempts.failed()
+        self.pending_pin = ""
+        self.import_entries = None
+        self.notice("Wrong PIN", "Wait before retry", target=target)
+
+    def editor_done(self):
+        value = self.screen.value
+        self.screen.value = ""
+        self.screen = None
+        if self.state == "new_pin":
+            self.pending_pin = value
+            self.state = "confirm_pin"
+            self.screen = Editor("Confirm new PIN", limit=MAX_PIN, minimum=MIN_PIN, secret=True, pin=True)
+        elif self.state == "confirm_pin":
+            first, self.pending_pin = self.pending_pin, ""
+            if value != first:
+                self.notice("PIN mismatch", "Enter a new PIN", target="setup")
+                return
+            self.hw.display.show(["Creating vault", "Encryption on Pico", "Please wait", ""])
+            material, keys = crypto.new_material(value)
+            entries = self.import_entries if self.import_entries is not None else []
+            payload = {"entries": entries, "settings": dict(DEFAULT_SETTINGS)}
+            self.store.save(payload, material, keys)
+            self.attempts.clear()
+            imported = self.import_entries is not None
+            self.clear_session()
+            self.notice("Vault created", "Unlock with new PIN", "v1.1 files retained" if imported else "", "locked")
+        elif self.state == "import_pin":
+            self.hw.display.show(["Checking old vault", "Read-only import", "Please wait", ""])
+            try:
+                entries = self.store.legacy(value)
+            except crypto.WrongPIN:
+                self.failed_pin("import")
+                return
+            self.import_entries = entries
+            self.route("setup")
+        elif self.state == "unlock_pin":
+            self.hw.display.show(["Unlocking", "Checking integrity", "Please wait", ""])
+            try:
+                payload, material, keys = self.store.open(value, self.recovery)
+            except crypto.WrongPIN:
+                self.failed_pin("unlock")
+                return
+            except Exception:
+                self.recovery = False
+                self.route("recovery")
+                return
+            self.attempts.clear()
+            if self.recovery:
+                self.store.save(payload, material, keys)
+            self.entries, self.settings = payload["entries"], payload["settings"]
+            self.material, self.keys = material, keys
+            self.recovery = False
+            self.unlocked = True
+            self.last_activity = time.monotonic()
+            self.route("main")
+        elif self.state == "edit_field":
+            field = ("site", "username", "password")[self.field_index]
+            if field == "site" and not value.strip():
+                self.edit_field()
+                self.screen.notice = "Name cannot be blank"
+                return
+            self.draft[field] = value
+            self.field_index += 1
+            if self.field_index < 3:
+                self.edit_field()
+            else:
+                self.menu("save_entry", "Save " + self.draft["site"], [("Save", "save_entry"), ("Cancel", "cancel_edit")])
+
+    def start_typing(self):
+        if not self.hw.usb_connected():
+            self.notice("USB not ready", "Nothing sent", target="detail")
+            return
+        entry = self.entries[self.entry_index]
+        if self.typing_mode in ("username", "both") and not entry["username"]:
+            self.notice("No username saved", "Edit this entry", "Nothing sent", "detail")
+            return
+        if self.typing_mode in ("password", "both") and not entry["password"]:
+            self.notice("No password saved", "Edit this entry", "Nothing sent", "detail")
+            return
+        try:
+            plan = plan_output(entry["username"], entry["password"], self.typing_mode, self.settings["keyboard_layout"])
+        except ValueError as exc:
+            reason = exc.args[0] if exc.args else None
+            if reason == "UNSUPPORTED_CHARACTER":
+                self.notice("Unsupported symbol", "Layout: " + self.settings["keyboard_layout"], "Nothing sent", "detail")
+            elif reason == "LAYOUT":
+                self.notice("Unknown key layout", "Choose US or German", "Nothing sent", "detail")
+            else:
+                self.notice("Cannot type entry", "Check entry fields", "Nothing sent", "detail")
+            return
+        if self.sender is None:
+            self.sender = Sender(self.hw.connect_keyboard())
+        self.sender.start(plan, time.monotonic())
+        self.state = "typing"
+        self.screen = None
+
+    def full_reset(self):
+        if not self.unlocked and not self.reset.pending():
+            raise RuntimeError("RESET_REQUIRES_UNLOCK")
+        self.hw.display.show(["Formatting ENTIRE SD", "Do not remove power", "All files are erased", "Please wait"])
+        self.clear_session()
+        self.reset.begin()
+        self.reset.execute()
+        self.attempts.clear()
+        self.pairing.forget()
+        self.maintenance.save(False)
+        self.reset.finish()
+        self.store = Store()
+        self.settings = dict(DEFAULT_SETTINGS)
+        self.delay_until = 0
+        self.notice("SD reset complete", "Create a new PIN", "All SD files removed", "setup")
+
+    def validate_remote(self, entry):
+        crypto.check_entries([entry])
+        if len(self.entries) >= MAX_ENTRIES:
+            raise ValueError("VAULT_FULL")
+        for existing in self.entries:
+            if existing["site"].lower() == entry["site"].lower() and existing["username"] == entry["username"]:
+                raise ValueError("DUPLICATE")
+        if any(ord(c) > 126 for c in entry["site"]):
+            raise ValueError("UNSUPPORTED_CHARACTER")
+        plan_output(entry["username"], entry["password"], "password", self.settings["keyboard_layout"])
+        if entry["username"]:
+            plan_output(entry["username"], entry["password"], "username", self.settings["keyboard_layout"])
+
+    def save_remote(self, entry):
+        if not self.unlocked or self.state != "remote_confirm":
+            raise ValueError("LOCKED")
+        self.validate_remote(entry)
+        self.save_payload(entries=self.entries + [dict(entry)])
+
+    def remote_save_failed(self):
+        self.clear_session()
+        self.notice("Save not confirmed", "Keep SD files", "Reboot and check")
+
+    def show_remote(self, title, text):
+        self.state = "remote_confirm"
+        self.screen = None
+        self.remote_title = title
+        self.remote_text = text
+        self.remote_choice = False
+        self.remote_armed = False
+        self.input.reset()
+
+    def remote_ended(self):
+        if self.state in ("pair_wait", "remote_confirm"):
+            self.route("main" if self.unlocked else "locked")
+
+    def action(self, action):
+        if action == "back":
+            target = {"locked": "locked", "main": "main", "accounts": "main", "detail": "accounts",
+                      "settings": "main", "timeout": "settings", "layout": "settings", "legacy": "boot",
+                      "welcome": "boot", "recovery": "boot", "reset_warning": "reset_cancel",
+                      "companion_settings": "settings", "forget_confirm": "companion_settings",
+                      "type_confirm": "detail", "delete_confirm": "detail", "save_entry": "cancel_edit"}.get(self.state, "locked")
+            self.action(target)
+        elif action == "lock":
+            self.lock()
+        elif action.startswith("entry:"):
+            self.entry_index = int(action.split(":")[1])
+            self.selections.pop("detail", None)
+            self.route("detail")
+        elif action in ("add", "edit"):
+            self.start_edit(action == "edit")
+        elif action == "cancel_edit":
+            self.draft = None
+            self.route("detail" if self.editing else "main")
+        elif action == "save_entry":
+            entries = list(self.entries)
+            if self.editing:
+                entries[self.entry_index] = dict(self.draft)
+            else:
+                entries.append(dict(self.draft))
+            self.save_payload(entries=entries)
+            self.draft = None
+            self.notice("Entry saved", "SD write verified", target="accounts")
+        elif action == "delete":
+            self.menu("delete_confirm", "Delete credential?", [("Cancel", "detail"), ("Delete", "delete_now")])
+            self.screen.selected = 0
+        elif action == "delete_now":
+            entries = list(self.entries)
+            entries.pop(self.entry_index)
+            self.save_payload(entries=entries)
+            self.notice("Entry deleted", "SD write verified", target="accounts")
+        elif action == "metadata":
+            entry = self.entries[self.entry_index]
+            self.notice(entry["site"], entry["username"] or "No username", "Password hidden", "detail")
+        elif action.startswith("type:"):
+            self.typing_mode = action.split(":")[1]
+            self.menu("type_confirm", self.typing_mode + " + Enter?", [("Cancel", "detail"), ("Send to focused app", "send")])
+            self.screen.selected = 0
+        elif action == "send":
+            self.start_typing()
+        elif action == "pair_pc":
+            if not self.unlocked or self.companion is None or self.pairing.read() is not None:
+                return
+            self.companion.open_pairing()
+            self.state = "pair_wait"
+            self.screen = None
+        elif action == "forget_pc":
+            self.menu("forget_confirm", "Forget paired PC?", [("Cancel", "companion_settings"), ("Forget", "forget_pc_now")])
+            self.screen.selected = 0
+        elif action == "forget_pc_now":
+            if not self.unlocked:
+                self.lock()
+                return
+            if self.companion is not None:
+                self.companion.cancel()
+            self.pairing.forget()
+            self.notice("Computer forgotten", "Pair again to save", target="settings")
+        elif action == "maintenance_sd":
+            if not self.unlocked:
+                self.lock()
+                return
+            enabled = not self.maintenance.enabled()
+            try:
+                self.maintenance.save(enabled)
+            except Exception:
+                self.notice("Setting not saved", "Check Pico storage", "Retry in Settings", "settings")
+                return
+            self.notice("SD access: " + ("On" if enabled else "Off"), "In maintenance only",
+                        "PC can edit SD files" if enabled else "Pico files only", "settings")
+        elif action.startswith("seconds:"):
+            settings = dict(self.settings)
+            settings["auto_lock_seconds"] = int(action.split(":")[1])
+            self.save_payload(settings=settings)
+            seconds = settings["auto_lock_seconds"]
+            self.notice("Auto-lock saved", str(seconds) + " seconds" if seconds else "Off", target="settings")
+        elif action.startswith("layout:"):
+            settings = dict(self.settings)
+            settings["keyboard_layout"] = action.split(":")[1]
+            self.save_payload(settings=settings)
+            self.notice("Layout saved", settings["keyboard_layout"], "Test in scratch app", "settings")
+        elif action == "recover":
+            self.recovery = True
+            self.route("unlock")
+        elif action == "reset_cancel":
+            if self.reset.pending():
+                self.notice("Reset unfinished", "Vault stays locked", "Reboot to retry")
+            else:
+                self.route("settings")
+        else:
+            self.route(action)
+
+    def tick(self, now, movement, event):
+        connected = self.hw.usb_connected()
+        sensitive_import = self.import_entries is not None
+        if self.usb_was_connected and not connected and (self.unlocked or sensitive_import):
+            if sensitive_import:
+                self.clear_session()
+                self.route("boot")
+            else:
+                self.lock()
+            self.usb_was_connected = connected
+            return
+        self.usb_was_connected = connected
+        if self.unlocked or sensitive_import:
+            timeout = self.settings["auto_lock_seconds"]
+            if timeout and now - self.last_activity >= timeout:
+                if sensitive_import:
+                    self.clear_session()
+                    self.route("boot")
+                else:
+                    self.lock()
+                return
+        if movement or event or self.input.held_seconds(now):
+            self.last_activity = now
+        if self.state == "pair_wait":
+            if event in ("click", "hold"):
+                self.companion.cancel()
+                self.route("companion_settings")
+        elif self.state == "remote_confirm":
+            if not self.remote_armed:
+                if not self.input.pressed and not self.input.raw and event is None:
+                    self.remote_armed = True
+                return
+            if movement:
+                self.remote_choice = not self.remote_choice
+            if event in ("click", "hold"):
+                self.companion.decide(self.remote_choice and event == "click")
+                if self.state == "remote_confirm":
+                    item = self.companion.pending
+                    result = item["state"] if item else "cancelled"
+                    self.notice({"saved": "Entry saved", "paired": "Computer paired", "rejected": "Request rejected"}.get(result, "Not completed"),
+                                "SD write verified" if result == "saved" else "Return to app", target="main")
+        elif self.state == "notice":
+            if event in ("click", "hold"):
+                self.route(self.notice_return)
+        elif self.state == "delay":
+            if now >= self.delay_until:
+                self.route(self.delay_return)
+            elif event == "hold":
+                self.route("boot")
+        elif self.state == "typing":
+            if movement or event == "hold":
+                self.sender.cancel()
+                self.notice("Typing stopped", "Some text may remain", target="detail")
+            elif not connected:
+                self.lock()
+            elif self.sender.tick(now):
+                self.notice("Sent + Enter", "Check target app", target="detail")
+        elif self.state == "reset_hold":
+            if movement:
+                self.action("reset_cancel")
+            elif self.input.held_seconds(now) >= 3:
+                self.full_reset()
+            elif event == "click":
+                self.action("reset_cancel")
+        elif isinstance(self.screen, Editor):
+            result = self.screen.handle(movement, event)
+            if result == "done":
+                self.editor_done()
+                self.input.reset()
+            elif result == "cancel":
+                state = self.state
+                self.pending_pin = ""
+                self.import_entries = None
+                if state == "edit_field":
+                    self.action("cancel_edit")
+                else:
+                    self.recovery = False
+                    self.route("boot")
+        elif isinstance(self.screen, Menu):
+            action = self.screen.handle(movement, event)
+            self.selections[self.state] = self.screen.selected
+            if action:
+                self.action(action)
+
+    def render(self, now):
+        if self.screen is not None:
+            lines = self.screen.lines()
+        elif self.state == "pair_wait":
+            lines = ["Pair computer (60s)", "Click Pair in app", "Compare both codes", "Click to cancel"]
+        elif self.state == "remote_confirm":
+            lines = [self.remote_title, self.remote_text[:20], self.remote_text[20:40],
+                     " Reject   >Approve" if self.remote_choice else ">Reject    Approve"]
+        elif self.state == "notice":
+            lines = self.notice_lines
+        elif self.state == "delay":
+            lines = ["Please wait", str(max(0, int(self.delay_until - now) + 1)) + " seconds", "PIN still required", "Hold to cancel"]
+        elif self.state == "typing":
+            lines = ["Typing + Enter", "To focused app", "Hold to stop", "Check target app"]
+        elif self.state == "reset_hold":
+            seconds = int(self.input.held_seconds(now))
+            lines = ["ERASE ENTIRE SD CARD", "Deletes ALL SD files", "Hold 3 seconds: " + str(seconds), "Turn to cancel"]
+        else:
+            lines = ["Starting vault", "", "", ""]
+        self.hw.display.show(lines)
+
+    def run(self):
+        companion = StatusProtocol.for_usb(VERSION, self)
+        self.companion = companion
+        try:
+            self.initialize()
+        except Exception:
+            self.notice("Cannot open vault", "Check SD files", "Reboot to retry")
+        while True:
+            now = time.monotonic()
+            movement, event = self.input.poll(now)
+            try:
+                self.tick(now, movement, event)
+            except Exception:
+                failed_state = self.state
+                self.clear_session()
+                if self.reset.pending():
+                    self.notice("Reset unfinished", "Vault stays locked", "Reboot to retry")
+                elif failed_state == "typing":
+                    self.notice("USB send failed", "Some text may remain", "Vault locked", "locked")
+                else:
+                    saving = failed_state in ("save_entry", "delete_confirm", "timeout", "layout", "confirm_pin")
+                    self.notice("Save not confirmed" if saving else "Action failed", "Check SD and storage", "Reboot to retry")
+            companion.poll(time.monotonic(), self.unlocked)
+            self.render(time.monotonic())
+            time.sleep(0.01)
