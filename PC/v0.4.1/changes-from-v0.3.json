@@ -1,0 +1,133 @@
+{
+  "previous": "companion-app-v0.3",
+  "version": "0.3.1",
+  "firmware_unchanged": "v2.3",
+  "files": [
+    {
+      "path": ".gitignore",
+      "status": "unchanged",
+      "sha256": "c545a5781156126a98fb619a31df1572faf6395361b1b617b926acb5b9076563",
+      "previous_sha256": "c545a5781156126a98fb619a31df1572faf6395361b1b617b926acb5b9076563"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "status": "modified",
+      "sha256": "ff901aba7bc116cf65ae7c955b5ce60ebc9f93b1bd224cb688dff227f2b967a6",
+      "previous_sha256": "9146fe1b7e92b24dcf5971934f93b4c7910adbfb2946509e1a45e6c7829df8ec"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "sha256": "9346e247af76c7310a55aa0dd1ef1bae91310c517e07075c3c9386d6c5716f70",
+      "previous_sha256": "a95887e45d88d375257535dcacab2ceaecc50a94b2c89e62e21b2d1e61840219"
+    },
+    {
+      "path": "changes-from-v0.1.json",
+      "status": "unchanged",
+      "sha256": "0161387e193f47ae3fcfe321df010f7596a00ef980734bec2e97b702fd6430fa",
+      "previous_sha256": "0161387e193f47ae3fcfe321df010f7596a00ef980734bec2e97b702fd6430fa"
+    },
+    {
+      "path": "changes-from-v0.2.json",
+      "status": "unchanged",
+      "sha256": "3cfe27e9912664bb1c621328fb2e0d13ea22b3e939c2a9982a2ef467088e514f",
+      "previous_sha256": "3cfe27e9912664bb1c621328fb2e0d13ea22b3e939c2a9982a2ef467088e514f"
+    },
+    {
+      "path": "requirements.txt",
+      "status": "unchanged",
+      "sha256": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9",
+      "previous_sha256": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9"
+    },
+    {
+      "path": "run.sh",
+      "status": "unchanged",
+      "sha256": "5b7e0769e287465033557d64f683e386cc22defbf01e49372fdd779f2ee63ae4",
+      "previous_sha256": "5b7e0769e287465033557d64f683e386cc22defbf01e49372fdd779f2ee63ae4"
+    },
+    {
+      "path": "tests/test_busy_unlock.py",
+      "status": "new",
+      "sha256": "757e8850e5bd0c2bd6f13f621bd761d054c0a10ee3638098902a6c8ec488bddb",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/test_editing.py",
+      "status": "unchanged",
+      "sha256": "3c0bc01019b60c89beea22e08bb4a914cbe29b10f5abca5d28490856e66e82b2",
+      "previous_sha256": "3c0bc01019b60c89beea22e08bb4a914cbe29b10f5abca5d28490856e66e82b2"
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "status": "modified",
+      "sha256": "2ff6ca5a16f6a65cdfbcbc32b7276c945d9fdf7f6ecede183a36bdc6a4173395",
+      "previous_sha256": "8169d2fd955af067c709893ab8a11d1d042d3d2967417a41ea7e5bf1e93226fc"
+    },
+    {
+      "path": "tests/test_saving.py",
+      "status": "unchanged",
+      "sha256": "6336972816a59f34a3fa831429e147c43b4a2c12a5690df686ba273dbb32e8b9",
+      "previous_sha256": "6336972816a59f34a3fa831429e147c43b4a2c12a5690df686ba273dbb32e8b9"
+    },
+    {
+      "path": "tests/test_ui.py",
+      "status": "unchanged",
+      "sha256": "c2d0a68cc96ecc90c0cd22be95f2f5b75a3cbb7cba0a795386d1dc8e64f77a55",
+      "previous_sha256": "c2d0a68cc96ecc90c0cd22be95f2f5b75a3cbb7cba0a795386d1dc8e64f77a55"
+    },
+    {
+      "path": "update.sh",
+      "status": "unchanged",
+      "sha256": "f66898d418ed80d2961301de1c82a653f52ddd7faf2cf26ab944a5e71736ffb5",
+      "previous_sha256": "f66898d418ed80d2961301de1c82a653f52ddd7faf2cf26ab944a5e71736ffb5"
+    },
+    {
+      "path": "vault_companion/__init__.py",
+      "status": "modified",
+      "sha256": "af8c4016284e7fbd96f530fe969322ea7b564932933f64a5cca3f5cad92345b2",
+      "previous_sha256": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb"
+    },
+    {
+      "path": "vault_companion/__main__.py",
+      "status": "modified",
+      "sha256": "931cf62c2d2722052d30cf390fecffdd8899b6d82b49114aa4c6b7177f60e5fe",
+      "previous_sha256": "73a9788e4e9269fc9d22a42a33e39d551ffca041dd202a9c927ecdfc3b1e3df9"
+    },
+    {
+      "path": "vault_companion/device.py",
+      "status": "modified",
+      "sha256": "d054ac2722a6918b659c86d7634bf2cfdf04e8bb330ebb3d9e0d13ea45f8fde0",
+      "previous_sha256": "853174eaecc49a3bbced12fe65ab0a32b50574a49a8de6096a80aed2b1e54750"
+    },
+    {
+      "path": "vault_companion/generator.py",
+      "status": "unchanged",
+      "sha256": "0a627d8b6fe53599dd4cb1a662063f3a7f17996393cbcba44c9f0f5e6c8021fa",
+      "previous_sha256": "0a627d8b6fe53599dd4cb1a662063f3a7f17996393cbcba44c9f0f5e6c8021fa"
+    },
+    {
+      "path": "vault_companion/outcomes.py",
+      "status": "unchanged",
+      "sha256": "d4587b7a0da366a915e590fecbd8881f3631504f269a33f4f91e142827579296",
+      "previous_sha256": "d4587b7a0da366a915e590fecbd8881f3631504f269a33f4f91e142827579296"
+    },
+    {
+      "path": "vault_companion/pairing.py",
+      "status": "unchanged",
+      "sha256": "b9d3e85de1cbe17025b3de671d9b356c0f49e71647dc35692c389cc4720f0fa1",
+      "previous_sha256": "b9d3e85de1cbe17025b3de671d9b356c0f49e71647dc35692c389cc4720f0fa1"
+    },
+    {
+      "path": "vault_companion/protocol.py",
+      "status": "modified",
+      "sha256": "2b7ef85a616aa33f4b9329236a0e9bed54ab5339789dbd4c396c390e60d1a380",
+      "previous_sha256": "1ad42a14f3d670361dfb6b5836bbaa8d0f985ef0057e1ae17b36ce7a90ff98c3"
+    },
+    {
+      "path": "vault_companion/ui.py",
+      "status": "unchanged",
+      "sha256": "109e6b3cec91e7a319aff41f0a0557e3b853fe43726b1d1cfc7a4c03a1e2a017",
+      "previous_sha256": "109e6b3cec91e7a319aff41f0a0557e3b853fe43726b1d1cfc7a4c03a1e2a017"
+    }
+  ]
+}
