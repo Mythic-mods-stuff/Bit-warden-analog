@@ -1,0 +1,741 @@
+{
+  "previous_release": "Pico/v2.7.1",
+  "release": "Pico/v2.7.2",
+  "layout": "Published Pico/PC layout; necessary relocated paths included in comparison",
+  "excluded": [
+    ".venv/",
+    "__pycache__/",
+    ".pytest_cache/",
+    "*.pyc",
+    "docs/copied-files.json",
+    "docs/changes-from-v2.7.1.json"
+  ],
+  "summary": {
+    "copied": 110,
+    "changed": 10,
+    "added": 0,
+    "removed": 0
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "status": "copied",
+      "previous_sha256": "e20187568344ade613d8e445ac679ad0b5f5fdafe23c87d7682db45b4d03bd5f",
+      "sha256": "e20187568344ade613d8e445ac679ad0b5f5fdafe23c87d7682db45b4d03bd5f"
+    },
+    {
+      "path": "README.md",
+      "status": "changed",
+      "previous_sha256": "0d46376854641cc999b0195ca753e3e0eda675c0cb318545dc81cf3913c02ffb",
+      "sha256": "f8fe9036d61242def736b1e2b22e20bcc26fd630fd1cb693e76ed539b4fb776f"
+    },
+    {
+      "path": "baseline/v1.1/boot.py",
+      "status": "copied",
+      "previous_sha256": "8e1e5c28e7a2eeab3ea09468600aa8107656f6e69a04d566b92bf732f9c65a83",
+      "sha256": "8e1e5c28e7a2eeab3ea09468600aa8107656f6e69a04d566b92bf732f9c65a83"
+    },
+    {
+      "path": "baseline/v1.1/boot_out.txt",
+      "status": "copied",
+      "previous_sha256": "b06428b6c8aa3d3eb501b1b56663048694f05c860be94cc3cf6dd740e6c08380",
+      "sha256": "b06428b6c8aa3d3eb501b1b56663048694f05c860be94cc3cf6dd740e6c08380"
+    },
+    {
+      "path": "baseline/v1.1/code.py",
+      "status": "copied",
+      "previous_sha256": "e640b81fb97e2fdc57a3ac884ab10d611e37ce5002efa09e6ee974261b603859",
+      "sha256": "e640b81fb97e2fdc57a3ac884ab10d611e37ce5002efa09e6ee974261b603859"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_bus_device/__init__.py",
+      "status": "copied",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_bus_device/i2c_device.mpy",
+      "status": "copied",
+      "previous_sha256": "35004c7efdda37fd1d992a2e3b5e0af30c95e51237d998869c2d34a4320db839",
+      "sha256": "35004c7efdda37fd1d992a2e3b5e0af30c95e51237d998869c2d34a4320db839"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_bus_device/spi_device.mpy",
+      "status": "copied",
+      "previous_sha256": "28746c2bf1ec8614e5ef69b63db5b56dbbc5619495e1f56f70dee2eaaa4ac309",
+      "sha256": "28746c2bf1ec8614e5ef69b63db5b56dbbc5619495e1f56f70dee2eaaa4ac309"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_character_lcd/__init__.py",
+      "status": "copied",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_character_lcd/character_lcd.mpy",
+      "status": "copied",
+      "previous_sha256": "1777b706513cb8839a807b6d9abc7cf61655e5a0f25855e3d6ebe3f688bdde91",
+      "sha256": "1777b706513cb8839a807b6d9abc7cf61655e5a0f25855e3d6ebe3f688bdde91"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_character_lcd/character_lcd_i2c.mpy",
+      "status": "copied",
+      "previous_sha256": "91e243bb53a97990679f1cdacc21dd8f560db6465c5170f6de12ab53148c6aa8",
+      "sha256": "91e243bb53a97990679f1cdacc21dd8f560db6465c5170f6de12ab53148c6aa8"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_character_lcd/character_lcd_rgb_i2c.mpy",
+      "status": "copied",
+      "previous_sha256": "75dd21f9386f18ae6b56b168dafc1fa8970d674313be00f74caa05f28ea9fa9c",
+      "sha256": "75dd21f9386f18ae6b56b168dafc1fa8970d674313be00f74caa05f28ea9fa9c"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_character_lcd/character_lcd_spi.mpy",
+      "status": "copied",
+      "previous_sha256": "4bf9a5be3b33faa329b8aa3020cc3625ae6d451219b471f98ba82947ae0e71c5",
+      "sha256": "4bf9a5be3b33faa329b8aa3020cc3625ae6d451219b471f98ba82947ae0e71c5"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/__init__.mpy",
+      "status": "copied",
+      "previous_sha256": "f175ec731fa56bdb306c31b8b38b386230c304b2dd73ff8d65233b9340800000",
+      "sha256": "f175ec731fa56bdb306c31b8b38b386230c304b2dd73ff8d65233b9340800000"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/consumer_control.mpy",
+      "status": "copied",
+      "previous_sha256": "261d6e629f0594256f5f314154949901619736f705ba620569c79e69c8ae0d9a",
+      "sha256": "261d6e629f0594256f5f314154949901619736f705ba620569c79e69c8ae0d9a"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/consumer_control_code.mpy",
+      "status": "copied",
+      "previous_sha256": "073cc71d0ad2c2c06ac202a6744c5d24734a857ffd5ce6d056ed4766ccf72007",
+      "sha256": "073cc71d0ad2c2c06ac202a6744c5d24734a857ffd5ce6d056ed4766ccf72007"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/keyboard.mpy",
+      "status": "copied",
+      "previous_sha256": "93a1cc07fc840faa03ee4b97314931cd3ee3036ef08e2cd32d557d1d88c4288f",
+      "sha256": "93a1cc07fc840faa03ee4b97314931cd3ee3036ef08e2cd32d557d1d88c4288f"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/keyboard_layout_base.mpy",
+      "status": "copied",
+      "previous_sha256": "417b6f9aeef4437732b9e7f183fe90267726afb2da743f20620e146906eda6ca",
+      "sha256": "417b6f9aeef4437732b9e7f183fe90267726afb2da743f20620e146906eda6ca"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/keyboard_layout_us.mpy",
+      "status": "copied",
+      "previous_sha256": "633b594700da02002936e4186ec4627530a51946430b3ccc7e3f01db85013e3b",
+      "sha256": "633b594700da02002936e4186ec4627530a51946430b3ccc7e3f01db85013e3b"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/keycode.mpy",
+      "status": "copied",
+      "previous_sha256": "3624acda9cc8f2273f92dd4d6bc834b9d6ced82faa461a122f51c9eb1af431ca",
+      "sha256": "3624acda9cc8f2273f92dd4d6bc834b9d6ced82faa461a122f51c9eb1af431ca"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_hid/mouse.mpy",
+      "status": "copied",
+      "previous_sha256": "ec4ea776032642c8084c82d8cbadcece8e6e94ef900abc739910b25360fcb009",
+      "sha256": "ec4ea776032642c8084c82d8cbadcece8e6e94ef900abc739910b25360fcb009"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/__init__.mpy",
+      "status": "copied",
+      "previous_sha256": "e9762fc29c4cbf59f3c24c34c00611a294d5bacb9410574f45991c4247294fda",
+      "sha256": "e9762fc29c4cbf59f3c24c34c00611a294d5bacb9410574f45991c4247294fda"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/digital_inout.mpy",
+      "status": "copied",
+      "previous_sha256": "3d912109579c4b09e7a3b7e66713e4b4fb0c9183ad26e001fefa6bba60cd3718",
+      "sha256": "3d912109579c4b09e7a3b7e66713e4b4fb0c9183ad26e001fefa6bba60cd3718"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp23008.mpy",
+      "status": "copied",
+      "previous_sha256": "d6304e876991297c380460fea333f3630277c8a9dc5ccce57b1add3805b5f2c6",
+      "sha256": "d6304e876991297c380460fea333f3630277c8a9dc5ccce57b1add3805b5f2c6"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp23016.mpy",
+      "status": "copied",
+      "previous_sha256": "ef3ecca133581ac011bbe053b52dbd92353d1e21e94ccc5b8ec44f7f16e7866a",
+      "sha256": "ef3ecca133581ac011bbe053b52dbd92353d1e21e94ccc5b8ec44f7f16e7866a"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp23017.mpy",
+      "status": "copied",
+      "previous_sha256": "7045a91a22a8dff6d558ea8e6828054b412164730d01e36485c2faa1cf0f423a",
+      "sha256": "7045a91a22a8dff6d558ea8e6828054b412164730d01e36485c2faa1cf0f423a"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp230xx.mpy",
+      "status": "copied",
+      "previous_sha256": "ee8ffc03f7ab626893e91a4f1e98c9919e99db6201a3dc5cecd2c393ada2de4a",
+      "sha256": "ee8ffc03f7ab626893e91a4f1e98c9919e99db6201a3dc5cecd2c393ada2de4a"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp23s08.mpy",
+      "status": "copied",
+      "previous_sha256": "f078a5dd21b1244daf5c72b1468fd8a8ea26c51f35eb04a0cadb370813fb8f5a",
+      "sha256": "f078a5dd21b1244daf5c72b1468fd8a8ea26c51f35eb04a0cadb370813fb8f5a"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp23s17.mpy",
+      "status": "copied",
+      "previous_sha256": "b23d59815ec1542bae02a53cd0adc65cf3d1c29a5c7fa1ea7a09958a964ebf2f",
+      "sha256": "b23d59815ec1542bae02a53cd0adc65cf3d1c29a5c7fa1ea7a09958a964ebf2f"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp23sxx.mpy",
+      "status": "copied",
+      "previous_sha256": "11f1330f06ce6f479ebbb44434806919ea491f93c7f72abacf96d7dfe003d471",
+      "sha256": "11f1330f06ce6f479ebbb44434806919ea491f93c7f72abacf96d7dfe003d471"
+    },
+    {
+      "path": "baseline/v1.1/lib/adafruit_mcp230xx/mcp23xxx.mpy",
+      "status": "copied",
+      "previous_sha256": "d57d0586bf220745bbf90d5a1ad2196105d2037188e35df497bb388d5f0083f9",
+      "sha256": "d57d0586bf220745bbf90d5a1ad2196105d2037188e35df497bb388d5f0083f9"
+    },
+    {
+      "path": "baseline/v1.1/settings.toml",
+      "status": "copied",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/baseline-manifest.json",
+      "status": "copied",
+      "previous_sha256": "e296e210008065ce13b399d9fda721f258f63992bd73330ef797a273fb2c84a7",
+      "sha256": "e296e210008065ce13b399d9fda721f258f63992bd73330ef797a273fb2c84a7"
+    },
+    {
+      "path": "docs/baseline.md",
+      "status": "copied",
+      "previous_sha256": "3355dd6fb19a02fbe286f3a2492dd4ad7ffafc820419084f0abff857bbb90d35",
+      "sha256": "3355dd6fb19a02fbe286f3a2492dd4ad7ffafc820419084f0abff857bbb90d35"
+    },
+    {
+      "path": "docs/baseline.sha256",
+      "status": "copied",
+      "previous_sha256": "5c91e3d183f25530c76def4e20427b251c606e23261548f7e4a4e6cce5bde50c",
+      "sha256": "5c91e3d183f25530c76def4e20427b251c606e23261548f7e4a4e6cce5bde50c"
+    },
+    {
+      "path": "docs/changes-from-v2.01.json",
+      "status": "copied",
+      "previous_sha256": "ad0712bf9051fb3e90543e293bee04078bb29db1513291ca9f08bd9b8ad06795",
+      "sha256": "ad0712bf9051fb3e90543e293bee04078bb29db1513291ca9f08bd9b8ad06795"
+    },
+    {
+      "path": "docs/changes-from-v2.02.json",
+      "status": "copied",
+      "previous_sha256": "bf1cf3b80b0a2d34a8ea17301c94db881dd4389e2cb764694e08f8057760ac59",
+      "sha256": "bf1cf3b80b0a2d34a8ea17301c94db881dd4389e2cb764694e08f8057760ac59"
+    },
+    {
+      "path": "docs/changes-from-v2.1.json",
+      "status": "copied",
+      "previous_sha256": "de1f9bb7cf5380ae541e90ddb6e54c37bf8c1571e7bfc31aef6e63275585b6c2",
+      "sha256": "de1f9bb7cf5380ae541e90ddb6e54c37bf8c1571e7bfc31aef6e63275585b6c2"
+    },
+    {
+      "path": "docs/changes-from-v2.2.json",
+      "status": "copied",
+      "previous_sha256": "3f9c6a307cf9fbf02135f10c59a92b8da1d6b252b0c9a21d9b5710595a04ce49",
+      "sha256": "3f9c6a307cf9fbf02135f10c59a92b8da1d6b252b0c9a21d9b5710595a04ce49"
+    },
+    {
+      "path": "docs/changes-from-v2.3.json",
+      "status": "copied",
+      "previous_sha256": "e8e89591cb7d895aec781a7a92cc748702ba935c07963e9fa52e7cf0a08d95b3",
+      "sha256": "e8e89591cb7d895aec781a7a92cc748702ba935c07963e9fa52e7cf0a08d95b3"
+    },
+    {
+      "path": "docs/changes-from-v2.6.json",
+      "status": "copied",
+      "previous_sha256": "90fa662af4b907a445ef9173b8f0b0e3bb74458d242a3b909e7de6678451bf8a",
+      "sha256": "90fa662af4b907a445ef9173b8f0b0e3bb74458d242a3b909e7de6678451bf8a"
+    },
+    {
+      "path": "docs/changes-from-v2.7.json",
+      "status": "copied",
+      "previous_sha256": "6d34e8764b7590c8e9bc392b7340ae3ef8d54629534e8e85e57d6df158b9d478",
+      "sha256": "6d34e8764b7590c8e9bc392b7340ae3ef8d54629534e8e85e57d6df158b9d478"
+    },
+    {
+      "path": "docs/changes-from-v2.json",
+      "status": "copied",
+      "previous_sha256": "db34c7067e350591a59e4e0c18023d9892242da5185d51870bbea179ef430a83",
+      "sha256": "db34c7067e350591a59e4e0c18023d9892242da5185d51870bbea179ef430a83"
+    },
+    {
+      "path": "docs/current-build.md",
+      "status": "changed",
+      "previous_sha256": "2b025f152d661db3a12b24ebcae8e70546a73f160d3af09b5e606fbf52351139",
+      "sha256": "167e22e4f1bdf0a7790f8d8a2004952f8dbb4cd4a19a9ae0e020998ba008e371"
+    },
+    {
+      "path": "docs/development-plan.md",
+      "status": "copied",
+      "previous_sha256": "1917a1e1cd7bd34de5c2ae6b3efb420a5ba9e7c20f503f90838b7c8d21199807",
+      "sha256": "1917a1e1cd7bd34de5c2ae6b3efb420a5ba9e7c20f503f90838b7c8d21199807"
+    },
+    {
+      "path": "docs/display-contract.md",
+      "status": "copied",
+      "previous_sha256": "19b36389670c88dd3a7c6b5d31d3bfc4b93904d7a28605ce2925841c7f9146f6",
+      "sha256": "19b36389670c88dd3a7c6b5d31d3bfc4b93904d7a28605ce2925841c7f9146f6"
+    },
+    {
+      "path": "docs/rollback.md",
+      "status": "copied",
+      "previous_sha256": "88aa61cdb15a033cce4d86ad44818d4648f2ff70c5ac044153438667d6d7918f",
+      "sha256": "88aa61cdb15a033cce4d86ad44818d4648f2ff70c5ac044153438667d6d7918f"
+    },
+    {
+      "path": "docs/v2.01.md",
+      "status": "copied",
+      "previous_sha256": "5237f39578022d5a90cea73d540c0fbf72d0823d7848f80d07d0177a20a79508",
+      "sha256": "5237f39578022d5a90cea73d540c0fbf72d0823d7848f80d07d0177a20a79508"
+    },
+    {
+      "path": "docs/v2.02.md",
+      "status": "copied",
+      "previous_sha256": "24021a539e788bb1b6d68c0ae98f068f05a2603b3113a6f5aa23d10c041035b0",
+      "sha256": "24021a539e788bb1b6d68c0ae98f068f05a2603b3113a6f5aa23d10c041035b0"
+    },
+    {
+      "path": "docs/v2.1.md",
+      "status": "copied",
+      "previous_sha256": "83885b7a80af7ab1e9150318f479ede5e2cf150b4482dedfa9f791bc5e2dc2ba",
+      "sha256": "83885b7a80af7ab1e9150318f479ede5e2cf150b4482dedfa9f791bc5e2dc2ba"
+    },
+    {
+      "path": "docs/v2.2.md",
+      "status": "copied",
+      "previous_sha256": "fbca54eb01145e7b5c0de76054c1ce2d3e8b0a05197298bff70cd6d0aff3d469",
+      "sha256": "fbca54eb01145e7b5c0de76054c1ce2d3e8b0a05197298bff70cd6d0aff3d469"
+    },
+    {
+      "path": "docs/v2.3.md",
+      "status": "copied",
+      "previous_sha256": "84c3844fa7b763bdeaa89bbc035c017bcac4bfeb3bc75ab677741f7282215983",
+      "sha256": "84c3844fa7b763bdeaa89bbc035c017bcac4bfeb3bc75ab677741f7282215983"
+    },
+    {
+      "path": "docs/v2.4.md",
+      "status": "copied",
+      "previous_sha256": "0cf8cdf7749dcdbaa0369290697846d883836cce3975178445dcbb87e29f4337",
+      "sha256": "0cf8cdf7749dcdbaa0369290697846d883836cce3975178445dcbb87e29f4337"
+    },
+    {
+      "path": "docs/v2.5.md",
+      "status": "copied",
+      "previous_sha256": "eb835b18546f4523fa824bd4af5a4a27b7540a1372775748f1f4f7e4fd310782",
+      "sha256": "eb835b18546f4523fa824bd4af5a4a27b7540a1372775748f1f4f7e4fd310782"
+    },
+    {
+      "path": "docs/validation.md",
+      "status": "changed",
+      "previous_sha256": "38d606632bf77ba3099b6e0b3e12e168a3bfef6cd64e313738d18d1b3550d86f",
+      "sha256": "ab7b307df8936152960e028fbc6af8fd7fd0b40eec600aaaf4499c970adcf568"
+    },
+    {
+      "path": "firmware/README.md",
+      "status": "changed",
+      "previous_sha256": "9ce053b9d6fd3f801d261e8d6d21a32ee424b847d91dba4ab650293024c3e360",
+      "sha256": "d9e9824b16e6a8a2398e5979bbd7a2114c5552f79f3fd7928719e77dd5f65559"
+    },
+    {
+      "path": "firmware/boot.py",
+      "status": "copied",
+      "previous_sha256": "958f9c8e288c28577c035bf81c94a54ce3e90a06b8989d9dcdedb017d0402900",
+      "sha256": "958f9c8e288c28577c035bf81c94a54ce3e90a06b8989d9dcdedb017d0402900"
+    },
+    {
+      "path": "firmware/code.py",
+      "status": "copied",
+      "previous_sha256": "d2f385df7379c73b79f0f3e2200f1ba745aec97151cb9239656ac429ee6a5732",
+      "sha256": "d2f385df7379c73b79f0f3e2200f1ba745aec97151cb9239656ac429ee6a5732"
+    },
+    {
+      "path": "firmware/lib/adafruit_bus_device/__init__.py",
+      "status": "copied",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/lib/adafruit_bus_device/i2c_device.mpy",
+      "status": "copied",
+      "previous_sha256": "35004c7efdda37fd1d992a2e3b5e0af30c95e51237d998869c2d34a4320db839",
+      "sha256": "35004c7efdda37fd1d992a2e3b5e0af30c95e51237d998869c2d34a4320db839"
+    },
+    {
+      "path": "firmware/lib/adafruit_bus_device/spi_device.mpy",
+      "status": "copied",
+      "previous_sha256": "28746c2bf1ec8614e5ef69b63db5b56dbbc5619495e1f56f70dee2eaaa4ac309",
+      "sha256": "28746c2bf1ec8614e5ef69b63db5b56dbbc5619495e1f56f70dee2eaaa4ac309"
+    },
+    {
+      "path": "firmware/lib/adafruit_character_lcd/__init__.py",
+      "status": "copied",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/lib/adafruit_character_lcd/character_lcd.mpy",
+      "status": "copied",
+      "previous_sha256": "1777b706513cb8839a807b6d9abc7cf61655e5a0f25855e3d6ebe3f688bdde91",
+      "sha256": "1777b706513cb8839a807b6d9abc7cf61655e5a0f25855e3d6ebe3f688bdde91"
+    },
+    {
+      "path": "firmware/lib/adafruit_character_lcd/character_lcd_i2c.mpy",
+      "status": "copied",
+      "previous_sha256": "91e243bb53a97990679f1cdacc21dd8f560db6465c5170f6de12ab53148c6aa8",
+      "sha256": "91e243bb53a97990679f1cdacc21dd8f560db6465c5170f6de12ab53148c6aa8"
+    },
+    {
+      "path": "firmware/lib/adafruit_character_lcd/character_lcd_rgb_i2c.mpy",
+      "status": "copied",
+      "previous_sha256": "75dd21f9386f18ae6b56b168dafc1fa8970d674313be00f74caa05f28ea9fa9c",
+      "sha256": "75dd21f9386f18ae6b56b168dafc1fa8970d674313be00f74caa05f28ea9fa9c"
+    },
+    {
+      "path": "firmware/lib/adafruit_character_lcd/character_lcd_spi.mpy",
+      "status": "copied",
+      "previous_sha256": "4bf9a5be3b33faa329b8aa3020cc3625ae6d451219b471f98ba82947ae0e71c5",
+      "sha256": "4bf9a5be3b33faa329b8aa3020cc3625ae6d451219b471f98ba82947ae0e71c5"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/__init__.mpy",
+      "status": "copied",
+      "previous_sha256": "f175ec731fa56bdb306c31b8b38b386230c304b2dd73ff8d65233b9340800000",
+      "sha256": "f175ec731fa56bdb306c31b8b38b386230c304b2dd73ff8d65233b9340800000"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/consumer_control.mpy",
+      "status": "copied",
+      "previous_sha256": "261d6e629f0594256f5f314154949901619736f705ba620569c79e69c8ae0d9a",
+      "sha256": "261d6e629f0594256f5f314154949901619736f705ba620569c79e69c8ae0d9a"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/consumer_control_code.mpy",
+      "status": "copied",
+      "previous_sha256": "073cc71d0ad2c2c06ac202a6744c5d24734a857ffd5ce6d056ed4766ccf72007",
+      "sha256": "073cc71d0ad2c2c06ac202a6744c5d24734a857ffd5ce6d056ed4766ccf72007"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/keyboard.mpy",
+      "status": "copied",
+      "previous_sha256": "93a1cc07fc840faa03ee4b97314931cd3ee3036ef08e2cd32d557d1d88c4288f",
+      "sha256": "93a1cc07fc840faa03ee4b97314931cd3ee3036ef08e2cd32d557d1d88c4288f"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/keyboard_layout_base.mpy",
+      "status": "copied",
+      "previous_sha256": "417b6f9aeef4437732b9e7f183fe90267726afb2da743f20620e146906eda6ca",
+      "sha256": "417b6f9aeef4437732b9e7f183fe90267726afb2da743f20620e146906eda6ca"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/keyboard_layout_us.mpy",
+      "status": "copied",
+      "previous_sha256": "633b594700da02002936e4186ec4627530a51946430b3ccc7e3f01db85013e3b",
+      "sha256": "633b594700da02002936e4186ec4627530a51946430b3ccc7e3f01db85013e3b"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/keycode.mpy",
+      "status": "copied",
+      "previous_sha256": "3624acda9cc8f2273f92dd4d6bc834b9d6ced82faa461a122f51c9eb1af431ca",
+      "sha256": "3624acda9cc8f2273f92dd4d6bc834b9d6ced82faa461a122f51c9eb1af431ca"
+    },
+    {
+      "path": "firmware/lib/adafruit_hid/mouse.mpy",
+      "status": "copied",
+      "previous_sha256": "ec4ea776032642c8084c82d8cbadcece8e6e94ef900abc739910b25360fcb009",
+      "sha256": "ec4ea776032642c8084c82d8cbadcece8e6e94ef900abc739910b25360fcb009"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/__init__.mpy",
+      "status": "copied",
+      "previous_sha256": "e9762fc29c4cbf59f3c24c34c00611a294d5bacb9410574f45991c4247294fda",
+      "sha256": "e9762fc29c4cbf59f3c24c34c00611a294d5bacb9410574f45991c4247294fda"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/digital_inout.mpy",
+      "status": "copied",
+      "previous_sha256": "3d912109579c4b09e7a3b7e66713e4b4fb0c9183ad26e001fefa6bba60cd3718",
+      "sha256": "3d912109579c4b09e7a3b7e66713e4b4fb0c9183ad26e001fefa6bba60cd3718"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp23008.mpy",
+      "status": "copied",
+      "previous_sha256": "d6304e876991297c380460fea333f3630277c8a9dc5ccce57b1add3805b5f2c6",
+      "sha256": "d6304e876991297c380460fea333f3630277c8a9dc5ccce57b1add3805b5f2c6"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp23016.mpy",
+      "status": "copied",
+      "previous_sha256": "ef3ecca133581ac011bbe053b52dbd92353d1e21e94ccc5b8ec44f7f16e7866a",
+      "sha256": "ef3ecca133581ac011bbe053b52dbd92353d1e21e94ccc5b8ec44f7f16e7866a"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp23017.mpy",
+      "status": "copied",
+      "previous_sha256": "7045a91a22a8dff6d558ea8e6828054b412164730d01e36485c2faa1cf0f423a",
+      "sha256": "7045a91a22a8dff6d558ea8e6828054b412164730d01e36485c2faa1cf0f423a"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp230xx.mpy",
+      "status": "copied",
+      "previous_sha256": "ee8ffc03f7ab626893e91a4f1e98c9919e99db6201a3dc5cecd2c393ada2de4a",
+      "sha256": "ee8ffc03f7ab626893e91a4f1e98c9919e99db6201a3dc5cecd2c393ada2de4a"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp23s08.mpy",
+      "status": "copied",
+      "previous_sha256": "f078a5dd21b1244daf5c72b1468fd8a8ea26c51f35eb04a0cadb370813fb8f5a",
+      "sha256": "f078a5dd21b1244daf5c72b1468fd8a8ea26c51f35eb04a0cadb370813fb8f5a"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp23s17.mpy",
+      "status": "copied",
+      "previous_sha256": "b23d59815ec1542bae02a53cd0adc65cf3d1c29a5c7fa1ea7a09958a964ebf2f",
+      "sha256": "b23d59815ec1542bae02a53cd0adc65cf3d1c29a5c7fa1ea7a09958a964ebf2f"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp23sxx.mpy",
+      "status": "copied",
+      "previous_sha256": "11f1330f06ce6f479ebbb44434806919ea491f93c7f72abacf96d7dfe003d471",
+      "sha256": "11f1330f06ce6f479ebbb44434806919ea491f93c7f72abacf96d7dfe003d471"
+    },
+    {
+      "path": "firmware/lib/adafruit_mcp230xx/mcp23xxx.mpy",
+      "status": "copied",
+      "previous_sha256": "d57d0586bf220745bbf90d5a1ad2196105d2037188e35df497bb388d5f0083f9",
+      "sha256": "d57d0586bf220745bbf90d5a1ad2196105d2037188e35df497bb388d5f0083f9"
+    },
+    {
+      "path": "firmware/settings.toml",
+      "status": "copied",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware/vault_app/__init__.py",
+      "status": "copied",
+      "previous_sha256": "399f9d618f2d7036591ae26707cd37c29f0b07676256ed3d2da91b1e53855e9c",
+      "sha256": "399f9d618f2d7036591ae26707cd37c29f0b07676256ed3d2da91b1e53855e9c"
+    },
+    {
+      "path": "firmware/vault_app/app.py",
+      "status": "changed",
+      "previous_sha256": "451a39690efb257d5e26bb83b989ec5c72e167980ab459a4886c02c5e4484f0b",
+      "sha256": "c638b6b4ccd1149bf10693759c2fe79dc9390531f6538d24c621d63b8a43cc74"
+    },
+    {
+      "path": "firmware/vault_app/auth.py",
+      "status": "copied",
+      "previous_sha256": "5960786850d5bc3e51ae5be7d43d09cbada671feef51b88cbbecf1c16550aebc",
+      "sha256": "5960786850d5bc3e51ae5be7d43d09cbada671feef51b88cbbecf1c16550aebc"
+    },
+    {
+      "path": "firmware/vault_app/board_config.py",
+      "status": "copied",
+      "previous_sha256": "ad6d3f09b8c7f64d7a965257272f800a19a5d0c09fb07de289d380c2041a7664",
+      "sha256": "ad6d3f09b8c7f64d7a965257272f800a19a5d0c09fb07de289d380c2041a7664"
+    },
+    {
+      "path": "firmware/vault_app/browser_config.py",
+      "status": "copied",
+      "previous_sha256": "26d86f7e52daf9093ad3981674632b3db65966aa3cbd6536113aaf413a21a23e",
+      "sha256": "26d86f7e52daf9093ad3981674632b3db65966aa3cbd6536113aaf413a21a23e"
+    },
+    {
+      "path": "firmware/vault_app/companion.py",
+      "status": "copied",
+      "previous_sha256": "98dc19594101b33f7dcff9e81d2ac4a3098055ddc193b2c6257979e0565c0811",
+      "sha256": "98dc19594101b33f7dcff9e81d2ac4a3098055ddc193b2c6257979e0565c0811"
+    },
+    {
+      "path": "firmware/vault_app/crypto.py",
+      "status": "copied",
+      "previous_sha256": "33f47a502c4f9c89836c00a9ac91a8adce9bc92da0304fc607de54feddb8bc86",
+      "sha256": "33f47a502c4f9c89836c00a9ac91a8adce9bc92da0304fc607de54feddb8bc86"
+    },
+    {
+      "path": "firmware/vault_app/display.py",
+      "status": "copied",
+      "previous_sha256": "c4762e0d5c8de5fbca01193ed0f3b162931d0b97e34ef8f05815054c5f5a0635",
+      "sha256": "c4762e0d5c8de5fbca01193ed0f3b162931d0b97e34ef8f05815054c5f5a0635"
+    },
+    {
+      "path": "firmware/vault_app/display_lcd.py",
+      "status": "copied",
+      "previous_sha256": "f96696c6d91f325c48abef786f0d025f3385bcc90d273426e33698153247b915",
+      "sha256": "f96696c6d91f325c48abef786f0d025f3385bcc90d273426e33698153247b915"
+    },
+    {
+      "path": "firmware/vault_app/errors.py",
+      "status": "copied",
+      "previous_sha256": "6c7baa42704f1903da65c8dd40f2fe931de55fb533f3fef042cf882b721ec565",
+      "sha256": "6c7baa42704f1903da65c8dd40f2fe931de55fb533f3fef042cf882b721ec565"
+    },
+    {
+      "path": "firmware/vault_app/generator.py",
+      "status": "copied",
+      "previous_sha256": "4b4ad358607eabfc0179210135176b38066eae4480ae78039d45e28a2d6f9954",
+      "sha256": "4b4ad358607eabfc0179210135176b38066eae4480ae78039d45e28a2d6f9954"
+    },
+    {
+      "path": "firmware/vault_app/hid.py",
+      "status": "copied",
+      "previous_sha256": "019689d1c8b46d040715f96840a8e86cfcc818f605ad327d6cc5ca776c78684d",
+      "sha256": "019689d1c8b46d040715f96840a8e86cfcc818f605ad327d6cc5ca776c78684d"
+    },
+    {
+      "path": "firmware/vault_app/input.py",
+      "status": "copied",
+      "previous_sha256": "309b06d2f20bf258c32fa54dfa4fa327493b11340392fc1ba114461ab5d65a7c",
+      "sha256": "309b06d2f20bf258c32fa54dfa4fa327493b11340392fc1ba114461ab5d65a7c"
+    },
+    {
+      "path": "firmware/vault_app/maintenance.py",
+      "status": "copied",
+      "previous_sha256": "156da7567cc41bbbae25d32fca3fd9d307b969f380031197a33f460475610542",
+      "sha256": "156da7567cc41bbbae25d32fca3fd9d307b969f380031197a33f460475610542"
+    },
+    {
+      "path": "firmware/vault_app/management.py",
+      "status": "copied",
+      "previous_sha256": "0c31199ff1f8f709e16fb289c69cd15eab939f9db985ef6576fcdd338ca734b1",
+      "sha256": "0c31199ff1f8f709e16fb289c69cd15eab939f9db985ef6576fcdd338ca734b1"
+    },
+    {
+      "path": "firmware/vault_app/pairing.py",
+      "status": "copied",
+      "previous_sha256": "f3903c48811d970c3de72cfa2e1c00540192d853b14502116ea09271d0718283",
+      "sha256": "f3903c48811d970c3de72cfa2e1c00540192d853b14502116ea09271d0718283"
+    },
+    {
+      "path": "firmware/vault_app/reset.py",
+      "status": "copied",
+      "previous_sha256": "0a1963588bc65c9462fb5a5e1e306824feb4ee746bab3b3a482ade120bf1c436",
+      "sha256": "0a1963588bc65c9462fb5a5e1e306824feb4ee746bab3b3a482ade120bf1c436"
+    },
+    {
+      "path": "firmware/vault_app/screens.py",
+      "status": "copied",
+      "previous_sha256": "ec6d7b8e08cac1a7ad6880ae412e5b6bb1edf939e64048b88aa378441d2c6b2b",
+      "sha256": "ec6d7b8e08cac1a7ad6880ae412e5b6bb1edf939e64048b88aa378441d2c6b2b"
+    },
+    {
+      "path": "firmware/vault_app/settings.py",
+      "status": "changed",
+      "previous_sha256": "17ee2cb9905c4c5a57688d6620e3d68d89596fe2dda6aee2d35b39514581f451",
+      "sha256": "db595871f8e945c8434bc8f744202e4469c03c8954e0f0e3667c62b57ac07075"
+    },
+    {
+      "path": "firmware/vault_app/storage.py",
+      "status": "copied",
+      "previous_sha256": "ccd5dedaedbf9c4da15a7e258f06c3feb24cac5841a15ea928676455989d0e89",
+      "sha256": "ccd5dedaedbf9c4da15a7e258f06c3feb24cac5841a15ea928676455989d0e89"
+    },
+    {
+      "path": "firmware/vault_app/typing_config.py",
+      "status": "changed",
+      "previous_sha256": "e5ead371d7e33316e3afb5fcfeae81d2a780236789b60a2224dd863831daff8b",
+      "sha256": "4dc054155a17beda313ad80822c20e174b2ab5e59cf75ee7a2becaa883cfff08"
+    },
+    {
+      "path": "tests/README.md",
+      "status": "changed",
+      "previous_sha256": "ea4a51c60154863a6d71e7e632b82023196291ae341a366d421086e17c45939f",
+      "sha256": "81e21e3dea466011098a0c1dbeb76c05c5de25e4cf61deae2f2c97a7035b14e4"
+    },
+    {
+      "path": "tests/test_companion.py",
+      "status": "copied",
+      "previous_sha256": "5cac38522f013057003acd2e5c44c3f145802132780fd918a67dc25833fed0d3",
+      "sha256": "5cac38522f013057003acd2e5c44c3f145802132780fd918a67dc25833fed0d3"
+    },
+    {
+      "path": "tests/test_generator.py",
+      "status": "copied",
+      "previous_sha256": "482a22fdcf6d9aad5bafecd1ebbd02adf7cfeae05054ddea4be1a0b945e0283f",
+      "sha256": "482a22fdcf6d9aad5bafecd1ebbd02adf7cfeae05054ddea4be1a0b945e0283f"
+    },
+    {
+      "path": "tests/test_maintenance.py",
+      "status": "copied",
+      "previous_sha256": "5815f7b19191a6724ce3bffefdebaecbfccfe990730f258251ec6ecbaa63a028",
+      "sha256": "5815f7b19191a6724ce3bffefdebaecbfccfe990730f258251ec6ecbaa63a028"
+    },
+    {
+      "path": "tests/test_management.py",
+      "status": "copied",
+      "previous_sha256": "2190b4eb05965d4de636d77ceb4ad7ff5bef5793e4339cc35cc447524a651da5",
+      "sha256": "2190b4eb05965d4de636d77ceb4ad7ff5bef5793e4339cc35cc447524a651da5"
+    },
+    {
+      "path": "tests/test_pairing.py",
+      "status": "copied",
+      "previous_sha256": "8a220eed1c573dfc55e405d2bb3a84a3c9787e2cc7705bbe3351768e6eba4312",
+      "sha256": "8a220eed1c573dfc55e405d2bb3a84a3c9787e2cc7705bbe3351768e6eba4312"
+    },
+    {
+      "path": "tests/test_update.py",
+      "status": "copied",
+      "previous_sha256": "bfa8983791f1662308a41b0668d589b7c8662a4a5d8822d8a311e81384ce530b",
+      "sha256": "bfa8983791f1662308a41b0668d589b7c8662a4a5d8822d8a311e81384ce530b"
+    },
+    {
+      "path": "tests/test_updates.py",
+      "status": "copied",
+      "previous_sha256": "d7c2189c9cc96649c09e1c90f46f667d7dea4c0582ed7d184f6c6692c0be089c",
+      "sha256": "d7c2189c9cc96649c09e1c90f46f667d7dea4c0582ed7d184f6c6692c0be089c"
+    },
+    {
+      "path": "tests/test_v25.py",
+      "status": "copied",
+      "previous_sha256": "ae8946941865988ae63afa35eb86ebb2b55ced7aec6f1f80a60e5a9a824427b5",
+      "sha256": "ae8946941865988ae63afa35eb86ebb2b55ced7aec6f1f80a60e5a9a824427b5"
+    },
+    {
+      "path": "tests/test_v26.py",
+      "status": "copied",
+      "previous_sha256": "1d222f34b3e8f27d9fab59d447b9261886e749bf03dcd6c9aeef9fab32cf8393",
+      "sha256": "1d222f34b3e8f27d9fab59d447b9261886e749bf03dcd6c9aeef9fab32cf8393"
+    },
+    {
+      "path": "tests/test_v27.py",
+      "status": "copied",
+      "previous_sha256": "7b40518f2cdc56454c18d676e55331c6a1deb22c1451b0397e59c1e5e6a41000",
+      "sha256": "7b40518f2cdc56454c18d676e55331c6a1deb22c1451b0397e59c1e5e6a41000"
+    },
+    {
+      "path": "tests/test_v271.py",
+      "status": "changed",
+      "previous_sha256": "7b4dad29eabc3caf465049145625dc73d2b5fcea1e0adec80ef7d7a6ed095d28",
+      "sha256": "2740e03aa6ec04726666d5544b9250b210929512b47005ed3cae5226b2863802"
+    },
+    {
+      "path": "tests/test_vault.py",
+      "status": "changed",
+      "previous_sha256": "4835ac07bec15f95530528a5f8394655fcf2f745d9ae45c5b484f1a0096a38de",
+      "sha256": "d1e88c01f3e6a402f476b9bc0c2a457eec87ab961c098b9200ec9cdfe2ee7542"
+    },
+    {
+      "path": "update.sh",
+      "status": "copied",
+      "previous_sha256": "4487525e4fb2aa9ea43a82870e7ef149f710e38a99802e351426b9909ca4175a",
+      "sha256": "4487525e4fb2aa9ea43a82870e7ef149f710e38a99802e351426b9909ca4175a"
+    }
+  ]
+}

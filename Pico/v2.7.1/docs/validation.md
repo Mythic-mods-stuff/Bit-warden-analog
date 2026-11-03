@@ -1,0 +1,14 @@
+# v2.7.1 validation — 3 November 2026
+
+- 173 firmware host tests passed in 12.300 seconds: all 164 inherited tests plus nine new instant-typing tests. The inherited full-reset fixture additionally enables the new preference and verifies that reset clears it. Tests use temporary dummy storage and mocked hardware.
+- 115 existing companion v0.7 tests passed in 41.416 seconds against the v2.7.1 firmware modules, including GTK tests; no skips were reported. The new test_vault fixture was explicitly imported before companion discovery and its loaded app.py path asserted to be inside v2.7.1, so this run did not accidentally test the older firmware fixture. Companion source files were not edited.
+- New coverage verifies absent/malformed/oversized/incorrectly typed and temporary-only preferences default Off, all three local actions retain the default confirmation, enabled actions use the same output sequence without confirmation, toggling persists and disables correctly, locked sessions cannot enable it, uncommitted failed saves do not enable it, USB/unsupported-character checks remain, Firefox combined output still requires assistance, and companion typing still requires approval.
+- Changed/new Python files parse and contain no added comments. Existing copied comments are preserved.
+- bash -n and update.sh --help passed. update.sh is executable and byte-identical to v2.7. Inherited updater tests exercised temporary changed-only install/dry-run fixtures; no live firmware dry-run or deployment was performed.
+- Copy comparisons and SHA-256 values are recorded in copied-files.json and changes-from-v2.7.json. Generated comparison manifests exclude themselves; machine-local environments and Python caches are excluded. Historical inherited comparison files remain unchanged.
+
+## Compatibility and remaining checks
+
+Encrypted vault schema, PIN/key derivation, SD snapshots, boot.py, input, HID, USB protocol and libraries remain unchanged. The new non-secret Pico-flash preference is stored at /vault-typing.json rather than extending encrypted settings. Missing/invalid/unreadable values default Off; factory reset saves Off. Ordinary update scripts do not overwrite runtime preferences. The original companion v0.7 updater wrapper still targets v2.7; install this firmware using v2.7.1/update.sh directly.
+
+No real credentials, SD contents, firmware, browser registration or system permissions were modified for this release. New .py comments were not introduced. This package is prepared, not deployed. Hardware acceptance remains required: verify preserved entries/PIN/pairing, default confirmation, explicit enabling and all three outputs, disabling, persistence across restart, companion approval, and Firefox-assisted output. See ../README.md. No reset of real data is needed to test reset behavior; host fixtures cover it.

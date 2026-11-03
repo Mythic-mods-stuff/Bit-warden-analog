@@ -16,3 +16,17 @@ write.pending
 vault-pairing.json
 vault-attempts.json
 *.pending
+
+vault-attempts-a.json
+vault-attempts-b.json
+vault-maintenance.json
+vault-maintenance.json.tmp
+vault-browser.json
+vault-browser.json.tmp
+vault-typing.json
+vault-typing.json.tmp
+*.key
+*.pem
+private/
+sd-data/
+exports/
