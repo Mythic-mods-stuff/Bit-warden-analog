@@ -1,0 +1,262 @@
+{
+  "date": "2026-11-09",
+  "method": "Physical source-file lines, including comments, docstrings and blank lines; nonblank counts additionally supplied. Excludes tests, bundled libraries, virtual environments, setup/update shell scripts, JSON manifests and documentation.",
+  "versions": {
+    "firmware": "2.7.2",
+    "companion": "0.7",
+    "firefox_manifest": "0.5.0"
+  },
+  "components": {
+    "firmware": {
+      "files": 23,
+      "lines": 2484,
+      "nonblank": 2281,
+      "breakdown": [
+        {
+          "path": "Pico/v2.7.2/firmware/boot.py",
+          "lines": 18,
+          "nonblank": 16,
+          "sha256": "958f9c8e288c28577c035bf81c94a54ce3e90a06b8989d9dcdedb017d0402900"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/code.py",
+          "lines": 24,
+          "nonblank": 23,
+          "sha256": "d2f385df7379c73b79f0f3e2200f1ba745aec97151cb9239656ac429ee6a5732"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/__init__.py",
+          "lines": 1,
+          "nonblank": 1,
+          "sha256": "399f9d618f2d7036591ae26707cd37c29f0b07676256ed3d2da91b1e53855e9c"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/app.py",
+          "lines": 789,
+          "nonblank": 752,
+          "sha256": "c638b6b4ccd1149bf10693759c2fe79dc9390531f6538d24c621d63b8a43cc74"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/auth.py",
+          "lines": 41,
+          "nonblank": 34,
+          "sha256": "5960786850d5bc3e51ae5be7d43d09cbada671feef51b88cbbecf1c16550aebc"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/board_config.py",
+          "lines": 67,
+          "nonblank": 60,
+          "sha256": "ad6d3f09b8c7f64d7a965257272f800a19a5d0c09fb07de289d380c2041a7664"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/browser_config.py",
+          "lines": 33,
+          "nonblank": 29,
+          "sha256": "26d86f7e52daf9093ad3981674632b3db65966aa3cbd6536113aaf413a21a23e"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/companion.py",
+          "lines": 386,
+          "nonblank": 364,
+          "sha256": "98dc19594101b33f7dcff9e81d2ac4a3098055ddc193b2c6257979e0565c0811"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/crypto.py",
+          "lines": 197,
+          "nonblank": 168,
+          "sha256": "33f47a502c4f9c89836c00a9ac91a8adce9bc92da0304fc607de54feddb8bc86"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/display.py",
+          "lines": 9,
+          "nonblank": 9,
+          "sha256": "c4762e0d5c8de5fbca01193ed0f3b162931d0b97e34ef8f05815054c5f5a0635"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/display_lcd.py",
+          "lines": 57,
+          "nonblank": 49,
+          "sha256": "f96696c6d91f325c48abef786f0d025f3385bcc90d273426e33698153247b915"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/errors.py",
+          "lines": 24,
+          "nonblank": 24,
+          "sha256": "6c7baa42704f1903da65c8dd40f2fe931de55fb533f3fef042cf882b721ec565"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/generator.py",
+          "lines": 63,
+          "nonblank": 56,
+          "sha256": "4b4ad358607eabfc0179210135176b38066eae4480ae78039d45e28a2d6f9954"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/hid.py",
+          "lines": 152,
+          "nonblank": 137,
+          "sha256": "019689d1c8b46d040715f96840a8e86cfcc818f605ad327d6cc5ca776c78684d"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/input.py",
+          "lines": 50,
+          "nonblank": 45,
+          "sha256": "309b06d2f20bf258c32fa54dfa4fa327493b11340392fc1ba114461ab5d65a7c"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/maintenance.py",
+          "lines": 62,
+          "nonblank": 55,
+          "sha256": "156da7567cc41bbbae25d32fca3fd9d307b969f380031197a33f460475610542"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/management.py",
+          "lines": 99,
+          "nonblank": 93,
+          "sha256": "0c31199ff1f8f709e16fb289c69cd15eab939f9db985ef6576fcdd338ca734b1"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/pairing.py",
+          "lines": 63,
+          "nonblank": 55,
+          "sha256": "f3903c48811d970c3de72cfa2e1c00540192d853b14502116ea09271d0718283"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/reset.py",
+          "lines": 48,
+          "nonblank": 42,
+          "sha256": "0a1963588bc65c9462fb5a5e1e306824feb4ee746bab3b3a482ade120bf1c436"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/screens.py",
+          "lines": 131,
+          "nonblank": 121,
+          "sha256": "ec6d7b8e08cac1a7ad6880ae412e5b6bb1edf939e64048b88aa378441d2c6b2b"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/settings.py",
+          "lines": 19,
+          "nonblank": 17,
+          "sha256": "db595871f8e945c8434bc8f744202e4469c03c8954e0f0e3667c62b57ac07075"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/storage.py",
+          "lines": 115,
+          "nonblank": 100,
+          "sha256": "ccd5dedaedbf9c4da15a7e258f06c3feb24cac5841a15ea928676455989d0e89"
+        },
+        {
+          "path": "Pico/v2.7.2/firmware/vault_app/typing_config.py",
+          "lines": 36,
+          "nonblank": 31,
+          "sha256": "4dc054155a17beda313ad80822c20e174b2ab5e59cf75ee7a2becaa883cfff08"
+        }
+      ]
+    },
+    "companion": {
+      "files": 11,
+      "lines": 1767,
+      "nonblank": 1649,
+      "breakdown": [
+        {
+          "path": "PC/v0.7/vault_companion/__init__.py",
+          "lines": 1,
+          "nonblank": 1,
+          "sha256": "45a00d19b46ee5efaf7a1c17235f907b68203cf7ecd5341a663d3bd8975b2e4e"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/__main__.py",
+          "lines": 18,
+          "nonblank": 14,
+          "sha256": "0b5c0ec3bdb6bfe78cdb558421a49a66edcd3bc7cdbae4d1420d70d0347b5966"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/device.py",
+          "lines": 328,
+          "nonblank": 310,
+          "sha256": "93fdd9681b4f4fa43b2425ccb09ef081e34d36d110c2671aade095ce825fed76"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/errors.py",
+          "lines": 70,
+          "nonblank": 60,
+          "sha256": "ea6a2e1154363cd965416e9a6f1777fb16f01b9af8a2e8bfcce7bdf78103c313"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/focus_bridge.py",
+          "lines": 106,
+          "nonblank": 96,
+          "sha256": "ac87ebbcc849ef3d974921b387189b71558b2e98c9fb45e1fb50ba66a8aad6f1"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/generator.py",
+          "lines": 33,
+          "nonblank": 29,
+          "sha256": "4bdce8c7a1429c87a4db9b42da3ff9d37e6a34294ad202e2c158805f5de77c85"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/outcomes.py",
+          "lines": 45,
+          "nonblank": 38,
+          "sha256": "d4587b7a0da366a915e590fecbd8881f3631504f269a33f4f91e142827579296"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/pairing.py",
+          "lines": 64,
+          "nonblank": 57,
+          "sha256": "b9d3e85de1cbe17025b3de671d9b356c0f49e71647dc35692c389cc4720f0fa1"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/preferences.py",
+          "lines": 49,
+          "nonblank": 45,
+          "sha256": "5eb83ad9ba0f28a34a615e3196bb81bdb180779d63c0b0abc7efc21aa10163e9"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/protocol.py",
+          "lines": 204,
+          "nonblank": 185,
+          "sha256": "3c51fafa3c46977ec2be6f138050b806f063ab39c03f78a7be67e114897b2e57"
+        },
+        {
+          "path": "PC/v0.7/vault_companion/ui.py",
+          "lines": 849,
+          "nonblank": 814,
+          "sha256": "5084c3a24bf2328e73810e0a51a989622526d7650310feb894c5c7bc4c9a3682"
+        }
+      ]
+    },
+    "firefox_extension": {
+      "files": 2,
+      "lines": 100,
+      "nonblank": 100,
+      "breakdown": [
+        {
+          "path": "PC/v0.7/firefox/background.js",
+          "lines": 33,
+          "nonblank": 33,
+          "sha256": "ede2342f054d812ff38dd8f12d4b45aa301b2e20b266635171f4828f34b088bb"
+        },
+        {
+          "path": "PC/v0.7/firefox/focus.js",
+          "lines": 67,
+          "nonblank": 67,
+          "sha256": "cb30d0c3b25dae44aa543e854453a66e946a992f5813a952e18cf70333a72f5f"
+        }
+      ]
+    },
+    "firefox_native_helper": {
+      "files": 1,
+      "lines": 75,
+      "nonblank": 68,
+      "breakdown": [
+        {
+          "path": "PC/v0.7/firefox/native_host.py",
+          "lines": 75,
+          "nonblank": 68,
+          "sha256": "ff3917300bb64ce61ba5b363f50f5ede1c53ffb8618c30d85d42ecc77c599f2e"
+        }
+      ]
+    }
+  },
+  "total_lines": 4426
+}

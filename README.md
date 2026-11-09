@@ -134,6 +134,22 @@ directory-map.json            Original workspace paths → repository paths
 
 Each release starts as a filesystem copy of the previous release; only necessary files are edited. Earlier releases remain available. SHA-256 copy comparisons accompany the new releases. GitHub paths differ from the original development workspace; this checkout uses the `Pico/` and `PC/` paths above. Python environments, caches and runtime credential/authentication records are excluded, while bundled CircuitPython `.mpy` libraries are retained.
 
+## Source size
+
+Counts checked on 9 November 2026. These are physical source-file lines, including comments and blank lines; tests, bundled libraries, environments, manifests and setup/update scripts are excluded. See [SOURCE_COUNTS.json](SOURCE_COUNTS.json) for per-file counts and SHA-256 hashes.
+
+| Component | Current release | Source lines |
+|---|---|---:|
+| Pico firmware | v2.7.2 | 2,484 |
+| Desktop companion | v0.7 | 1,767 |
+| Firefox extension JavaScript | bundled with v0.7 | 100 |
+| Firefox native helper Python | bundled with v0.7 | 75 |
+| Total | | 4,426 |
+
+The Firefox component has 175 lines when the extension and native helper are combined. The companion's focus bridge is included in its own count. The extension manifest retains its original compatible version 0.5.0.
+
+The buzzer experiment was cancelled and is not part of the current firmware. Multiple vaults (planned firmware v2.8 / companion v0.8) are not a completed or published feature in this checkout.
+
 ## Data and security scope
 
 The Pico derives encryption/authentication keys from the PIN and a random salt using PBKDF2-HMAC-SHA256 with 4,000 iterations. It encrypts the complete credential/settings payload using AES-256-CTR with a fresh random IV per snapshot and authenticates ciphertext plus metadata with HMAC-SHA256. Alternating SD snapshots are verified after writing; they are not an off-card backup. While unlocked, plaintext credentials and keys are present in Pico RAM.
