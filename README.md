@@ -22,10 +22,10 @@ See the [changelog](CHANGELOG.md) for release details and compatibility notes.
 | Release | Changes |
 |---|---|
 | [Firmware v2.8](Pico/v2.8/README.md) / [Companion v0.8](PC/v0.8/README.md) | Custom typing sequences, folders, favourites, Pico cursor editing and companion locking. |
-| [Firmware v2.7.2](Pico/v2.7.2/README.md) | Instant typing defaults **On** when no preference is saved. An explicitly saved Off choice is preserved. |
-| [Firmware v2.7.1](Pico/v2.7.1/README.md) | Introduced Settings → Instant typing to skip the local “Send to focused app” confirmation. |
-| [Firmware v2.7](Pico/v2.7/README.md) | Clearer LCD pairing rejection and retry guidance. |
-| [Companion v0.7](PC/v0.7/README.md) | Better serial-permission, new-PC and physical-pairing guidance; read-only setup checker and setup documentation. |
+| [Firmware v2.7.2](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.7.2-v0.7/Pico/v2.7.2/README.md) | Instant typing defaults **On** when no preference is saved. An explicitly saved Off choice is preserved. |
+| [Firmware v2.7.1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.7.1-v0.7/Pico/v2.7.1/README.md) | Introduced Settings → Instant typing to skip the local “Send to focused app” confirmation. |
+| [Firmware v2.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.7-v0.7/Pico/v2.7/README.md) | Clearer LCD pairing rejection and retry guidance. |
+| [Companion v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.7-v0.7/PC/v0.7/README.md) | Better serial-permission, new-PC and physical-pairing guidance; read-only setup checker and setup documentation. |
 
 **Instant typing affects local selections only.** Companion typing still requires physical approval. With Instant typing On, focus the destination before selecting a local typing action; legacy output still ends with Enter. Custom sequences emit only their listed steps, including Enter only if explicitly added. Toggle the setting Off to restore confirmation. Missing preference data defaults On, malformed/unreadable data falls back Off, and factory reset restores On.
 
@@ -127,17 +127,17 @@ The companion fixtures target v2.8. PUBLICATION.md records the published-layout 
 
 ```text
 Pico/
-  v1/, v1.1/                  Archived prototypes
-  v2/ ... v2.8/             Complete firmware releases, tests and updaters
-  experiments/, legacy/       Earlier code and recovery tools
+  v2.8/                      Current complete firmware release
 PC/
-  v0.1/ ... v0.8/             Complete companion releases and Firefox helpers
+  v0.8/                      Current complete companion release
 AGENTS.md                     Rules for future coding and release work
 PROJECT_STATUS.md             Current implementation and outstanding work
-directory-map.json            Original workspace paths → repository paths
+RELEASES.json                 Current and historical release registry
+ARCHIVES.md                   Links to releases and archive branches
+directory-map.json            Current workspace paths → repository paths
 ```
 
-Each release starts as a filesystem copy of the previous release; only necessary files are edited. Earlier releases remain available. SHA-256 copy comparisons accompany the new releases. GitHub paths differ from the original development workspace; this checkout uses the `Pico/` and `PC/` paths above. Python environments, caches and runtime credential/authentication records are excluded, while bundled CircuitPython `.mpy` libraries are retained.
+Each release starts as a filesystem copy of the previous release; only necessary files are edited. Main keeps only the current version folders; earlier releases are preserved in archive branches, frozen tags and downloadable GitHub Releases. See [the archive index](ARCHIVES.md) and [release workflow](RELEASING.md). SHA-256 copy comparisons accompany the new releases. GitHub paths differ from the original development workspace; this checkout uses the `Pico/` and `PC/` paths above. Python environments, caches and runtime credential/authentication records are excluded, while bundled CircuitPython `.mpy` libraries are retained.
 
 ## Source size
 

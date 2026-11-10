@@ -1,0 +1,10 @@
+{
+  "id": "v2.8-v0.8",
+  "tag": "release-v2.8-v0.8",
+  "firmware": "2.8",
+  "companion": "0.8",
+  "branch": "main",
+  "summary": "Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}

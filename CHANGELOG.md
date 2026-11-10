@@ -29,3 +29,29 @@
 - **Firmware v2.7 / Companion v0.7:** improved pairing rejection guidance, new-PC setup and serial-permission diagnosis; added read-only setup checks and reproducible update instructions.
 
 Older version directories retain their own release documentation.
+
+## Complete archived release index
+
+These retrospective source releases were prepared from preserved version folders. Dates of original releases are not reconstructed. Firmware-only bundles precede the desktop companion; later patches reuse the documented compatible counterpart.
+
+| Release | Changes |
+|---|---|
+| [v2.8-v0.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.8-v0.8) | Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking. |
+| [v2.7.2-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7.2-v0.7) | Instant typing defaults On when absent while preserving explicitly saved Off. |
+| [v2.7.1-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7.1-v0.7) | Optional Instant typing setting skips the local send confirmation; initially Off by default. |
+| [v2.7-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7-v0.7) | Pairing-rejection guidance, new-PC and serial-permission diagnosis, setup checker and reproducible setup instructions. |
+| [v2.6-v0.6](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.6-v0.6) | Clearer storage/USB/local-record failures, faster random-length selection, field counts and a display-rendering seam for future OLED support. |
+| [v2.5.1-v0.5](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.5.1-v0.5) | CircuitPython iterator compatibility fix for the shared typing driver. Companion remains v0.5. |
+| [v2.5-v0.5](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.5-v0.5) | Up to 512-character fields, incremental keyboard output and optional Firefox-assisted combined typing. |
+| [v2.4-v0.4.2](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.4-v0.4.2) | Click the selected credential again to deselect it and hide its action controls. |
+| [v2.4-v0.4.1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.4-v0.4.1) | Companion interface refinements: connection sidebar, independent Edit picker and contextual actions. |
+| [v2.4-v0.4](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.4-v0.4) | Companion credential selection, metadata catalogue, update/delete controls and delayed approved HID typing. |
+| [v2.3-v0.3.1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.3-v0.3.1) | Companion fix for disconnects during slow Pico unlocking: retain and resume the outstanding status request. |
+| [v2.3-v0.3](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.3-v0.3) | Companion updates to a Pico-selected credential, layout-aware generation, approval/progress and uncertain-save reminders. |
+| [v2.2-v0.2](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.2-v0.2) | Authenticated pairing and physically approved saving of new credentials from the companion. |
+| [v2.1-v0.1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.1-v0.1) | Read-only companion device discovery and locked/unlocked status over USB CDC. |
+| [v2.02](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.02) | Random username/password generation in the Pico character editor. |
+| [v2.01](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.01) | Optional SD exposure in maintenance mode and clearer setting, typing and reset messages. |
+| [v2](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2) | Modular firmware, local PIN unlock, encrypted alternating verified SD snapshots, credential editing, USB typing and recovery workflow. |
+| [v1.1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v1.1) | Revised prototype preserved as the known-working baseline for the v2 development workspace. Original validation and upgrade limitations apply. |
+| [v1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v1) | Original archived CircuitPython password-vault prototype. |
