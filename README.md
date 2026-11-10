@@ -2,7 +2,9 @@
 
 A physical password vault built around a Raspberry Pi Pico, a rotary encoder, a 20×4 I²C LCD and a microSD card. Credentials are encrypted on the Pico, stored on the SD card, and typed over USB as keyboard input. A Linux desktop companion provides browsing, editing and optional Firefox field focusing.
 
-**Latest firmware: [v2.7.2](Pico/v2.7.2/README.md)** · **Latest companion: [v0.7](PC/v0.7/README.md)**
+**Latest firmware: [v2.8](Pico/v2.8/README.md)** · **Latest companion: [v0.8](PC/v0.8/README.md)**
+
+See the [changelog](CHANGELOG.md) for release details and compatibility notes.
 
 ## What it does
 
@@ -11,18 +13,21 @@ A physical password vault built around a Raspberry Pi Pico, a rotary encoder, a 
 - Type a username, password, or username → Tab → password → Enter using US or German ISO keyboard mappings.
 - Generate passwords, add/edit/delete entries, and retain two alternating verified encrypted snapshots.
 - Pair one computer. The companion can list site names/usernames and request credential changes or typing, with fresh physical approval on the Pico. Remote unlock and stored-password download are not implemented.
+- Save per-entry typing sequences, folders and favourites; move the Pico editor cursor to insert or delete in place.
+- Lock the Pico from the paired companion, including during pending actions.
 - Optionally use a Firefox helper to focus the intended password field for combined typing.
 
 ## What changed recently
 
 | Release | Changes |
 |---|---|
+| [Firmware v2.8](Pico/v2.8/README.md) / [Companion v0.8](PC/v0.8/README.md) | Custom typing sequences, folders, favourites, Pico cursor editing and companion locking. |
 | [Firmware v2.7.2](Pico/v2.7.2/README.md) | Instant typing defaults **On** when no preference is saved. An explicitly saved Off choice is preserved. |
 | [Firmware v2.7.1](Pico/v2.7.1/README.md) | Introduced Settings → Instant typing to skip the local “Send to focused app” confirmation. |
 | [Firmware v2.7](Pico/v2.7/README.md) | Clearer LCD pairing rejection and retry guidance. |
 | [Companion v0.7](PC/v0.7/README.md) | Better serial-permission, new-PC and physical-pairing guidance; read-only setup checker and setup documentation. |
 
-**Instant typing affects local selections only.** Companion typing still requires physical approval. With Instant typing On, focus the destination before selecting a local typing action; output still ends with Enter. Toggle the setting Off to restore confirmation. Missing preference data defaults On, malformed/unreadable data falls back Off, and factory reset restores On.
+**Instant typing affects local selections only.** Companion typing still requires physical approval. With Instant typing On, focus the destination before selecting a local typing action; legacy output still ends with Enter. Custom sequences emit only their listed steps, including Enter only if explicitly added. Toggle the setting Off to restore confirmation. Missing preference data defaults On, malformed/unreadable data falls back Off, and factory reset restores On.
 
 ## Hardware and wiring
 
@@ -44,8 +49,8 @@ Download/extract the repository or clone it, then work from the repository root.
 git clone https://github.com/Mythic-mods-stuff/Bit-warden-analog.git
 cd Bit-warden-analog
 sudo pacman -S --needed python python-pip gtk4 python-gobject
-./PC/v0.7/check-setup.sh
-./PC/v0.7/run.sh
+./PC/v0.8/check-setup.sh
+./PC/v0.8/run.sh
 ```
 
 The launcher creates a local virtual environment and installs pyserial. The setup checker does not open serial ports, change permissions or read secrets. Run the companion as your normal desktop user.
@@ -56,7 +61,7 @@ If serial access is denied and your account is not in `uucp`:
 sudo usermod -aG uucp "$USER"
 ```
 
-**Log out of the desktop completely and log back in.** Replugging the Pico or opening a terminal does not update an old session's groups. If membership is already active, inspect device ownership/ACLs rather than repeatedly adding the group. See [setup and troubleshooting](PC/v0.7/docs/setup.md) for full instructions and other Linux distributions. Do not run the companion as root or make serial ports world-writable.
+**Log out of the desktop completely and log back in.** Replugging the Pico or opening a terminal does not update an old session's groups. If membership is already active, inspect device ownership/ACLs rather than repeatedly adding the group. See [setup and troubleshooting](PC/v0.8/docs/setup.md) for full instructions and other Linux distributions. Do not run the companion as root or make serial ports world-writable.
 
 ## Pair the computer
 
@@ -72,20 +77,20 @@ If the Pico remembers an old PC but the new PC has no matching record, choose **
 Close the companion. Hold the encoder button while connecting the Pico, then release it to enter maintenance. Mount CIRCUITPY if necessary. From the repository root:
 
 ```sh
-./Pico/v2.7.2/update.sh --dry-run
-./Pico/v2.7.2/update.sh
+./Pico/v2.8/update.sh --dry-run
+./Pico/v2.8/update.sh
 ```
 
 For another mount location:
 
 ```sh
-./Pico/v2.7.2/update.sh --target /your/CIRCUITPY --dry-run
-./Pico/v2.7.2/update.sh --target /your/CIRCUITPY
+./Pico/v2.8/update.sh --target /your/CIRCUITPY --dry-run
+./Pico/v2.8/update.sh --target /your/CIRCUITPY
 ```
 
 The default target is `/run/media/user/CIRCUITPY`. The updater verifies the maintenance target, copies only changed/new firmware, skips identical files, and verifies the installed bytes. It preserves SD data, PIN, pairing, preferences and device `settings.toml`. Eject visible drives, unplug, then reconnect without holding the button.
 
-Use the **v2.7.2 updater directly**. The preserved `PC/v0.7/update.sh` wrapper targets its original paired release, v2.7. Do not use that wrapper to install v2.7.2. Do not format the SD or reinstall CircuitPython for an ordinary update. If interrupted, remain in maintenance and rerun the update before normal use.
+Use **Pico/v2.8/update.sh** or the matching **PC/v0.8/update.sh** wrapper. **Older firmware cannot read snapshots once new entry metadata is saved**; read the [rollback limits](Pico/v2.8/docs/rollback.md) before downgrading. Do not format the SD or reinstall CircuitPython for an ordinary update. If interrupted, remain in maintenance and rerun the update before normal use.
 
 These updaters are for existing supported vault installations. A universal first-install wizard, automated CircuitPython flashing and support for other operating systems are future work.
 
@@ -94,39 +99,39 @@ These updaters are for existing supported vault installations. A universal first
 For a new native Linux Firefox setup, register the helper explicitly:
 
 ```sh
-./PC/v0.7/firefox/install-host.sh
+./PC/v0.8/firefox/install-host.sh
 ```
 
-In Firefox open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on**, and load `PC/v0.7/firefox/manifest.json`. Refresh the login page, enable **Settings → Firefox focus: On** on the Pico, and request combined typing through the companion. Focus the username input before the approval delay expires.
+In Firefox open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on**, and load `PC/v0.8/firefox/manifest.json`. Refresh the login page, enable **Settings → Firefox focus: On** on the Pico, and request combined typing through the companion. Focus the username input before the approval delay expires.
 
 Temporary add-ons must be loaded again after Firefox restarts. The native-helper registration persists. Keep the registered helper directory in place; the installer refuses to overwrite a different existing registration. An existing compatible v0.5/v0.6/v0.7 helper need not be reinstalled merely for a firmware update.
 
-The helper selects fields without reading credential values. Ambiguous forms, iframes and unsupported pages can fail; assisted typing stops rather than silently falling back to Tab. See [Firefox instructions and limitations](PC/v0.7/firefox/README.md).
+Custom sequences require Firefox focus Off; the helper remains available for existing combined typing. The helper selects fields without reading credential values. Ambiguous forms, iframes and unsupported pages can fail; assisted typing stops rather than silently falling back to Tab. See [Firefox instructions and limitations](PC/v0.8/firefox/README.md).
 
 ## Tests and validation
 
-The development build passed **174 firmware tests** and **115 companion tests against v2.7.2**. Host tests use dummy data, mocked hardware and temporary files. Hardware acceptance remains separate. See [firmware validation](Pico/v2.7.2/docs/validation.md) and [published-layout validation](PUBLICATION.md).
+The development build passed **186 firmware tests** and **126 companion tests against v2.8**, including GTK tests. Host tests use dummy data, mocked hardware and temporary files. Hardware acceptance remains separate. See [firmware validation](Pico/v2.8/docs/validation.md) and [published-layout validation](PUBLICATION.md).
 
 From the repository root:
 
 ```sh
-./PC/v0.7/run.sh --help
-./PC/v0.7/.venv/bin/python -m pip install -r PC/v0.7/requirements-test.txt
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.7/.venv/bin/python -m unittest discover -s Pico/v2.7.2/tests
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.7/.venv/bin/python -m unittest discover -s PC/v0.7/tests
+./PC/v0.8/run.sh --help
+./PC/v0.8/.venv/bin/python -m pip install -r PC/v0.8/requirements-test.txt
+PYTHONDONTWRITEBYTECODE=1 ./PC/v0.8/.venv/bin/python -m unittest discover -s Pico/v2.8/tests
+PYTHONDONTWRITEBYTECODE=1 ./PC/v0.8/.venv/bin/python -m unittest discover -s PC/v0.8/tests
 ```
 
-The companion's preserved fixtures target its original firmware release, v2.7. PUBLICATION.md records the additional compatibility run against v2.7.2. Browser DOM tests are a separate Selenium/Firefox suite.
+The companion fixtures target v2.8. PUBLICATION.md records the published-layout checks. Browser DOM tests are a separate Selenium/Firefox suite.
 
 ## Repository layout and development
 
 ```text
 Pico/
   v1/, v1.1/                  Archived prototypes
-  v2/ ... v2.7.2/             Complete firmware releases, tests and updaters
+  v2/ ... v2.8/             Complete firmware releases, tests and updaters
   experiments/, legacy/       Earlier code and recovery tools
 PC/
-  v0.1/ ... v0.7/             Complete companion releases and Firefox helpers
+  v0.1/ ... v0.8/             Complete companion releases and Firefox helpers
 AGENTS.md                     Rules for future coding and release work
 PROJECT_STATUS.md             Current implementation and outstanding work
 directory-map.json            Original workspace paths → repository paths
@@ -136,15 +141,15 @@ Each release starts as a filesystem copy of the previous release; only necessary
 
 ## Source size
 
-Counts checked on 9 November 2026. These are physical source-file lines, including comments and blank lines; tests, bundled libraries, environments, manifests and setup/update scripts are excluded. See [SOURCE_COUNTS.json](SOURCE_COUNTS.json) for per-file counts and SHA-256 hashes.
+Counts checked on 10 November 2026. These are physical source-file lines, including comments and blank lines; tests, bundled libraries, environments, manifests and setup/update scripts are excluded. See [SOURCE_COUNTS.json](SOURCE_COUNTS.json) for per-file counts and SHA-256 hashes.
 
 | Component | Current release | Source lines |
 |---|---|---:|
-| Pico firmware | v2.7.2 | 2,484 |
-| Desktop companion | v0.7 | 1,767 |
-| Firefox extension JavaScript | bundled with v0.7 | 100 |
-| Firefox native helper Python | bundled with v0.7 | 75 |
-| Total | | 4,426 |
+| Pico firmware | v2.8 | 2,630 |
+| Desktop companion | v0.8 | 1,978 |
+| Firefox extension JavaScript | bundled with v0.8 | 100 |
+| Firefox native helper Python | bundled with v0.8 | 75 |
+| Total | | 4,783 |
 
 The Firefox component has 175 lines when the extension and native helper are combined. The companion's focus bridge is included in its own count. The extension manifest retains its original compatible version 0.5.0.
 

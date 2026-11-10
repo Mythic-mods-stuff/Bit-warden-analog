@@ -25,5 +25,7 @@
   "v2.7": "Pico/v2.7",
   "v2.7.1": "Pico/v2.7.1",
   "v2.7.2": "Pico/v2.7.2",
-  "companion-app-v0.7": "PC/v0.7"
+  "companion-app-v0.7": "PC/v0.7",
+  "v2.8": "Pico/v2.8",
+  "companion-app-v0.8": "PC/v0.8"
 }

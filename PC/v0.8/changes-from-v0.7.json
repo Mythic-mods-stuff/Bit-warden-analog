@@ -1,0 +1,302 @@
+{
+  "base": "PC/v0.7",
+  "release": "PC/v0.8",
+  "algorithm": "SHA-256",
+  "excluded": [
+    ".venv/",
+    "__pycache__/",
+    ".pytest_cache/",
+    "*.pyc",
+    "changes-from-v0.7.json"
+  ],
+  "counts": {
+    "copied": 31,
+    "changed": 14,
+    "added": 2,
+    "removed": 0
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "status": "copied",
+      "previous_sha256": "c545a5781156126a98fb619a31df1572faf6395361b1b617b926acb5b9076563",
+      "sha256": "c545a5781156126a98fb619a31df1572faf6395361b1b617b926acb5b9076563"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "status": "changed",
+      "previous_sha256": "db4e48e85df113d91bfdf2cca84ce8ab044ca36fa9e71348247ff64f89b8659c",
+      "sha256": "77de50a206ce88f24dcd82b4422775438a36420aebb8a607ac242b9fadb10c89"
+    },
+    {
+      "path": "README.md",
+      "status": "changed",
+      "previous_sha256": "a938bf5df0fcc73eeb5ef2c9aec78cb1d87ba674bbaccd199a95dad6de524ef3",
+      "sha256": "9e4f1792dbbc6f461923ac6ff2f044037d6c2ab61d3e84fc3ec08b66196ac609"
+    },
+    {
+      "path": "changes-from-v0.1.json",
+      "status": "copied",
+      "previous_sha256": "0161387e193f47ae3fcfe321df010f7596a00ef980734bec2e97b702fd6430fa",
+      "sha256": "0161387e193f47ae3fcfe321df010f7596a00ef980734bec2e97b702fd6430fa"
+    },
+    {
+      "path": "changes-from-v0.2.json",
+      "status": "copied",
+      "previous_sha256": "3cfe27e9912664bb1c621328fb2e0d13ea22b3e939c2a9982a2ef467088e514f",
+      "sha256": "3cfe27e9912664bb1c621328fb2e0d13ea22b3e939c2a9982a2ef467088e514f"
+    },
+    {
+      "path": "changes-from-v0.3.1.json",
+      "status": "copied",
+      "previous_sha256": "20779905c97db68fa22a79c3ae4f6661a934dab194feb9da4dfe7ebef980f297",
+      "sha256": "20779905c97db68fa22a79c3ae4f6661a934dab194feb9da4dfe7ebef980f297"
+    },
+    {
+      "path": "changes-from-v0.3.json",
+      "status": "copied",
+      "previous_sha256": "cd6d26e91f7f5fe5028b8b7eba4aac7a0ae5b75b25c783bd0b5b8a910b83ccdd",
+      "sha256": "cd6d26e91f7f5fe5028b8b7eba4aac7a0ae5b75b25c783bd0b5b8a910b83ccdd"
+    },
+    {
+      "path": "changes-from-v0.4.1.json",
+      "status": "copied",
+      "previous_sha256": "2c55cab16092ec3502c8eced0fa1a99a30efde71f2aa06afbeccdf8fe435e5e0",
+      "sha256": "2c55cab16092ec3502c8eced0fa1a99a30efde71f2aa06afbeccdf8fe435e5e0"
+    },
+    {
+      "path": "changes-from-v0.4.json",
+      "status": "copied",
+      "previous_sha256": "a507fc1b0aa24ddf274220c2ec375742e4d4a599408432292fd3966be9bec750",
+      "sha256": "a507fc1b0aa24ddf274220c2ec375742e4d4a599408432292fd3966be9bec750"
+    },
+    {
+      "path": "changes-from-v0.6.json",
+      "status": "copied",
+      "previous_sha256": "03b5cd9e8b540411d71b11f8a0dcde276bb5574ef02286ad0e7126cc4648eb5d",
+      "sha256": "03b5cd9e8b540411d71b11f8a0dcde276bb5574ef02286ad0e7126cc4648eb5d"
+    },
+    {
+      "path": "check-setup.sh",
+      "status": "changed",
+      "previous_sha256": "5ec23eb5affa3360a147660a4ba26b4e8e3c0cbd98e6f81e809fbc42b12abaf2",
+      "sha256": "12001269c6082ab79804cacd7dd88020cd3f56b36db0e52173e1a0a2b187b4ba"
+    },
+    {
+      "path": "docs/setup.md",
+      "status": "changed",
+      "previous_sha256": "47b0f592e17674912d8c7ff7bc75c5dcc76ae29d1c91198e4e683a08dc0784a7",
+      "sha256": "676703be6486e55b8b0a1477e9321fa71b3861ec59e754face1e6a2845bfcf21"
+    },
+    {
+      "path": "firefox/README.md",
+      "status": "changed",
+      "previous_sha256": "bb3327ad8e01a2b50c58b826c79fec2b9bd43dd612471e2c3f312fa29da2c28c",
+      "sha256": "2d4ed9e33d7814f72af48684196eb53a9bc8f81ceac672b8cccd1d3893712e7d"
+    },
+    {
+      "path": "firefox/background.js",
+      "status": "copied",
+      "previous_sha256": "ede2342f054d812ff38dd8f12d4b45aa301b2e20b266635171f4828f34b088bb",
+      "sha256": "ede2342f054d812ff38dd8f12d4b45aa301b2e20b266635171f4828f34b088bb"
+    },
+    {
+      "path": "firefox/focus.js",
+      "status": "copied",
+      "previous_sha256": "cb30d0c3b25dae44aa543e854453a66e946a992f5813a952e18cf70333a72f5f",
+      "sha256": "cb30d0c3b25dae44aa543e854453a66e946a992f5813a952e18cf70333a72f5f"
+    },
+    {
+      "path": "firefox/install-host.sh",
+      "status": "copied",
+      "previous_sha256": "c31392febd9f994a9983bfe661a6b593f2c8c6df12a273864c28b75d5efce681",
+      "sha256": "c31392febd9f994a9983bfe661a6b593f2c8c6df12a273864c28b75d5efce681"
+    },
+    {
+      "path": "firefox/manifest.json",
+      "status": "copied",
+      "previous_sha256": "bbfd200231184f23d4bdfd13458955fe0792c4e1089b8fc8cc40891dd8432961",
+      "sha256": "bbfd200231184f23d4bdfd13458955fe0792c4e1089b8fc8cc40891dd8432961"
+    },
+    {
+      "path": "firefox/native_host.py",
+      "status": "copied",
+      "previous_sha256": "ff3917300bb64ce61ba5b363f50f5ede1c53ffb8618c30d85d42ecc77c599f2e",
+      "sha256": "ff3917300bb64ce61ba5b363f50f5ede1c53ffb8618c30d85d42ecc77c599f2e"
+    },
+    {
+      "path": "firefox/tests/test_background.js",
+      "status": "copied",
+      "previous_sha256": "edd28f4d0e47c1c5af0ddc27cc2ca628e77a934d83f0d93d198f17bbb4315dcf",
+      "sha256": "edd28f4d0e47c1c5af0ddc27cc2ca628e77a934d83f0d93d198f17bbb4315dcf"
+    },
+    {
+      "path": "firefox/tests/test_firefox_dom.py",
+      "status": "copied",
+      "previous_sha256": "bf408af81975db9ffe678c70b8f6b2f54b6d90d728ebe6154182adf621b0c468",
+      "sha256": "bf408af81975db9ffe678c70b8f6b2f54b6d90d728ebe6154182adf621b0c468"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "status": "copied",
+      "previous_sha256": "48272cc98782c33ba0e845ffbf43eb3fb969d976e122022f1a0a6b0fc086836c",
+      "sha256": "48272cc98782c33ba0e845ffbf43eb3fb969d976e122022f1a0a6b0fc086836c"
+    },
+    {
+      "path": "requirements-test.txt",
+      "status": "copied",
+      "previous_sha256": "3be6de11e35483949e4d55f6143e44a3c2b0d3d30da3b520e1a57b2886fca101",
+      "sha256": "3be6de11e35483949e4d55f6143e44a3c2b0d3d30da3b520e1a57b2886fca101"
+    },
+    {
+      "path": "requirements.txt",
+      "status": "copied",
+      "previous_sha256": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9",
+      "sha256": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9"
+    },
+    {
+      "path": "run.sh",
+      "status": "copied",
+      "previous_sha256": "5b7e0769e287465033557d64f683e386cc22defbf01e49372fdd779f2ee63ae4",
+      "sha256": "5b7e0769e287465033557d64f683e386cc22defbf01e49372fdd779f2ee63ae4"
+    },
+    {
+      "path": "tests/test_browser.py",
+      "status": "copied",
+      "previous_sha256": "a692a2a9fc94647e1fc88b43014f05ef7ccaf7371437c1d7c8fc755f173b296e",
+      "sha256": "a692a2a9fc94647e1fc88b43014f05ef7ccaf7371437c1d7c8fc755f173b296e"
+    },
+    {
+      "path": "tests/test_busy_unlock.py",
+      "status": "copied",
+      "previous_sha256": "0f27a0a1cc509fd6300e7a0a3fbbdf9418336036419acc92c79f08c6e72e5806",
+      "sha256": "0f27a0a1cc509fd6300e7a0a3fbbdf9418336036419acc92c79f08c6e72e5806"
+    },
+    {
+      "path": "tests/test_editing.py",
+      "status": "copied",
+      "previous_sha256": "53511b87a12fa7ceaaa75fd7e104204b10d06a5e0a33d2ddf54461b6809d5d3c",
+      "sha256": "53511b87a12fa7ceaaa75fd7e104204b10d06a5e0a33d2ddf54461b6809d5d3c"
+    },
+    {
+      "path": "tests/test_focus.py",
+      "status": "copied",
+      "previous_sha256": "5e4876486dea475c02d75db7ff6ab5ddae90ab2921528e3d3c9b1dd35944bd05",
+      "sha256": "5e4876486dea475c02d75db7ff6ab5ddae90ab2921528e3d3c9b1dd35944bd05"
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "status": "changed",
+      "previous_sha256": "af5a4d10db09540fc4893127864f162e8c1312cc8c65512972e51d23583f09f5",
+      "sha256": "4ba1e2380224483782aff842b83e3076ade7595fbdb4424c930ca4de99b69fee"
+    },
+    {
+      "path": "tests/test_reliability.py",
+      "status": "copied",
+      "previous_sha256": "fc2d392517299b771e45ecd86e5c4348116dfe702b8e1b95adaf8094a3d5616c",
+      "sha256": "fc2d392517299b771e45ecd86e5c4348116dfe702b8e1b95adaf8094a3d5616c"
+    },
+    {
+      "path": "tests/test_saving.py",
+      "status": "changed",
+      "previous_sha256": "fcca94724192fcd264a1364401c185010db714d0c25363734b2cbf96a78da5fe",
+      "sha256": "762cb88870752ccd17d3ac5f58bf7ee22f2abea6955cc9556d9aaa72fabcbc28"
+    },
+    {
+      "path": "tests/test_ui.py",
+      "status": "changed",
+      "previous_sha256": "b7bb388a1ab7a67bda71318899aebe53fea6126deb52b49b4cb082a3039a681d",
+      "sha256": "3086f0f5651215f5c35c3dcd095efff0337a351fbd302905347da8bb3708ac32"
+    },
+    {
+      "path": "tests/test_v07.py",
+      "status": "copied",
+      "previous_sha256": "cca1028914ddcb1653b5e72d0ac6f93d70d6a377cea190562c2bbd422d859aaf",
+      "sha256": "cca1028914ddcb1653b5e72d0ac6f93d70d6a377cea190562c2bbd422d859aaf"
+    },
+    {
+      "path": "tests/test_v08.py",
+      "status": "added",
+      "previous_sha256": null,
+      "sha256": "ca523d9a32e907f2f79974ce62c67faee2f44faccff57d60354fa79d72867479"
+    },
+    {
+      "path": "update.sh",
+      "status": "changed",
+      "previous_sha256": "e25ca8d897d3f42f264f90aa769561b1ce182f1b2a0f1bc55ba51ed65b13d4c4",
+      "sha256": "d27cda78117e5622cfc5c57b5c2b483a5d3111bc7f5563dcd266c1df0bef54f0"
+    },
+    {
+      "path": "vault_companion/__init__.py",
+      "status": "changed",
+      "previous_sha256": "45a00d19b46ee5efaf7a1c17235f907b68203cf7ecd5341a663d3bd8975b2e4e",
+      "sha256": "88f95809c233bb35bb4f61ca0e499894c911239d5d04b7cd4713cf896adfc3d5"
+    },
+    {
+      "path": "vault_companion/__main__.py",
+      "status": "changed",
+      "previous_sha256": "0b5c0ec3bdb6bfe78cdb558421a49a66edcd3bc7cdbae4d1420d70d0347b5966",
+      "sha256": "6d85218863ec0d101924da6a646f8445db2c06baee5b057c4266a8fbac256ec5"
+    },
+    {
+      "path": "vault_companion/device.py",
+      "status": "changed",
+      "previous_sha256": "93fdd9681b4f4fa43b2425ccb09ef081e34d36d110c2671aade095ce825fed76",
+      "sha256": "7e0af71a4de89ab135c3283172fead8fbb98e97714a6479f14ef4d0b429c7224"
+    },
+    {
+      "path": "vault_companion/entry_options.py",
+      "status": "added",
+      "previous_sha256": null,
+      "sha256": "4f73970c5d07c62977c870ac7c38035453cebbf2f245f785c904084743185edf"
+    },
+    {
+      "path": "vault_companion/errors.py",
+      "status": "copied",
+      "previous_sha256": "ea6a2e1154363cd965416e9a6f1777fb16f01b9af8a2e8bfcce7bdf78103c313",
+      "sha256": "ea6a2e1154363cd965416e9a6f1777fb16f01b9af8a2e8bfcce7bdf78103c313"
+    },
+    {
+      "path": "vault_companion/focus_bridge.py",
+      "status": "copied",
+      "previous_sha256": "ac87ebbcc849ef3d974921b387189b71558b2e98c9fb45e1fb50ba66a8aad6f1",
+      "sha256": "ac87ebbcc849ef3d974921b387189b71558b2e98c9fb45e1fb50ba66a8aad6f1"
+    },
+    {
+      "path": "vault_companion/generator.py",
+      "status": "copied",
+      "previous_sha256": "4bdce8c7a1429c87a4db9b42da3ff9d37e6a34294ad202e2c158805f5de77c85",
+      "sha256": "4bdce8c7a1429c87a4db9b42da3ff9d37e6a34294ad202e2c158805f5de77c85"
+    },
+    {
+      "path": "vault_companion/outcomes.py",
+      "status": "copied",
+      "previous_sha256": "d4587b7a0da366a915e590fecbd8881f3631504f269a33f4f91e142827579296",
+      "sha256": "d4587b7a0da366a915e590fecbd8881f3631504f269a33f4f91e142827579296"
+    },
+    {
+      "path": "vault_companion/pairing.py",
+      "status": "copied",
+      "previous_sha256": "b9d3e85de1cbe17025b3de671d9b356c0f49e71647dc35692c389cc4720f0fa1",
+      "sha256": "b9d3e85de1cbe17025b3de671d9b356c0f49e71647dc35692c389cc4720f0fa1"
+    },
+    {
+      "path": "vault_companion/preferences.py",
+      "status": "copied",
+      "previous_sha256": "5eb83ad9ba0f28a34a615e3196bb81bdb180779d63c0b0abc7efc21aa10163e9",
+      "sha256": "5eb83ad9ba0f28a34a615e3196bb81bdb180779d63c0b0abc7efc21aa10163e9"
+    },
+    {
+      "path": "vault_companion/protocol.py",
+      "status": "changed",
+      "previous_sha256": "3c51fafa3c46977ec2be6f138050b806f063ab39c03f78a7be67e114897b2e57",
+      "sha256": "6de89c39f7069e89f70d78626fbf9d365b5d6847a73b52f561ef272ed35358e7"
+    },
+    {
+      "path": "vault_companion/ui.py",
+      "status": "changed",
+      "previous_sha256": "5084c3a24bf2328e73810e0a51a989622526d7650310feb894c5c7bc4c9a3682",
+      "sha256": "5065c4ec99024dee6427979c729946dd9b4807ab488d33b261f4f57b4d859c57"
+    }
+  ]
+}

@@ -1,3 +1,9 @@
+# Current release status — 10 November 2026
+
+Current releases: firmware [v2.8](Pico/v2.8/README.md), companion [v0.8](PC/v0.8/README.md). See [changelog](CHANGELOG.md), [validation](Pico/v2.8/docs/validation.md) and [publication checks](PUBLICATION.md). The new release adds sequences, folders, favourites, cursor editing and authenticated companion locking, with local PIN unlock retained. Earlier firmware cannot read new metadata snapshots. Publication does not install firmware; hardware acceptance remains outstanding.
+
+The sections below retain the previous status history. Their dated current-release references are historical.
+
 # Project status
 
 Updated 10 November 2026. Read AGENTS.md before coding. Latest firmware: Pico/v2.7.2. Latest companion: PC/v0.7. Publication mapping from the original workspace is recorded in directory-map.json.
