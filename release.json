@@ -1,0 +1,10 @@
+{
+  "id": "v2.4-v0.4",
+  "tag": "release-v2.4-v0.4",
+  "firmware": "2.4",
+  "companion": "0.4",
+  "branch": "archive/v2.4-v0.4",
+  "summary": "Companion credential selection, metadata catalogue, update/delete controls and delayed approved HID typing.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
