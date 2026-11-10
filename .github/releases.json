@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "current": "v2.8-v0.8",
   "repository": "Mythic-mods-stuff/Bit-warden-analog",
   "releases": [
@@ -8,7 +8,6 @@
       "tag": "release-v1",
       "firmware": "1",
       "companion": null,
-      "branch": "archive/v1",
       "summary": "Original archived CircuitPython password-vault prototype."
     },
     {
@@ -16,7 +15,6 @@
       "tag": "release-v1.1",
       "firmware": "1.1",
       "companion": null,
-      "branch": "archive/v1.1",
       "summary": "Revised prototype preserved as the known-working baseline for the v2 development workspace. Original validation and upgrade limitations apply."
     },
     {
@@ -24,7 +22,6 @@
       "tag": "release-v2",
       "firmware": "2",
       "companion": null,
-      "branch": "archive/v2",
       "summary": "Modular firmware, local PIN unlock, encrypted alternating verified SD snapshots, credential editing, USB typing and recovery workflow."
     },
     {
@@ -32,7 +29,6 @@
       "tag": "release-v2.01",
       "firmware": "2.01",
       "companion": null,
-      "branch": "archive/v2.01",
       "summary": "Optional SD exposure in maintenance mode and clearer setting, typing and reset messages."
     },
     {
@@ -40,7 +36,6 @@
       "tag": "release-v2.02",
       "firmware": "2.02",
       "companion": null,
-      "branch": "archive/v2.02",
       "summary": "Random username/password generation in the Pico character editor."
     },
     {
@@ -48,7 +43,6 @@
       "tag": "release-v2.1-v0.1",
       "firmware": "2.1",
       "companion": "0.1",
-      "branch": "archive/v2.1-v0.1",
       "summary": "Read-only companion device discovery and locked/unlocked status over USB CDC."
     },
     {
@@ -56,7 +50,6 @@
       "tag": "release-v2.2-v0.2",
       "firmware": "2.2",
       "companion": "0.2",
-      "branch": "archive/v2.2-v0.2",
       "summary": "Authenticated pairing and physically approved saving of new credentials from the companion."
     },
     {
@@ -64,7 +57,6 @@
       "tag": "release-v2.3-v0.3",
       "firmware": "2.3",
       "companion": "0.3",
-      "branch": "archive/v2.3-v0.3",
       "summary": "Companion updates to a Pico-selected credential, layout-aware generation, approval/progress and uncertain-save reminders."
     },
     {
@@ -72,7 +64,6 @@
       "tag": "release-v2.3-v0.3.1",
       "firmware": "2.3",
       "companion": "0.3.1",
-      "branch": "archive/v2.3-v0.3.1",
       "summary": "Companion fix for disconnects during slow Pico unlocking: retain and resume the outstanding status request."
     },
     {
@@ -80,7 +71,6 @@
       "tag": "release-v2.4-v0.4",
       "firmware": "2.4",
       "companion": "0.4",
-      "branch": "archive/v2.4-v0.4",
       "summary": "Companion credential selection, metadata catalogue, update/delete controls and delayed approved HID typing."
     },
     {
@@ -88,7 +78,6 @@
       "tag": "release-v2.4-v0.4.1",
       "firmware": "2.4",
       "companion": "0.4.1",
-      "branch": "archive/v2.4-v0.4.1",
       "summary": "Companion interface refinements: connection sidebar, independent Edit picker and contextual actions."
     },
     {
@@ -96,7 +85,6 @@
       "tag": "release-v2.4-v0.4.2",
       "firmware": "2.4",
       "companion": "0.4.2",
-      "branch": "archive/v2.4-v0.4.2",
       "summary": "Click the selected credential again to deselect it and hide its action controls."
     },
     {
@@ -104,7 +92,6 @@
       "tag": "release-v2.5-v0.5",
       "firmware": "2.5",
       "companion": "0.5",
-      "branch": "archive/v2.5-v0.5",
       "summary": "Up to 512-character fields, incremental keyboard output and optional Firefox-assisted combined typing."
     },
     {
@@ -112,7 +99,6 @@
       "tag": "release-v2.5.1-v0.5",
       "firmware": "2.5.1",
       "companion": "0.5",
-      "branch": "archive/v2.5.1-v0.5",
       "summary": "CircuitPython iterator compatibility fix for the shared typing driver. Companion remains v0.5."
     },
     {
@@ -120,7 +106,6 @@
       "tag": "release-v2.6-v0.6",
       "firmware": "2.6",
       "companion": "0.6",
-      "branch": "archive/v2.6-v0.6",
       "summary": "Clearer storage/USB/local-record failures, faster random-length selection, field counts and a display-rendering seam for future OLED support."
     },
     {
@@ -128,7 +113,6 @@
       "tag": "release-v2.7-v0.7",
       "firmware": "2.7",
       "companion": "0.7",
-      "branch": "archive/v2.7-v0.7",
       "summary": "Pairing-rejection guidance, new-PC and serial-permission diagnosis, setup checker and reproducible setup instructions."
     },
     {
@@ -136,7 +120,6 @@
       "tag": "release-v2.7.1-v0.7",
       "firmware": "2.7.1",
       "companion": "0.7",
-      "branch": "archive/v2.7.1-v0.7",
       "summary": "Optional Instant typing setting skips the local send confirmation; initially Off by default."
     },
     {
@@ -144,22 +127,17 @@
       "tag": "release-v2.7.2-v0.7",
       "firmware": "2.7.2",
       "companion": "0.7",
-      "branch": "archive/v2.7.2-v0.7",
       "summary": "Instant typing defaults On when absent while preserving explicitly saved Off."
     },
     {
       "id": "v2.8-v0.8",
-      "tag": "release-v2.8-v0.8",
+      "tag": "release-v2.8-v0.8-source-r2",
       "firmware": "2.8",
       "companion": "0.8",
-      "branch": "main",
-      "summary": "Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking."
+      "summary": "Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking.",
+      "previous_tag": "release-v2.8-v0.8",
+      "validation": "186 firmware and 126 companion tests passed, including GTK; physical hardware acceptance remains separate."
     }
   ],
-  "extra_archives": [
-    {
-      "branch": "archive/legacy",
-      "tag": "archive-legacy-20261110"
-    }
-  ]
+  "legacy_tag": "archive-legacy-20261110"
 }

@@ -1,10 +1,9 @@
 import copy
 import importlib.util
-import io
 import json
 import tempfile
-import unittest
 import zipfile
+import unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,10 +14,10 @@ spec.loader.exec_module(releases)
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
-        self.registry = {'schema': 1, 'repository': 'owner/repo', 'current': 'v2.8-v0.8', 'releases': [{'id': 'v2.8-v0.8', 'tag': 'release-v2.8-v0.8', 'firmware': '2.8', 'companion': '0.8', 'branch': 'main', 'summary': 'Example'}]}
+        self.registry = {'schema': 2, 'repository': 'owner/repo', 'current': 'v2.8-v0.8', 'releases': [{'id': 'v2.8-v0.8', 'tag': 'release-v2.8-v0.8', 'firmware': '2.8', 'companion': '0.8', 'summary': 'Example'}]}
         self.record = self.registry['releases'][0]
 
-    def test_registry_rejects_duplicate_and_conflicting_release_names(self):
+    def test_registry_rejects_duplicates_and_archive_branches(self):
         releases.validate_registry(self.registry)
         for change in ('duplicate', 'branch', 'tag', 'path'):
             registry = copy.deepcopy(self.registry)
@@ -26,74 +25,124 @@ class ReleaseTests(unittest.TestCase):
                 registry['releases'].append(copy.deepcopy(self.record))
             elif change == 'path':
                 registry['releases'][0]['firmware'] = '../../private'
+            elif change == 'branch':
+                registry['releases'][0]['branch'] = 'archive/old'
             else:
-                registry['releases'][0][change] = 'wrong'
+                registry['releases'][0]['tag'] = 'wrong'
             with self.assertRaises(ValueError):
                 releases.validate_registry(registry)
 
-    def test_extra_archive_cannot_escape_namespace_or_duplicate_release(self):
-        for branch in ('main', 'archive/../private', 'archive/a b'):
-            registry = dict(self.registry, extra_archives=[{'branch': branch, 'tag': 'archive-tag'}])
-            with self.assertRaises(ValueError):
-                releases.validate_registry(registry)
-
-    def archive(self, extra=None):
-        files = {'Pico/v2.8/firmware/code.py': b'pass\n', 'PC/v0.8/run.sh': b'exit 0\n', 'RELEASE.md': b'Notes\n', 'CHANGELOG.md': b'Changes\n'}
-        files.update(extra or {})
-        stream = io.BytesIO()
-        with zipfile.ZipFile(stream, 'w') as archive:
-            for name, data in files.items():
-                archive.writestr(name, data)
-        return stream.getvalue()
-
-    def check(self, data):
-        with patch.object(releases, 'git', return_value='commit'), patch.object(releases, 'run') as run:
-            run.return_value.stdout = data
-            return releases.checked_archive(self.record)
-
-    def test_archive_rejects_old_versions_and_private_runtime_records(self):
-        self.assertEqual(len(self.check(self.archive())), 4)
-        for name in ('Pico/v2.7/firmware/code.py', 'private/key.txt', '.venv/example', 'Pico/v2.8/vault-a.json', '../escape'):
-            with self.assertRaises(ValueError):
-                self.check(self.archive({name: b'dummy'}))
-
-    def test_archive_rejects_private_key_markers(self):
+    def test_packaging_refresh_preserves_original_tag_reference(self):
+        self.record['previous_tag'] = self.record['tag']
+        self.record['tag'] += '-source-r2'
+        releases.validate_registry(self.registry)
+        self.record['previous_tag'] = 'unrelated'
         with self.assertRaises(ValueError):
-            self.check(self.archive({'example.txt': b'-----BEGIN ' + b'PRIVATE KEY-----'}))
+            releases.validate_registry(self.registry)
 
-    def test_build_creates_verifiable_member_checksums_and_asset_digest(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            files = self.check(self.archive())
-            with patch.object(releases, 'checked_archive', return_value=files):
-                zip_path, sums, notes = releases.build(self.record, Path(temporary))
-            digest, name = sums.read_text().strip().split('  ', 1)
-            self.assertEqual(name, zip_path.name)
-            self.assertEqual(digest, releases.hashlib.sha256(zip_path.read_bytes()).hexdigest())
-            self.assertEqual(notes.read_bytes(), b'Notes\n')
-            with zipfile.ZipFile(zip_path) as archive:
-                manifest = archive.read('CHECKSUMS.sha256').decode()
-                for line in manifest.splitlines():
-                    digest, name = line.split('  ', 1)
-                    self.assertEqual(digest, releases.hashlib.sha256(archive.read(name)).hexdigest())
+    def test_source_validation_rejects_extra_old_versions_and_runtime_records(self):
+        files = 'Pico/v2.8/firmware/code.py\nPC/v0.8/run.sh'
+        with patch.object(releases, 'git', side_effect=['commit', files]):
+            releases.verify_source_tree(self.record)
+        for extra in ('\nPico/v2.7/firmware/code.py', '\nprivate/key.txt', '\nPC/v0.8/.venv/file', '\nPico/v2.8/vault-a.json'):
+            with patch.object(releases, 'git', side_effect=['commit', files + extra]):
+                with self.assertRaises(ValueError):
+                    releases.verify_source_tree(self.record)
 
-    def test_archive_branch_conflict_is_not_overwritten(self):
-        old = dict(self.record, id='old', tag='old-tag', branch='archive/old')
-        with patch.object(releases, 'git', return_value='expected'), patch.object(releases, 'run') as run:
-            run.return_value.returncode = 0
-            run.return_value.stdout = 'conflict'
-            with self.assertRaises(ValueError):
-                releases.archive_branches(self.registry, [old])
+    def test_notes_use_source_downloads_and_no_archive_branches(self):
+        title, notes = releases.release_notes(self.registry, self.record)
+        self.assertIn('Source code (zip)', notes)
+        self.assertNotIn('/tree/archive/', notes)
+        self.assertIn('/blob/release-v2.8-v0.8/Pico/v2.8/README.md', notes)
 
     def test_publication_refuses_dirty_checkout_before_remote_action(self):
         with patch.object(releases, 'git', return_value=' M code.py') as git, patch.object(releases, 'run') as run:
             with self.assertRaises(ValueError):
-                releases.publish(self.registry, [self.record], [])
+                releases.publish(self.registry, [self.record], Path('/unused'))
             git.assert_called_once_with('status', '--porcelain')
             run.assert_not_called()
 
-    def test_published_registry_covers_all_original_numbered_versions(self):
+    def test_publication_pushes_main_and_tags_without_archive_branches(self):
+        calls = []
+        def git(*args):
+            calls.append(args)
+            if args == ('status', '--porcelain'):
+                return ''
+            if args == ('branch', '--show-current'):
+                return 'main'
+            if args[0] == 'rev-parse':
+                return 'same-commit'
+            if args == ('remote', 'get-url', 'origin'):
+                return 'https://github.com/owner/repo.git'
+            return ''
+        with patch.object(releases, 'git', side_effect=git), patch.object(releases, 'build_downloads', return_value=[]), patch.object(releases, 'run') as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = '{"assets":[]}'
+            releases.publish(self.registry, [self.record], Path('/unused'))
+        push = next(args for args in calls if args[0] == 'push')
+        self.assertEqual(push, ('push', '--atomic', 'origin', 'refs/heads/main', 'refs/tags/release-v2.8-v0.8'))
+
+    def archive_files(self, record, component):
+        if component == 'firmware':
+            prefix = 'Pico/v' + record['firmware']
+            names = {'firmware/code.py': b'pass\n', 'firmware/lib/driver.mpy': b'library', 'update.sh': b'exit 0\n', 'tests/test_example.py': b'test', 'baseline/old.py': b'old', 'docs/changes-from-old.json': b'{}'}
+        else:
+            prefix = 'PC/v' + record['companion']
+            names = {'vault_companion/ui.py': b'application', 'run.sh': b'exit 0\n', 'update.sh': b'old-path', 'firefox/native_host.py': b'helper', 'tests/test_example.py': b'test'}
+        result = []
+        for name, data in names.items():
+            info = zipfile.ZipInfo(prefix + '/' + name, (2026, 1, 1, 0, 0, 0))
+            info.external_attr = 0o100644 << 16
+            result.append((info, data))
+        return result
+
+    def test_separate_downloads_preserve_libraries_and_omit_history(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(releases, 'component_archive', side_effect=self.archive_files):
+            files = releases.build_downloads(self.record, Path(temp))
+            self.assertEqual([p.name for p in files], ['Firmware-v2.8.zip', 'Companion-v0.8.zip'])
+            with zipfile.ZipFile(files[0]) as archive:
+                names = archive.namelist()
+                self.assertEqual(archive.read('Bit-warden-analog/Pico/v2.8/firmware/lib/driver.mpy'), b'library')
+                self.assertFalse(any('/PC/' in name or '/tests/' in name or '/baseline/' in name for name in names))
+                self.assertIn('Bit-warden-analog/FIRMWARE-START-HERE.md', names)
+                self.assertTrue(archive.getinfo('Bit-warden-analog/Pico/v2.8/update.sh').external_attr >> 16 & 0o111)
+
+    def test_companion_download_matches_bundled_firmware_patch(self):
+        record = dict(self.record, firmware='2.7.2', companion='0.7')
+        with tempfile.TemporaryDirectory() as temp, patch.object(releases, 'component_archive', side_effect=self.archive_files):
+            files = releases.build_downloads(record, Path(temp))
+            with zipfile.ZipFile(files[1]) as archive:
+                self.assertIn(b'../../Pico/v2.7.2/update.sh', archive.read('Bit-warden-analog/PC/v0.7/update.sh'))
+                self.assertEqual(archive.read('Bit-warden-analog/PC/v0.7/vault_companion/ui.py'), b'application')
+                self.assertTrue(archive.getinfo('Bit-warden-analog/PC/v0.7/run.sh').external_attr >> 16 & 0o111)
+
+    def test_prototype_has_firmware_only_and_explicit_install_limit(self):
+        record = dict(self.record, firmware='1', companion=None)
+        with tempfile.TemporaryDirectory() as temp, patch.object(releases, 'component_archive', side_effect=self.archive_files):
+            files = releases.build_downloads(record, Path(temp))
+            self.assertEqual(len(files), 1)
+            with zipfile.ZipFile(files[0]) as archive:
+                self.assertIn(b'No safe automatic installer', archive.read('Bit-warden-analog/FIRMWARE-START-HERE.md'))
+        _, notes = releases.release_notes(self.registry, record)
+        self.assertIn('No companion existed', notes)
+
+    def test_changed_release_source_is_rejected_before_upload(self):
+        def git(*args):
+            if args == ('status', '--porcelain'):
+                return ''
+            if args == ('branch', '--show-current'):
+                return 'main'
+            if args[0] == 'diff':
+                return 'Pico/v2.8/firmware/code.py'
+            return ''
+        with patch.object(releases, 'git', side_effect=git), patch.object(releases, 'run') as run:
+            with self.assertRaisesRegex(ValueError, 'differs from the release tag'):
+                releases.publish(self.registry, [self.record], Path('/unused'))
+            run.assert_not_called()
+
+    def test_registry_covers_every_original_numbered_version(self):
         root = Path(__file__).resolve().parents[2]
-        registry = json.loads((root / 'RELEASES.json').read_text())
+        registry = json.loads((root / '.github/releases.json').read_text())
         records = releases.validate_registry(registry)
         self.assertGreaterEqual(len(records), 19)
         self.assertTrue({'1', '1.1', '2', '2.01', '2.02', '2.1', '2.2', '2.3', '2.4', '2.5', '2.5.1', '2.6', '2.7', '2.7.1', '2.7.2', '2.8'}.issubset({r['firmware'] for r in records}))

@@ -28,15 +28,15 @@
 - **Firmware v2.7.1:** added the Instant typing setting to skip the local Send to focused app confirmation.
 - **Firmware v2.7 / Companion v0.7:** improved pairing rejection guidance, new-PC setup and serial-permission diagnosis; added read-only setup checks and reproducible update instructions.
 
-Older version directories retain their own release documentation.
+Older versions retain their documentation in their release source archives.
 
-## Complete archived release index
+## Every preserved numbered release
 
 These retrospective source releases were prepared from preserved version folders. Dates of original releases are not reconstructed. Firmware-only bundles precede the desktop companion; later patches reuse the documented compatible counterpart.
 
 | Release | Changes |
 |---|---|
-| [v2.8-v0.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.8-v0.8) | Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking. |
+| [v2.8-v0.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.8-v0.8-source-r2) | Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking. |
 | [v2.7.2-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7.2-v0.7) | Instant typing defaults On when absent while preserving explicitly saved Off. |
 | [v2.7.1-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7.1-v0.7) | Optional Instant typing setting skips the local send confirmation; initially Off by default. |
 | [v2.7-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7-v0.7) | Pairing-rejection guidance, new-PC and serial-permission diagnosis, setup checker and reproducible setup instructions. |
@@ -55,3 +55,14 @@ These retrospective source releases were prepared from preserved version folders
 | [v2](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2) | Modular firmware, local PIN unlock, encrypted alternating verified SD snapshots, credential editing, USB typing and recovery workflow. |
 | [v1.1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v1.1) | Revised prototype preserved as the known-working baseline for the v2 development workspace. Original validation and upgrade limitations apply. |
 | [v1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v1) | Original archived CircuitPython password-vault prototype. |
+
+## Repository and download cleanup
+
+- Removed separate archive branches; frozen tags and GitHub Releases preserve every numbered version.
+- Main keeps only v2.8/v0.8 and the files needed to run, understand, test or maintain them. Removed duplicate administrative reports, historical comparison files and copied prototype baselines.
+- Releases use GitHub’s Source code ZIP/tar.gz instead of duplicate uploaded ZIP/checksum attachments.
+- The latest source archive is refreshed under release-v2.8-v0.8-source-r2. The original tag remains preserved; firmware, companion and Firefox implementation files are unchanged.
+
+## Easier downloads
+
+Every numbered release now offers clearly named Firmware-vX.zip and Companion-vY.zip assets with direct download links and a short start guide. Versions before the companion existed have firmware only. Component downloads omit tests and historical administrative files; complete source archives remain available. Packaged companion update wrappers target the firmware in their selected bundle. Implementation files and immutable source tags are unchanged.

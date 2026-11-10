@@ -30,4 +30,4 @@ These forward to ../../Pico/v2.8/update.sh; --target is supported. Eject drives 
 
 Existing Firefox host registrations remain compatible: keep their directory. Do not rerun the installer just for this update. Temporary add-ons need reloading after Firefox restarts. New installations: [Firefox instructions](firefox/README.md).
 
-See [protocol](PROTOCOL.md), [validation](../../Pico/v2.8/docs/validation.md) and [SHA-256 copy comparison](changes-from-v0.7.json). No password download, remote unlock, local credential cache, automatic device install or publication is introduced.
+See [protocol](PROTOCOL.md), [validation](../../Pico/v2.8/docs/validation.md). No password download, remote unlock, local credential cache, automatic device install or publication is introduced.

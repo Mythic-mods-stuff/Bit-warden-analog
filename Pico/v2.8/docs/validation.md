@@ -23,8 +23,14 @@ Save Username → Tab → Password with no Enter, test both local and companion 
 
 Lock from the paired companion during idle, approval, countdown and active dummy typing: remaining output must stop, the app must clear its catalogue/drafts, and unlocking must require the Pico PIN. Verify auto-lock, reconnect and uncertain-outcome notices. Already completed output/save cannot be reversed. No live-device acceptance or performance timing is established by host tests.
 
-SHA-256 reports distinguish copied/changed/added source files, excluding environments and caches. Historical manifests in copied releases remain historical.
+Historical source-comparison reports remain in the original release snapshot. The current download omits duplicate historical reports and baseline copies.
 
 ## GitHub-layout recheck
 
-Before publication, the same suites passed in the organized checkout: 186 firmware tests in 11.784 seconds and 126 companion tests in 51.102 seconds, including GTK tests and with no skips reported. See the repository-root PUBLICATION.md. Only publication paths in documentation, the companion updater wrapper and fixture imports were adapted. Live-device acceptance remains outstanding.
+Before publication, the same suites passed in the organized checkout: 186 firmware tests in 11.784 seconds and 126 companion tests in 51.102 seconds, including GTK tests and with no skips reported. These historical results are retained here; duplicate publication reports have been removed from main. Only publication paths in documentation, the companion updater wrapper and fixture imports were adapted. Live-device acceptance remains outstanding.
+
+## Download cleanup
+
+The source-r2 tag refreshes packaging and documentation only. Firmware, companion and Firefox implementation files are unchanged. Main contains only current release directories, essential documentation, bundled libraries, tests and release tooling. Older versions remain available through immutable release tags and GitHub source archives, without archive branches. No firmware was installed.
+
+The cleaned current-only source tree passed 186 firmware tests in 31.066 seconds and 126 companion tests in 64.429 seconds, including GTK. Seven release-tool tests passed, including a check that publication pushes only main and release tags. All current documentation links resolve and implementation bytes match the original v2.8/v0.8 snapshot. No live firmware installation was performed.

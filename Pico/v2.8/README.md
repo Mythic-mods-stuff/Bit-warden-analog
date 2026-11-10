@@ -28,4 +28,4 @@ Existing entries open without conversion. Folder, favourite and sequence fields 
 
 **Older firmware cannot read snapshots containing the new fields.** Do not downgrade after saving metadata without a tested compatible backup and a deliberate plan for any newer edits. See [rollback](docs/rollback.md). The update itself does not rewrite vault snapshots. Pairing and hardware preferences remain separate from entry metadata.
 
-See [setup](../../PC/v0.8/docs/setup.md), [validation and hardware checks](docs/validation.md), [current build](docs/current-build.md), and [copy comparison](docs/changes-from-v2.7.2.json). Older comparison files retained in this copy describe their historical releases.
+See [setup](../../PC/v0.8/docs/setup.md), [validation and hardware checks](docs/validation.md), [current build](docs/current-build.md). Source comparison reports and earlier documentation remain preserved in the original release tag.

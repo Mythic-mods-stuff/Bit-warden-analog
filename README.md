@@ -4,7 +4,9 @@ A physical password vault built around a Raspberry Pi Pico, a rotary encoder, a 
 
 **Latest firmware: [v2.8](Pico/v2.8/README.md)** · **Latest companion: [v0.8](PC/v0.8/README.md)**
 
-See the [changelog](CHANGELOG.md) for release details and compatibility notes.
+**[Download firmware v2.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v2.8-v0.8-source-r2/Firmware-v2.8.zip)** · **[Download companion v0.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v2.8-v0.8-source-r2/Companion-v0.8.zip)**
+
+Every release has separate, clearly named firmware and companion ZIPs with start guides. Extract both into the same location so their Bit-warden-analog folders merge. These are CircuitPython firmware source and a Linux Python/GTK app. **[Every previous version is available in Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases)**. The original Source code ZIP/tar.gz remains available for the complete tagged tree and tests. See the [changelog](CHANGELOG.md) for changes.
 
 ## What it does
 
@@ -46,7 +48,7 @@ These are GPIO numbers, not physical header pin numbers. Check power, pull-ups a
 Download/extract the repository or clone it, then work from the repository root. This repository is currently private, so cloning/downloading requires access.
 
 ```sh
-git clone https://github.com/Mythic-mods-stuff/Bit-warden-analog.git
+git clone https://github.com/Mythic-mods-stuff/Bit-warden-analog.git Bit-warden-analog
 cd Bit-warden-analog
 sudo pacman -S --needed python python-pip gtk4 python-gobject
 ./PC/v0.8/check-setup.sh
@@ -110,7 +112,7 @@ Custom sequences require Firefox focus Off; the helper remains available for exi
 
 ## Tests and validation
 
-The development build passed **186 firmware tests** and **126 companion tests against v2.8**, including GTK tests. Host tests use dummy data, mocked hardware and temporary files. Hardware acceptance remains separate. See [firmware validation](Pico/v2.8/docs/validation.md) and [published-layout validation](PUBLICATION.md).
+The development build passed **186 firmware tests** and **126 companion tests against v2.8**, including GTK tests. Host tests use dummy data, mocked hardware and temporary files. Hardware acceptance remains separate. See [firmware validation](Pico/v2.8/docs/validation.md).
 
 From the repository root:
 
@@ -121,39 +123,23 @@ PYTHONDONTWRITEBYTECODE=1 ./PC/v0.8/.venv/bin/python -m unittest discover -s Pic
 PYTHONDONTWRITEBYTECODE=1 ./PC/v0.8/.venv/bin/python -m unittest discover -s PC/v0.8/tests
 ```
 
-The companion fixtures target v2.8. PUBLICATION.md records the published-layout checks. Browser DOM tests are a separate Selenium/Firefox suite.
+The companion fixtures target v2.8. Browser DOM tests are a separate Selenium/Firefox suite.
 
-## Repository layout and development
+## Repository layout
 
 ```text
-Pico/
-  v2.8/                      Current complete firmware release
-PC/
-  v0.8/                      Current complete companion release
-AGENTS.md                     Rules for future coding and release work
-PROJECT_STATUS.md             Current implementation and outstanding work
-RELEASES.json                 Current and historical release registry
-ARCHIVES.md                   Links to releases and archive branches
-directory-map.json            Current workspace paths → repository paths
+Pico/v2.8/     Current firmware, bundled libraries, tests and usage docs
+PC/v0.8/       Current companion, Firefox helper and setup instructions
+tools/         Release tooling and its tests
+README.md      Setup and usage
+CHANGELOG.md   Current and previous release changes
+AGENTS.md      Development instructions
+RELEASING.md   Future release workflow
 ```
 
-Each release starts as a filesystem copy of the previous release; only necessary files are edited. Main keeps only the current version folders; earlier releases are preserved in archive branches, frozen tags and downloadable GitHub Releases. See [the archive index](ARCHIVES.md) and [release workflow](RELEASING.md). SHA-256 copy comparisons accompany the new releases. GitHub paths differ from the original development workspace; this checkout uses the `Pico/` and `PC/` paths above. Python environments, caches and runtime credential/authentication records are excluded, while bundled CircuitPython `.mpy` libraries are retained.
+Main keeps only the current firmware and companion. Every preserved numbered version is listed in [Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases): 16 firmware versions and 11 companion versions across 19 compatible bundles. Old code remains preserved by release tags; there are no archive branches. Release pages offer separate firmware/app ZIPs for easy installation, alongside GitHub's complete source archives. The current source-r2 archive removes administrative reports and duplicate historical baseline files without changing the implementation or version numbers.
 
-## Source size
-
-Counts checked on 10 November 2026. These are physical source-file lines, including comments and blank lines; tests, bundled libraries, environments, manifests and setup/update scripts are excluded. See [SOURCE_COUNTS.json](SOURCE_COUNTS.json) for per-file counts and SHA-256 hashes.
-
-| Component | Current release | Source lines |
-|---|---|---:|
-| Pico firmware | v2.8 | 2,630 |
-| Desktop companion | v0.8 | 1,978 |
-| Firefox extension JavaScript | bundled with v0.8 | 100 |
-| Firefox native helper Python | bundled with v0.8 | 75 |
-| Total | | 4,783 |
-
-The Firefox component has 175 lines when the extension and native helper are combined. The companion's focus bridge is included in its own count. The extension manifest retains its original compatible version 0.5.0.
-
-The buzzer experiment was cancelled and is not part of the current firmware.
+The source remains in complete version directories; Python environments, caches and runtime credential/pairing records are excluded. See [development instructions](AGENTS.md) and [release workflow](RELEASING.md). Pico 2/OLED support remains future work.
 
 ## Data and security scope
 
