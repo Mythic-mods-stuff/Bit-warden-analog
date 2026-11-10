@@ -1,0 +1,10 @@
+{
+  "id": "v2.6-v0.6",
+  "tag": "release-v2.6-v0.6",
+  "firmware": "2.6",
+  "companion": "0.6",
+  "branch": "archive/v2.6-v0.6",
+  "summary": "Clearer storage/USB/local-record failures, faster random-length selection, field counts and a display-rendering seam for future OLED support.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
