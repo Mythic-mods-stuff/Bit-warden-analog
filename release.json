@@ -1,0 +1,10 @@
+{
+  "id": "v2.7-v0.7",
+  "tag": "release-v2.7-v0.7",
+  "firmware": "2.7",
+  "companion": "0.7",
+  "branch": "archive/v2.7-v0.7",
+  "summary": "Pairing-rejection guidance, new-PC and serial-permission diagnosis, setup checker and reproducible setup instructions.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
