@@ -1,0 +1,10 @@
+{
+  "id": "v1",
+  "tag": "release-v1",
+  "firmware": "1",
+  "companion": null,
+  "branch": "archive/v1",
+  "summary": "Original archived CircuitPython password-vault prototype.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
