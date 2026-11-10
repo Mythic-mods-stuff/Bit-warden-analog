@@ -1,0 +1,10 @@
+{
+  "id": "v2.5.1-v0.5",
+  "tag": "release-v2.5.1-v0.5",
+  "firmware": "2.5.1",
+  "companion": "0.5",
+  "branch": "archive/v2.5.1-v0.5",
+  "summary": "CircuitPython iterator compatibility fix for the shared typing driver. Companion remains v0.5.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
