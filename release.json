@@ -1,0 +1,10 @@
+{
+  "id": "v2",
+  "tag": "release-v2",
+  "firmware": "2",
+  "companion": null,
+  "branch": "archive/v2",
+  "summary": "Modular firmware, local PIN unlock, encrypted alternating verified SD snapshots, credential editing, USB typing and recovery workflow.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
