@@ -1,0 +1,10 @@
+{
+  "id": "v2.02",
+  "tag": "release-v2.02",
+  "firmware": "2.02",
+  "companion": null,
+  "branch": "archive/v2.02",
+  "summary": "Random username/password generation in the Pico character editor.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
