@@ -1,0 +1,10 @@
+{
+  "id": "v2.3-v0.3",
+  "tag": "release-v2.3-v0.3",
+  "firmware": "2.3",
+  "companion": "0.3",
+  "branch": "archive/v2.3-v0.3",
+  "summary": "Companion updates to a Pico-selected credential, layout-aware generation, approval/progress and uncertain-save reminders.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
