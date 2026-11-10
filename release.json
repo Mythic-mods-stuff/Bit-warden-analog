@@ -1,0 +1,10 @@
+{
+  "id": "v2.1-v0.1",
+  "tag": "release-v2.1-v0.1",
+  "firmware": "2.1",
+  "companion": "0.1",
+  "branch": "archive/v2.1-v0.1",
+  "summary": "Read-only companion device discovery and locked/unlocked status over USB CDC.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
