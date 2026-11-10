@@ -1,0 +1,10 @@
+{
+  "id": "v2.01",
+  "tag": "release-v2.01",
+  "firmware": "2.01",
+  "companion": null,
+  "branch": "archive/v2.01",
+  "summary": "Optional SD exposure in maintenance mode and clearer setting, typing and reset messages.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}

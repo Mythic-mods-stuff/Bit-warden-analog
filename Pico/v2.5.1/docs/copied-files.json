@@ -1,9 +1,0 @@
-{
-  "previous": "v2.5/firmware",
-  "release": "v2.5.1/firmware",
-  "changed": [
-    "README.md",
-    "vault_app/hid.py",
-    "vault_app/settings.py"
-  ]
-}
