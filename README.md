@@ -148,7 +148,7 @@ Counts checked on 9 November 2026. These are physical source-file lines, includi
 
 The Firefox component has 175 lines when the extension and native helper are combined. The companion's focus bridge is included in its own count. The extension manifest retains its original compatible version 0.5.0.
 
-The buzzer experiment was cancelled and is not part of the current firmware. Multiple vaults (planned firmware v2.8 / companion v0.8) are not a completed or published feature in this checkout.
+The buzzer experiment was cancelled and is not part of the current firmware.
 
 ## Data and security scope
 

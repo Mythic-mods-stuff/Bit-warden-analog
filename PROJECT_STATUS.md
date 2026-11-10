@@ -1,6 +1,6 @@
 # Project status
 
-Updated 9 November 2026. Read AGENTS.md before coding. Latest firmware: Pico/v2.7.2. Latest companion: PC/v0.7. Publication mapping from the original workspace is recorded in directory-map.json.
+Updated 10 November 2026. Read AGENTS.md before coding. Latest firmware: Pico/v2.7.2. Latest companion: PC/v0.7. Publication mapping from the original workspace is recorded in directory-map.json.
 
 ## Implemented hardware
 
@@ -28,6 +28,6 @@ Hardware profiles, an OLED simulator/driver, Pico 2 support, encrypted backup/re
 
 ## Release audit — 9 November 2026
 
-Current releases remain Pico/v2.7.2 and PC/v0.7. The owner cancelled and removed the buzzer experiment; it is not included in the current source. The multi-vault v2.8/v0.8 request was interrupted and no release folders for it are present in the development workspace. Do not advertise that unfinished feature as available.
+Current releases remain Pico/v2.7.2 and PC/v0.7. The owner cancelled and removed the buzzer experiment; it is not included in the current source.
 
 Current implementation files were checked byte-for-byte against the development workspace. SOURCE_COUNTS.json records per-file physical/nonblank source counts and hashes; README.md summarizes them. Environments, caches and private runtime data are excluded. No firmware or companion implementation changed during this documentation/count audit; prior test results remain historical and no new hardware acceptance is implied.
