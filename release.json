@@ -1,0 +1,10 @@
+{
+  "id": "v2.4-v0.4.1",
+  "tag": "release-v2.4-v0.4.1",
+  "firmware": "2.4",
+  "companion": "0.4.1",
+  "branch": "archive/v2.4-v0.4.1",
+  "summary": "Companion interface refinements: connection sidebar, independent Edit picker and contextual actions.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
