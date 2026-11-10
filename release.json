@@ -1,0 +1,10 @@
+{
+  "id": "v2.5-v0.5",
+  "tag": "release-v2.5-v0.5",
+  "firmware": "2.5",
+  "companion": "0.5",
+  "branch": "archive/v2.5-v0.5",
+  "summary": "Up to 512-character fields, incremental keyboard output and optional Firefox-assisted combined typing.",
+  "source_snapshot": "6e15b68c1441f82d843989749167507f18ebd6f6",
+  "packaged_on": "2026-11-10"
+}
