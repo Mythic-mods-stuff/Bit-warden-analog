@@ -1,5 +1,17 @@
 # Changelog
 
+## Firmware v2.9 / Companion v0.9 — 2026-11-13
+
+- Encrypted backup export with physical approval, and authenticated restore with replacement approval and the backup PIN on the Pico. PC files remain encrypted; restore preserves hardware preferences/pairing and finishes locked.
+- Change PIN in Pico Settings, verifying the current/new/confirmation values and staging verified replacement snapshots. Interrupted replacement requires explicit recovery; old backups keep their old PIN.
+- Wait steps and Shift+Tab in saved sequences, with bounded duration and cancellation/auto-lock support.
+- Per-entry US/DE/inherited layout and optional starting-delay override, editable through the companion with physical review.
+- Guided firmware ZIP selection, maintenance-target dry run and explicit install using a trusted bundled updater.
+- Bounded same-serial automatic reconnection without replaying actions; manual disconnect disarms it and uncertain outcomes stay marked.
+- Validation: 197 firmware tests and 147 companion tests passed, including GTK and fault injection. Source/library copies remain byte-identical where unchanged. Hardware acceptance is still required. Publishing this release does not install firmware.
+
+See [firmware usage/recovery](Pico/v2.9/README.md), [companion usage](PC/v0.9/README.md) and [validation](Pico/v2.9/docs/validation.md). New profile/wait metadata is not readable by older firmware; complete any replacement recovery before considering rollback.
+
 ## Firmware v2.8 / Companion v0.8 — 2026-11-10
 
 ### Added
@@ -12,15 +24,15 @@
 ### Compatibility and upgrading
 
 - Built from firmware v2.7.2 and companion v0.7. Prior release folders are preserved; unchanged files are copied byte-for-byte.
-- Install using Pico/v2.8/update.sh in maintenance mode, starting with --dry-run. The companion update.sh forwards to it. PIN, pairing, preferences, device settings.toml and SD files are preserved. See [firmware instructions](Pico/v2.8/README.md) and [companion instructions](PC/v0.8/README.md).
+- Install using Pico/v2.8/update.sh in maintenance mode, starting with --dry-run. The companion update.sh forwards to it. PIN, pairing, preferences, device settings.toml and SD files are preserved. See [firmware instructions](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.8-v0.8-source-r2/Pico/v2.8/README.md) and [companion instructions](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.8-v0.8-source-r2/PC/v0.8/README.md).
 - Existing entries open without conversion. New metadata is encrypted inside the existing authenticated vault payload; the PIN/key scheme is unchanged. Limits remain 24 entries and 8,192 payload bytes including metadata.
-- **Earlier firmware cannot read snapshots after extended metadata is saved.** Read the [rollback limits](Pico/v2.8/docs/rollback.md) before downgrading.
+- **Earlier firmware cannot read snapshots after extended metadata is saved.** Read the [rollback limits](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.8-v0.8-source-r2/Pico/v2.8/docs/rollback.md) before downgrading.
 - Custom sequences require Firefox focus Off and add no implicit Enter. Legacy typing and Firefox-assisted combined typing retain their existing behavior. Companion writes and typing retain physical approval and the focus delay.
 - Lock cancels remaining work and clears the unlocked session. It cannot undo already emitted keystrokes or completed writes; uncertain outcomes must be checked before retrying.
 
 ### Validation
 
-186 firmware and 126 companion tests passed, including GTK tests. All 51 interface tests passed again after adding the saved-sequence preview. SHA-256 copy manifests accompany both releases. Physical hardware acceptance is still required; see [validation](Pico/v2.8/docs/validation.md). Preparing and publishing this release does not flash a device.
+186 firmware and 126 companion tests passed, including GTK tests. All 51 interface tests passed again after adding the saved-sequence preview. SHA-256 copy manifests accompany both releases. Physical hardware acceptance is still required; see [validation](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.8-v0.8-source-r2/Pico/v2.8/docs/validation.md). Preparing and publishing this release does not flash a device.
 
 ## Earlier releases
 
@@ -36,6 +48,7 @@ These retrospective source releases were prepared from preserved version folders
 
 | Release | Changes |
 |---|---|
+| [v2.9-v0.9](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.9-v0.9) | Backup/restore, PIN changes, waits, profiles, guided updates and safe reconnect. |
 | [v2.8-v0.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.8-v0.8-source-r2) | Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking. |
 | [v2.7.2-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7.2-v0.7) | Instant typing defaults On when absent while preserving explicitly saved Off. |
 | [v2.7.1-v0.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.7.1-v0.7) | Optional Instant typing setting skips the local send confirmation; initially Off by default. |

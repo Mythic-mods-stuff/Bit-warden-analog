@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "current": "v2.8-v0.8",
+  "current": "v2.9-v0.9",
   "repository": "Mythic-mods-stuff/Bit-warden-analog",
   "releases": [
     {
@@ -137,6 +137,14 @@
       "summary": "Custom typing sequences, folders, favourites, non-PIN cursor editing and authenticated companion locking.",
       "previous_tag": "release-v2.8-v0.8",
       "validation": "186 firmware and 126 companion tests passed, including GTK; physical hardware acceptance remains separate."
+    },
+    {
+      "id": "v2.9-v0.9",
+      "tag": "release-v2.9-v0.9",
+      "firmware": "2.9",
+      "companion": "0.9",
+      "summary": "Encrypted backup/restore, on-Pico PIN changes with staged replacement recovery, Wait/Shift+Tab sequences, per-entry typing profiles, guided firmware updates and same-device reconnect without action replay.",
+      "validation": "197 firmware and 147 companion tests passed, including GTK, authenticated transfers and fault injection. Final storage/timing (11), transfer/updater (14) and new GTK (7) checks passed again after the final changes. Physical SD/Pico acceptance and near-capacity heap/latency checks remain pending; use dummy data on a spare card before relying on PIN changes/restores with a live vault. Backups retain their original PIN; changing the live PIN does not update older backups. v2.8 cannot read saved v2.9 wait/profile metadata. Complete unfinished replacement recovery in v2.9 before considering a downgrade."
     }
   ],
   "legacy_tag": "archive-legacy-20261110"

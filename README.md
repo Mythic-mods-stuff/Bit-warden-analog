@@ -2,9 +2,9 @@
 
 A physical password vault built around a Raspberry Pi Pico, a rotary encoder, a 20×4 I²C LCD and a microSD card. Credentials are encrypted on the Pico, stored on the SD card, and typed over USB as keyboard input. A Linux desktop companion provides browsing, editing and optional Firefox field focusing.
 
-**Latest firmware: [v2.8](Pico/v2.8/README.md)** · **Latest companion: [v0.8](PC/v0.8/README.md)**
+**Latest firmware: [v2.9](Pico/v2.9/README.md)** · **Latest companion: [v0.9](PC/v0.9/README.md)**
 
-**[Download firmware v2.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v2.8-v0.8-source-r2/Firmware-v2.8.zip)** · **[Download companion v0.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v2.8-v0.8-source-r2/Companion-v0.8.zip)**
+**[Download firmware v2.9](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v2.9-v0.9/Firmware-v2.9.zip)** · **[Download companion v0.9](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v2.9-v0.9/Companion-v0.9.zip)**
 
 Every release has separate, clearly named firmware and companion ZIPs with start guides. Extract both into the same location so their Bit-warden-analog folders merge. These are CircuitPython firmware source and a Linux Python/GTK app. **[Every previous version is available in Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases)**. The original Source code ZIP/tar.gz remains available for the complete tagged tree and tests. See the [changelog](CHANGELOG.md) for changes.
 
@@ -17,13 +17,16 @@ Every release has separate, clearly named firmware and companion ZIPs with start
 - Pair one computer. The companion can list site names/usernames and request credential changes or typing, with fresh physical approval on the Pico. Remote unlock and stored-password download are not implemented.
 - Save per-entry typing sequences, folders and favourites; move the Pico editor cursor to insert or delete in place.
 - Lock the Pico from the paired companion, including during pending actions.
+- Export encrypted backups and restore them with physical approval and the backup PIN on the Pico; change the live PIN without resetting entries.
+- Add Wait/Shift+Tab steps, per-entry layout/delay, guided firmware updates and bounded same-serial reconnect without action replay.
 - Optionally use a Firefox helper to focus the intended password field for combined typing.
 
 ## What changed recently
 
 | Release | Changes |
 |---|---|
-| [Firmware v2.8](Pico/v2.8/README.md) / [Companion v0.8](PC/v0.8/README.md) | Custom typing sequences, folders, favourites, Pico cursor editing and companion locking. |
+| [Firmware v2.9](Pico/v2.9/README.md) / [Companion v0.9](PC/v0.9/README.md) | Encrypted backup/restore, PIN changes, Wait/Shift+Tab, typing profiles, guided updater and safe reconnect. |
+| [Firmware v2.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.8-v0.8-source-r2) / [Companion v0.8](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/tag/release-v2.8-v0.8-source-r2) | Custom typing sequences, folders, favourites, Pico cursor editing and companion locking. |
 | [Firmware v2.7.2](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.7.2-v0.7/Pico/v2.7.2/README.md) | Instant typing defaults **On** when no preference is saved. An explicitly saved Off choice is preserved. |
 | [Firmware v2.7.1](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.7.1-v0.7/Pico/v2.7.1/README.md) | Introduced Settings → Instant typing to skip the local “Send to focused app” confirmation. |
 | [Firmware v2.7](https://github.com/Mythic-mods-stuff/Bit-warden-analog/blob/release-v2.7-v0.7/Pico/v2.7/README.md) | Clearer LCD pairing rejection and retry guidance. |
@@ -51,8 +54,8 @@ Download/extract the repository or clone it, then work from the repository root.
 git clone https://github.com/Mythic-mods-stuff/Bit-warden-analog.git Bit-warden-analog
 cd Bit-warden-analog
 sudo pacman -S --needed python python-pip gtk4 python-gobject
-./PC/v0.8/check-setup.sh
-./PC/v0.8/run.sh
+./PC/v0.9/check-setup.sh
+./PC/v0.9/run.sh
 ```
 
 The launcher creates a local virtual environment and installs pyserial. The setup checker does not open serial ports, change permissions or read secrets. Run the companion as your normal desktop user.
@@ -63,7 +66,7 @@ If serial access is denied and your account is not in `uucp`:
 sudo usermod -aG uucp "$USER"
 ```
 
-**Log out of the desktop completely and log back in.** Replugging the Pico or opening a terminal does not update an old session's groups. If membership is already active, inspect device ownership/ACLs rather than repeatedly adding the group. See [setup and troubleshooting](PC/v0.8/docs/setup.md) for full instructions and other Linux distributions. Do not run the companion as root or make serial ports world-writable.
+**Log out of the desktop completely and log back in.** Replugging the Pico or opening a terminal does not update an old session's groups. If membership is already active, inspect device ownership/ACLs rather than repeatedly adding the group. See [setup and troubleshooting](PC/v0.9/docs/setup.md) for full instructions and other Linux distributions. Do not run the companion as root or make serial ports world-writable.
 
 ## Pair the computer
 
@@ -79,20 +82,20 @@ If the Pico remembers an old PC but the new PC has no matching record, choose **
 Close the companion. Hold the encoder button while connecting the Pico, then release it to enter maintenance. Mount CIRCUITPY if necessary. From the repository root:
 
 ```sh
-./Pico/v2.8/update.sh --dry-run
-./Pico/v2.8/update.sh
+./Pico/v2.9/update.sh --dry-run
+./Pico/v2.9/update.sh
 ```
 
 For another mount location:
 
 ```sh
-./Pico/v2.8/update.sh --target /your/CIRCUITPY --dry-run
-./Pico/v2.8/update.sh --target /your/CIRCUITPY
+./Pico/v2.9/update.sh --target /your/CIRCUITPY --dry-run
+./Pico/v2.9/update.sh --target /your/CIRCUITPY
 ```
 
 The default target is `/run/media/user/CIRCUITPY`. The updater verifies the maintenance target, copies only changed/new firmware, skips identical files, and verifies the installed bytes. It preserves SD data, PIN, pairing, preferences and device `settings.toml`. Eject visible drives, unplug, then reconnect without holding the button.
 
-Use **Pico/v2.8/update.sh** or the matching **PC/v0.8/update.sh** wrapper. **Older firmware cannot read snapshots once new entry metadata is saved**; read the [rollback limits](Pico/v2.8/docs/rollback.md) before downgrading. Do not format the SD or reinstall CircuitPython for an ordinary update. If interrupted, remain in maintenance and rerun the update before normal use.
+Use **Pico/v2.9/update.sh** or the matching **PC/v0.9/update.sh** wrapper. **Older firmware cannot read snapshots once new entry metadata is saved**; read the [rollback limits](Pico/v2.9/docs/rollback.md) before downgrading. Do not format the SD or reinstall CircuitPython for an ordinary update. If interrupted, remain in maintenance and rerun the update before normal use.
 
 These updaters are for existing supported vault installations. A universal first-install wizard, automated CircuitPython flashing and support for other operating systems are future work.
 
@@ -101,35 +104,35 @@ These updaters are for existing supported vault installations. A universal first
 For a new native Linux Firefox setup, register the helper explicitly:
 
 ```sh
-./PC/v0.8/firefox/install-host.sh
+./PC/v0.9/firefox/install-host.sh
 ```
 
-In Firefox open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on**, and load `PC/v0.8/firefox/manifest.json`. Refresh the login page, enable **Settings → Firefox focus: On** on the Pico, and request combined typing through the companion. Focus the username input before the approval delay expires.
+In Firefox open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on**, and load `PC/v0.9/firefox/manifest.json`. Refresh the login page, enable **Settings → Firefox focus: On** on the Pico, and request combined typing through the companion. Focus the username input before the approval delay expires.
 
 Temporary add-ons must be loaded again after Firefox restarts. The native-helper registration persists. Keep the registered helper directory in place; the installer refuses to overwrite a different existing registration. An existing compatible v0.5/v0.6/v0.7 helper need not be reinstalled merely for a firmware update.
 
-Custom sequences require Firefox focus Off; the helper remains available for existing combined typing. The helper selects fields without reading credential values. Ambiguous forms, iframes and unsupported pages can fail; assisted typing stops rather than silently falling back to Tab. See [Firefox instructions and limitations](PC/v0.8/firefox/README.md).
+Custom sequences require Firefox focus Off; the helper remains available for existing combined typing. The helper selects fields without reading credential values. Ambiguous forms, iframes and unsupported pages can fail; assisted typing stops rather than silently falling back to Tab. See [Firefox instructions and limitations](PC/v0.9/firefox/README.md).
 
 ## Tests and validation
 
-The development build passed **186 firmware tests** and **126 companion tests against v2.8**, including GTK tests. Host tests use dummy data, mocked hardware and temporary files. Hardware acceptance remains separate. See [firmware validation](Pico/v2.8/docs/validation.md).
+The development build passed **197 firmware tests** and **147 companion tests against v2.9**, including GTK tests. Host tests use dummy data, mocked hardware and temporary files. Hardware acceptance remains separate. See [firmware validation](Pico/v2.9/docs/validation.md).
 
 From the repository root:
 
 ```sh
-./PC/v0.8/run.sh --help
-./PC/v0.8/.venv/bin/python -m pip install -r PC/v0.8/requirements-test.txt
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.8/.venv/bin/python -m unittest discover -s Pico/v2.8/tests
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.8/.venv/bin/python -m unittest discover -s PC/v0.8/tests
+./PC/v0.9/run.sh --help
+./PC/v0.9/.venv/bin/python -m pip install -r PC/v0.9/requirements-test.txt
+PYTHONDONTWRITEBYTECODE=1 ./PC/v0.9/.venv/bin/python -m unittest discover -s Pico/v2.9/tests
+PYTHONDONTWRITEBYTECODE=1 ./PC/v0.9/.venv/bin/python -m unittest discover -s PC/v0.9/tests
 ```
 
-The companion fixtures target v2.8. Browser DOM tests are a separate Selenium/Firefox suite.
+The companion fixtures target v2.9. Browser DOM tests are a separate Selenium/Firefox suite.
 
 ## Repository layout
 
 ```text
-Pico/v2.8/     Current firmware, bundled libraries, tests and usage docs
-PC/v0.8/       Current companion, Firefox helper and setup instructions
+Pico/v2.9/     Current firmware, bundled libraries, tests and usage docs
+PC/v0.9/       Current companion, Firefox helper and setup instructions
 tools/         Release tooling and its tests
 README.md      Setup and usage
 CHANGELOG.md   Current and previous release changes
@@ -137,7 +140,7 @@ AGENTS.md      Development instructions
 RELEASING.md   Future release workflow
 ```
 
-Main keeps only the current firmware and companion. Every preserved numbered version is listed in [Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases): 16 firmware versions and 11 companion versions across 19 compatible bundles. Old code remains preserved by release tags; there are no archive branches. Release pages offer separate firmware/app ZIPs for easy installation, alongside GitHub's complete source archives. The current source-r2 archive removes administrative reports and duplicate historical baseline files without changing the implementation or version numbers.
+Main keeps only the current firmware and companion. Every preserved numbered version is listed in [Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases): 17 firmware versions and 12 companion versions across 20 compatible bundles. Old code remains preserved by release tags; there are no archive branches. Release pages offer separate firmware/app ZIPs for easy installation, alongside GitHub's complete source archives. The latest release adds encrypted backup/restore and PIN changes; **hardware acceptance with dummy data on a spare card is still pending**, including near-capacity memory/latency checks. Retain a known-good off-card backup and read the recovery instructions before use.
 
 The source remains in complete version directories; Python environments, caches and runtime credential/pairing records are excluded. See [development instructions](AGENTS.md) and [release workflow](RELEASING.md). Pico 2/OLED support remains future work.
 
@@ -147,4 +150,4 @@ The Pico derives encryption/authentication keys from the PIN and a random salt u
 
 This is an educational prototype. Short PINs remain vulnerable to offline guessing; physical RP2040 flash/RAM extraction is not prevented. USB transport is unencrypted, and a compromised computer can observe typed credentials. HID follows host focus. Deleted entries can remain in the previous encrypted snapshot, and formatting is not guaranteed forensic erasure. Never commit real PINs, passwords, pairing keys or plaintext exports. Use dummy data for destructive tests.
 
-Encrypted backup/restore, PIN changing, a graphical OLED interface, Pico 2 support and a polished first-install experience remain future work.
+A graphical OLED interface, Pico 2 support and a polished first-install experience remain future work. Backups stay encrypted and retain their original PIN after a live PIN change. Interrupted PIN changes/restores require explicit recovery; new wait/profile metadata is not readable by v2.8. Read [v2.9 recovery and compatibility instructions](Pico/v2.9/README.md).

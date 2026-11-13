@@ -102,7 +102,7 @@ def build_downloads(record, output):
                 if version in ('1', '1.1'):
                     guide += 'Historical prototype source and libraries only. No safe automatic installer is provided. Review the source and preserve a backup before considering installation.\n'
                 else:
-                    guide += 'Close the companion. Hold the encoder button while connecting USB to enter maintenance. From the extracted Bit-warden-analog folder run:\n\n```sh\n./' + prefix + '/update.sh --dry-run\n./' + prefix + '/update.sh\n```\n\nUse --target /your/CIRCUITPY for another mount point. Eject drives and reconnect normally. Do not format the SD card. Read ' + prefix + '/README.md and its rollback instructions before downgrading. Older firmware cannot read v2.8 entry metadata.\n'
+                    guide += 'Close the companion. Hold the encoder button while connecting USB to enter maintenance. From the extracted Bit-warden-analog folder run:\n\n```sh\n./' + prefix + '/update.sh --dry-run\n./' + prefix + '/update.sh\n```\n\nUse --target /your/CIRCUITPY for another mount point. Eject drives and reconnect normally. Do not format the SD card. Read ' + prefix + '/README.md and its rollback instructions before downgrading. Older firmware may reject newer entry metadata; follow the selected release’s rollback instructions.\n'
             else:
                 guide += 'On native Arch Linux install Python, GTK4 and PyGObject if missing. From the extracted Bit-warden-analog folder run:\n\n```sh\n./' + prefix + '/run.sh\n```\n\nThis launcher creates its own Python environment. Read ' + prefix + '/README.md and docs/setup.md when present. Do not run as root. Hardware updating also requires the firmware ZIP from this same release, extracted beside this component. The packaged update.sh points to that exact firmware version; application implementation files remain unchanged.\n'
             guide += '\nThese component ZIPs omit tests, prototype baseline copies and administrative history. GitHub Source code downloads retain the complete original tagged tree. No UF2 or compiled desktop binary is implied; firmware uses the existing CircuitPython installation and the companion is a Python/GTK app.\n'
@@ -134,7 +134,7 @@ def release_notes(registry, record):
     if record['companion']:
         companion = 'PC/v' + record['companion']
         text += '- [Companion instructions](' + url + '/blob/' + record['tag'] + '/' + companion + '/README.md). Launch `./' + companion + '/run.sh` with Python/GTK4/PyGObject installed.\n'
-    text += '\nUse the firmware updater directly; a historical companion wrapper may still target its original base firmware. Do not downgrade without checking storage compatibility and preserving a known-good backup. Firmware before v2.8 rejects snapshots with v2.8 entry metadata. Unlock stays on the Pico.\n\n'
+    text += '\nUse the firmware updater directly; a historical companion wrapper may still target its original base firmware. Do not downgrade without checking storage compatibility and preserving a known-good backup. Older firmware may reject newer entry metadata; read this release’s recovery/rollback instructions before downgrading. Unlock stays on the Pico.\n\n'
     if record['id'] == registry['current']:
         text += record.get('validation', 'See the version documentation for executed validation and remaining hardware checks.') + '\n'
         if record.get('previous_tag'):
