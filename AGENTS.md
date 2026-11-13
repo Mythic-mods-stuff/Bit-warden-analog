@@ -22,3 +22,9 @@
 - Every release must offer separate, clearly named Firmware-vX.zip and Companion-vY.zip assets where applicable, direct download links and start guides. Preserve executable scripts and bundled libraries. Keep GitHub's complete source archives, but do not upload duplicate whole-repository ZIPs or administrative checksum files. A packaging refresh uses a new -source-rN tag and previous_tag; implementation version numbers stay unchanged if source behavior is unchanged.
 - Run python3 tools/releases.py --output /path/outside/checkout for local checks and notes. --publish must honor the user's latest authorization. This checkout targets Mythic-mods-stuff/Bit-warden-analog; publish only within the user’s current authorization.
 - Do not invent original release dates or claim historical hardware validation. A download/repository cleanup never implies installing firmware or changing browser registration.
+
+## README source counts
+
+- Always keep the root README's Lines of code table current for every change/release. Stage new tracked source files, run python3 tools/source_counts.py --write, then commit README.md with the change. Use --check before publication.
+- Count all current project parts separately: firmware, companion, Firefox extension/native helper, setup/update scripts, tests and release tooling/CI. Physical counts include comments and blank lines; exclude documentation/manifests, vendored libraries, binary .mpy files, environments/caches and archived versions.
+- The pinned GitHub Actions workflow refreshes only README.md on main, checks pull requests without write credentials, and never changes release tags or device files. Preserve this automation in future updates.

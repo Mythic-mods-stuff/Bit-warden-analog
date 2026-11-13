@@ -79,3 +79,7 @@ These retrospective source releases were prepared from preserved version folders
 ## Easier downloads
 
 Every numbered release now offers clearly named Firmware-vX.zip and Companion-vY.zip assets with direct download links and a short start guide. Versions before the companion existed have firmware only. Component downloads omit tests and historical administrative files; complete source archives remain available. Packaged companion update wrappers target the firmware in their selected bundle. Implementation files and immutable source tags are unchanged.
+
+## README line counts
+
+The README now reports physical line counts for every current project part, with application and whole-project totals. A deterministic generator reads the current version registry and tracked files, GitHub Actions refreshes the table on main, pull requests check it, and release tooling rejects stale counts. This documentation/tooling update does not change firmware or companion behavior.

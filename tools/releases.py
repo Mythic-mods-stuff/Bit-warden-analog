@@ -5,6 +5,7 @@ import io
 import json
 import re
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
@@ -153,6 +154,7 @@ def publish(registry, records, output):
     git('merge-base', '--is-ancestor', current['tag'], 'HEAD')
     if git('diff', '--name-only', current['tag'], 'HEAD', '--', *source_files(current)):
         raise ValueError('Current implementation/package differs from the release tag; tag the new source before publishing')
+    run(sys.executable, str(Path(__file__).with_name('source_counts.py')), '--check')
     repository = registry['repository']
     remote = git('remote', 'get-url', 'origin')
     if remote not in ('https://github.com/' + repository + '.git', 'git@github.com:' + repository + '.git'):
@@ -202,6 +204,7 @@ def main():
         raise ValueError('Run from the repository root; keep notes outside the checkout')
     registry = json.loads((root / '.github/releases.json').read_text())
     records = validate_registry(registry)
+    run(sys.executable, str(root / 'tools/source_counts.py'), '--check')
     args.output.mkdir(parents=True, exist_ok=True)
     for record in records:
         verify_source_tree(record)
