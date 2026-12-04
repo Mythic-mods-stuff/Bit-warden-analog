@@ -25,4 +25,4 @@ class OLED:
 
     def show(self, lines):
         for label, text in zip(self.labels, text_rows(lines, self.columns, self.rows)):
-            label.text = text.rstrip()
+            label.text = text

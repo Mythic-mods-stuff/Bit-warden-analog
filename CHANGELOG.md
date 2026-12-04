@@ -1,5 +1,10 @@
 # Changelog
 
+## Firmware v3.0.3 / Companion v0.9 — OLED stale-pixel redraw fix
+
+- Keeps OLED labels at fixed width so shortening text clears right-edge residual pixels.
+- Source and hardware validation status are documented in the version README and validation guide. Repository publication does not install firmware.
+
 ## Firmware v3.0.2 / Companion v0.9 — OLED row, alignment and typing fixes
 
 - Limits rendering to seven full rows, aligns menu labels and fixes local typing actions.

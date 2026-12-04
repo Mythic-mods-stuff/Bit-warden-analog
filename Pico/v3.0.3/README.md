@@ -1,8 +1,8 @@
-# Pico Vault v3.0.2 (development)
+# Pico Vault v3.0.3 (development)
 
-v3.0.2 continues the SH1106 128×64 I²C OLED redesign for the Raspberry Pi Pico WH (RP2040). The OLED remains the only display; the 20×4 character LCD is not part of this hardware target. Pico 2 WH support is planned separately and is not included in this work.
+v3.0.3 continues the SH1106 128×64 I²C OLED redesign for the Raspberry Pi Pico WH (RP2040). The OLED remains the only display; the 20×4 character LCD is not part of this hardware target. Pico 2 WH support is planned separately and is not included in this work.
 
-The standalone OLED tester has confirmed display output. v3.0.2 fixes the bottom-row overflow, gives menu labels a consistent marker gutter, and removes an obsolete typing-setting check that prevented local typing. If USB HID fails mid-send, the UI reports that some text may have been sent and keeps the vault unlocked. These fixes still need hardware validation. Treat this folder as a development build: do not install it on a vault device until the checks in [validation](docs/validation.md) are complete and a release is explicitly prepared.
+The standalone OLED tester has confirmed display output. v3.0.3 inherits v3.0.2's bottom-row, menu alignment and typing fixes. It keeps all OLED labels at fixed width, including trailing spaces, so shorter replacement text redraws the previous full label area and addresses right-edge pixel remnants seen in the integrated app. The redraw fix needs hardware confirmation. If USB HID fails mid-send, the UI reports that some text may have been sent and keeps the vault unlocked. Treat this folder as a development build: do not install it on a vault device until the checks in [validation](docs/validation.md) are complete and a release is explicitly prepared.
 
 ## Display and controls
 

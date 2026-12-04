@@ -1,4 +1,4 @@
-# Rollback from v3.0.2 development
+# Rollback from v3.0.3 development
 
 Keep a tested off-card backup and its PIN. Existing three-field entries and v2.8 metadata remain readable without conversion, but saving typing_layout/typing_delay or dictionary wait steps makes that payload incompatible with v2.8. Do not downgrade a vault containing them. A backup retains the PIN and contents at the time it was made; using an older backup loses newer edits.
 
