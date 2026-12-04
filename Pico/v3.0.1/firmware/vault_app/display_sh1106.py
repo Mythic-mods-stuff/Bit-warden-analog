@@ -18,7 +18,7 @@ class OLED:
         group = displayio.Group()
         self.labels = []
         for row in range(self.rows):
-            label = Label(terminalio.FONT, text="", color=0xFFFFFF, x=1, y=4 + row * 8)
+            label = Label(terminalio.FONT, text="", color=0xFFFFFF, x=2, y=4 + row * 8)
             group.append(label)
             self.labels.append(label)
         self.display.root_group = group

@@ -1,8 +1,8 @@
-# Pico Vault v3.0 (development)
+# Pico Vault v3.0.1 (development)
 
-v3.0 is being redesigned for the SH1106 128×64 I²C OLED. It is intended to run with the OLED as the only display; the 20×4 character LCD is no longer part of the v3.0 hardware target. The current development board is the Raspberry Pi Pico WH (RP2040). Pico 2 WH support is planned separately and is not included in this work.
+v3.0.1 continues the SH1106 128×64 I²C OLED redesign for the Raspberry Pi Pico WH (RP2040). The OLED remains the only display; the 20×4 character LCD is not part of this hardware target. Pico 2 WH support is planned separately and is not included in this work.
 
-The OLED has been confirmed working with a standalone display tester. The integrated v3.0 interface and all device flows still need validation on the hardware. Treat this folder as a development build: do not install it on a vault device until the checks in [validation](docs/validation.md) are complete and a release is explicitly prepared.
+The standalone OLED tester has confirmed display output. This update moves the text origin one pixel to the right to correct the slight left shift visible on the panel. The integrated interface and all device flows still need validation. Treat this folder as a development build: do not install it on a vault device until the checks in [validation](docs/validation.md) are complete and a release is explicitly prepared.
 
 ## Display and controls
 
