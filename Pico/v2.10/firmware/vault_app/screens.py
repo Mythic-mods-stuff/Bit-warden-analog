@@ -4,10 +4,12 @@ from vault_app.settings import MAX_FIELD
 
 
 class Menu:
-    def __init__(self, title, items, selected=0):
+    def __init__(self, title, items, selected=0, show_title=True, show_controls=False):
         self.title = title
         self.items = items
         self.selected = selected % len(items)
+        self.show_title = show_title
+        self.show_controls = show_controls
 
     def handle(self, movement, event):
         if event == "hold":
@@ -19,11 +21,14 @@ class Menu:
         return None
 
     def lines(self):
-        start = (self.selected // 2) * 2
-        rows = [self.title]
-        for index in range(start, start + 2):
-            rows.append((">" if index == self.selected else " ") + self.items[index][0] if index < len(self.items) else "")
-        return rows + ["Click=OK Hold=Back"]
+        rows = [self.title] if self.show_title else []
+        available = 4 - len(rows) - (1 if self.show_controls else 0)
+        start = min(max(0, self.selected - available + 1), max(0, len(self.items) - available))
+        for index in range(start, min(start + available, len(self.items))):
+            rows.append((">" if index == self.selected else " ") + self.items[index][0])
+        if self.show_controls:
+            rows.append("Click=Open Hold=Back")
+        return rows[:4] + [""] * max(0, 4 - len(rows))
 
 
 class Editor:
@@ -144,17 +149,15 @@ class Editor:
 
     def lines(self, width=20):
         if self.random_length is not None:
-            return ["Random length", "Characters: " + str(self.random_length),
-                    "Fast turn: +8 / -8",
-                    "Click=OK Hold=Back"]
+            return ["Random value", "Length: " + str(self.random_length), "Turn=Adjust", "Click=Make Hold=Back"]
         if self.moving_cursor:
             start = max(0, self.cursor - width + 1)
             preview = self.value[start:start + width]
             shown = "*" * len(preview) if self.secret else preview
-            return [self.title + " cursor " + str(self.cursor), shown,
-                    " " * (self.cursor - start) + "^", "Turn=move Click=OK"]
+            heading = self.title[:width]
+            return [heading, shown, "Cursor " + str(self.cursor + 1), "Turn=Move Click=Done"]
         start = max(0, self.cursor - width)
         shown = "*" * min(width, len(self.value)) if self.secret else self.value[start:start + width]
-        title = self.title if self.pin else self.title + " " + str(len(self.value)) + "/" + str(self.limit)
-        return [title, shown, "Select: " + self.options()[self.choice],
-                self.notice or "Click=use Hold=back"]
+        value_label = "PIN: " if self.pin else ""
+        selection = self.notice or "Pick: " + self.options()[self.choice]
+        return [self.title, value_label + shown, selection[:width], "Turn=Next Click=Use"]

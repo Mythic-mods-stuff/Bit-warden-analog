@@ -18,8 +18,8 @@ class StatusProtocol:
     def __init__(self, port, firmware, controller=None):
         self.port = port
         self.firmware = firmware
-        self.extended = firmware in ("2.8", "2.9")
-        self.v29 = firmware == "2.9"
+        self.extended = firmware in ("2.8", "2.9", "2.10")
+        self.v29 = firmware in ("2.9", "2.10")
         self.controller = controller
         self.rx = b''
         self.tx = b''

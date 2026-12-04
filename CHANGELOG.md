@@ -1,5 +1,10 @@
 # Changelog
 
+## Firmware v2.10 / Companion v0.9 — LCD menu simplification
+
+- Simplifies the 20×4 LCD menus while preserving vault and companion flows.
+- Source and hardware validation status are documented in the version README and validation guide. Repository publication does not install firmware.
+
 ## Firmware v2.9 / Companion v0.9 — 2026-11-13
 
 - Encrypted backup export with physical approval, and authenticated restore with replacement approval and the backup PIN on the Pico. PC files remain encrypted; restore preserves hardware preferences/pairing and finishes locked.

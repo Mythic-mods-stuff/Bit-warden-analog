@@ -3,6 +3,7 @@ set -euo pipefail
 release_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 exec python3 - "$release_dir" "$@" <<'PY'
 import argparse
+import getpass
 import hashlib
 import json
 import os
@@ -125,7 +126,9 @@ def install_file(source, destination, expected):
 
 def main(release, argv):
     parser = argparse.ArgumentParser(description='Update a Pico in maintenance mode; copy only changed firmware.')
-    parser.add_argument('--target', type=Path, default=Path('/run/media/user/CIRCUITPY'), help='CIRCUITPY mount path')
+    parser.add_argument('--target', type=Path,
+                        default=Path('/run/media') / getpass.getuser() / 'CIRCUITPY',
+                        help='CIRCUITPY mount path')
     parser.add_argument('--dry-run', action='store_true', help='list changes without writing')
     args = parser.parse_args(argv)
     target = args.target.absolute()

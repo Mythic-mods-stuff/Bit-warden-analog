@@ -1,9 +1,10 @@
-# Pico Vault v2.9
+# Pico Vault v2.10
 
-Prepared from v2.8 for the existing RP2040 Pico, 20×4 I²C LCD, encoder and SPI SD module. Use companion v0.9 for all new controls. No OLED/Pico 2 driver or new wiring is needed. Host validation is complete; physical hardware acceptance is still pending. Publishing this release does not install firmware.
+Prepared from v2.9 for the existing RP2040 Pico, 20×4 I²C LCD, encoder and SPI SD module. This release redesigns the LCD navigation and editor screens while preserving the existing vault, companion and input flows. Use companion v0.9. No OLED/Pico 2 driver or new wiring is included. This release is prepared locally; it has not been installed or published automatically.
 
 ## New features
 
+- **Simplified LCD interface:** menus show as many choices as fit on the 20×4 display, with the current choice marked and a position counter omitted. Credentials, Add credential, and Categories are together in the credential menu. Generic section headings are hidden. The open/back hint appears on the locked start screen. Settings and credential actions are grouped into smaller menus. PINs and passwords stay masked, and destructive actions still require a separate confirmation.
 - **Encrypted backup/restore:** in companion Settings choose Back up encrypted vault or Restore encrypted backup. Every export requires approval on the unlocked Pico. Restore replaces all entries and encrypted vault settings, requires physical approval and the backup PIN entered on the Pico, and finishes locked. The PC receives only the encrypted snapshot; it never receives a PIN, plaintext passwords or vault keys. Pairing and flash hardware preferences are not in backups.
 - **Wait and Shift+Tab steps:** edit the saved sequence in the companion. Example: `username, enter, wait:2, password, enter`. Wait steps are 1–30 whole seconds, at most 60 seconds total; there are at most 12 steps including a credential field. Shift+Tab is `shift_tab`. Only listed steps run. All characters are preflighted; no implicit Enter is added. Custom sequences still require Firefox focus Off. Waits do not block button/USB/auto-lock handling.
 - **Change PIN:** on the unlocked Pico choose Settings → Change PIN. Enter the current PIN, a new 6–10 digit PIN and its confirmation. A fresh salt/keys and verified replacement snapshots are created; the Pico then locks. Entries/settings remain. Old backups keep their old PIN. Pairing is unchanged.
@@ -20,7 +21,7 @@ Close the companion. Hold the encoder button while connecting USB, then release 
 ./update.sh
 ```
 
-Pass `--target /your/CIRCUITPY` to both for a different mount. The updater verifies the maintenance target, copies changed/new files and verifies installed bytes. SD data, PIN, pairing, flash preferences and device settings.toml are preserved. Eject visible drives and reconnect normally. Start `../../PC/v0.9/run.sh`. The companion wrapper targets this v2.9 updater.
+The updater defaults to `/run/media/<current-username>/CIRCUITPY`; pass `--target /your/CIRCUITPY` for a different mount. It verifies the maintenance target, copies changed/new files and verifies installed bytes. SD data, PIN, pairing, flash preferences and device settings.toml are preserved. Eject visible drives and reconnect normally. Start `../companion-app-v0.9/run.sh`. The companion wrapper currently targets v2.9; update through this release's `update.sh` until a matching companion package is prepared.
 
 ## Backups, replacement and recovery
 
@@ -36,4 +37,4 @@ Restore/save/typing requests are never automatically retried. A lost reply can l
 
 Encryption remains AES-256-CTR plus HMAC-SHA256 with the existing snapshot schema and PBKDF2 parameters. Payload limits remain 24 entries and 8,192 plaintext bytes including metadata. Backups use the existing version-2 snapshot header; this restore flow accepts the current 4,000-iteration format. Version-1 files still use the existing explicit legacy import, not this backup API.
 
-Old entries open without rewriting. v2.8 cannot read entries containing the new profile fields or dictionary wait steps. Older companions do not recognize the v2.9 capability set; use v0.9. Companion v0.9 retains basic operation with supported older firmware but disables new features there. See [rollback](docs/rollback.md), [validation](docs/validation.md), [current build](docs/current-build.md), and [companion setup](../../PC/v0.9/docs/setup.md).
+Old entries open without rewriting. v2.8 cannot read entries containing the new profile fields or dictionary wait steps. Older companions do not recognize the v2.9 capability set; use v0.9. Companion v0.9 retains basic operation with supported older firmware but disables new features there. See [LCD navigation](docs/ui-navigation.md), [rollback](docs/rollback.md), [validation](docs/validation.md), [current build](docs/current-build.md), and [companion setup](../companion-app-v0.9/docs/setup.md).

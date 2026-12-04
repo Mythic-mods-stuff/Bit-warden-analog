@@ -36,6 +36,7 @@ class App:
         self.remote_choice = False
         self.remote_details = None
         self.remote_plan = None
+        self.remote_return = None
         self.state = "boot"
         self.screen = None
         self.selections = {}
@@ -58,7 +59,9 @@ class App:
 
     def menu(self, state, title, items):
         self.state = state
-        self.screen = Menu(title, items, self.selections.get(state, 0))
+        hidden_titles = ("main", "accounts", "settings", "security", "typing", "entry_settings", "folders")
+        self.screen = Menu(title, items, self.selections.get(state, 0),
+                           show_title=state not in hidden_titles, show_controls=state == "locked")
         self.input.reset()
 
     def notice(self, title, second, third="", target="boot"):
@@ -72,6 +75,7 @@ class App:
             self.companion.cancel()
             self.companion.management.clear()
         self.remote_plan = None
+        self.remote_return = None
         self.remote_details = None
         self.unlocked = False
         self.keys = None
@@ -127,42 +131,49 @@ class App:
         if state == "boot":
             self.initialize()
         elif state == "locked":
-            self.menu("locked", "Vault locked", [("Unlock", "unlock"), ("Device information", "info")])
+            self.menu("locked", "Vault locked", [("Unlock", "unlock"), ("About", "info")])
         elif state == "main":
-            self.menu("main", "Vault unlocked", [("Credentials", "accounts"), ("Add credential", "add"),
-                                                  ("Settings", "settings"), ("Lock", "lock")])
+            self.menu("main", "Vault", [("Credentials", "accounts"),
+                                         ("Settings", "settings"), ("Lock", "lock")])
         elif state == "accounts":
-            if not self.entries:
-                self.notice("No credentials", "Use Add credential", target="main")
-            else:
-                self.order = sorted([i for i, entry in enumerate(self.entries) if (self.folder_filter is None or entry.get("folder", "") == self.folder_filter) and (not self.favourites_only or entry.get("favourite", False))], key=lambda i: (not self.entries[i].get("favourite", False), self.entries[i]["site"].lower()))
-                self.menu("accounts", "Credentials", [(("* " if self.entries[i].get("favourite", False) else "") + self.entries[i]["site"], "entry:" + str(i)) for i in self.order] + [("Folders / favourites", "folders"), ("Back", "main")])
+            self.order = sorted([i for i, entry in enumerate(self.entries) if (self.folder_filter is None or entry.get("folder", "") == self.folder_filter) and (not self.favourites_only or entry.get("favourite", False))], key=lambda i: (not self.entries[i].get("favourite", False), self.entries[i]["site"].lower()))
+            items = [(("* " if self.entries[i].get("favourite", False) else "") + self.entries[i]["site"], "entry:" + str(i)) for i in self.order]
+            items.extend([("Add credential", "add"), ("Categories", "folders")])
+            self.menu("accounts", "Credentials", items)
         elif state == "folders":
             folders = sorted(set(entry.get("folder", "") for entry in self.entries if entry.get("folder", "")))
-            self.menu("folders", "Filter credentials", [("All folders", "folder_all"), ("Favourites: " + ("On" if self.favourites_only else "Off"), "favourites_filter"), ("Unfiled", "folder_filter:")] + [(name, "folder_filter:" + name) for name in folders] + [("Back", "accounts")])
+            self.menu("folders", "Categories", [("All accounts", "folder_all"), ("Favourites: " + ("On" if self.favourites_only else "Off"), "favourites_filter"), ("Unfiled", "folder_filter:")] + [(name, "folder_filter:" + name) for name in folders])
         elif state == "detail":
             entry = self.entries[self.entry_index]
             self.menu("detail", entry["site"], [("Type username", "type:username"), ("Type password", "type:password"),
-                                               ("Type both + Enter", "type:both"), ("Type custom sequence", "type:custom"),
-                                               ("Favourite: " + ("On" if entry.get("favourite", False) else "Off"), "favourite"),
-                                               ("Folder: " + (entry.get("folder", "") or "Unfiled"), "folder_edit"), ("View username", "metadata"),
-                                               ("Edit", "edit"), ("Update from PC", "update_pc"), ("Delete", "delete"), ("Back", "accounts")])
+                                                ("Both + Enter", "type:both"), ("More", "entry_settings")])
+        elif state == "entry_settings":
+            entry = self.entries[self.entry_index]
+            self.menu("entry_settings", "Entry options", [("Type custom", "type:custom"),
+                                                            ("Favourite: " + ("On" if entry.get("favourite", False) else "Off"), "favourite"),
+                                                            ("Folder", "folder_edit"), ("View username", "metadata"),
+                                                            ("Edit", "edit"), ("Update from PC", "update_pc"),
+                                                            ("Delete", "delete")])
         elif state == "settings":
-            self.menu("settings", "Settings", [("Auto-lock", "timeout"), ("Keyboard: " + self.settings["keyboard_layout"], "layout"),
-                                                ("Instant typing: " + ("On" if self.typing_config.enabled() else "Off"), "instant_typing"),
-                                                ("SD in maint.: " + ("On" if self.maintenance.enabled() else "Off"), "maintenance_sd"),
-                                                ("Firefox focus: " + ("On" if self.browser_config.enabled() else "Off"), "browser_focus"),
-                                                ("Change PIN", "change_pin"), ("Companion PC", "companion_settings"), ("Device information", "info"),
-                                                ("Factory reset", "reset_warning"), ("Back", "main")])
+            self.menu("settings", "Settings", [("Security", "security"), ("Typing", "typing"),
+                                                ("PC connection", "companion_settings"),
+                                                ("SD access: " + ("On" if self.maintenance.enabled() else "Off"), "maintenance_sd"),
+                                                ("About", "info")])
+        elif state == "security":
+            self.menu("security", "Security", [("Auto-lock", "timeout"), ("Change PIN", "change_pin"), ("Erase SD card", "reset_warning")])
+        elif state == "typing":
+            self.menu("typing", "Typing", [("Keyboard: " + self.settings["keyboard_layout"], "layout"),
+                                             ("Instant typing: " + ("On" if self.typing_config.enabled() else "Off"), "instant_typing"),
+                                             ("Firefox focus: " + ("On" if self.browser_config.enabled() else "Off"), "browser_focus")])
         elif state == "companion_settings":
             paired = self.pairing.read() is not None
             items = [("Forget paired PC", "forget_pc")] if paired else [("Pair computer", "pair_pc")]
-            self.menu("companion_settings", "PC: " + ("Paired" if paired else "Not paired"), items + [("Back", "settings")])
+            self.menu("companion_settings", "PC: " + ("Paired" if paired else "Not paired"), items)
         elif state == "timeout":
             items = [("Off" if seconds == 0 else str(seconds) + " seconds", "seconds:" + str(seconds)) for seconds in AUTOLOCK]
-            self.menu("timeout", "Auto-lock", items + [("Back", "settings")])
+            self.menu("timeout", "Auto-lock", items)
         elif state == "layout":
-            self.menu("layout", "Host keyboard layout", [("US", "layout:US"), ("German ISO", "layout:DE"), ("Back", "settings")])
+            self.menu("layout", "Keyboard layout", [("US", "layout:US"), ("German ISO", "layout:DE")])
         elif state == "info":
             target = "settings" if self.unlocked else "boot"
             self.notice("Pico vault " + VERSION, "RP2040 / LCD 20x4", "USB companion v0.9", target)
@@ -187,7 +198,7 @@ class App:
         elif state == "recovery":
             self.menu("recovery", "Vault needs recovery", [("Cancel", "boot"), ("Recover saved copy", "recover")])
         elif state == "reset_warning":
-            self.menu("reset_warning", "ERASE ENTIRE SD CARD", [("Cancel", "reset_cancel"), ("Erase ALL files", "reset_hold")])
+            self.menu("reset_warning", "Erase entire SD?", [("Cancel", "reset_cancel"), ("Erase all files", "reset_hold")])
             self.screen.selected = 0
         elif state == "reset_hold":
             self.state = "reset_hold"
@@ -248,7 +259,7 @@ class App:
         elif self.state == "pin_confirm":
             first, self.pending_pin = self.pending_pin, ""
             if value != first:
-                self.notice("PIN mismatch", "PIN unchanged", target="settings")
+                self.notice("PIN mismatch", "PIN unchanged", target="security")
                 return
             self.hw.display.show(["Changing PIN", "Keep power connected", "Verifying replacement", "Please wait"])
             material, keys = crypto.new_material(value)
@@ -533,7 +544,9 @@ class App:
 
     def remote_saved(self):
         deleted = self.companion is not None and self.companion.pending is not None and self.companion.pending["kind"] == "delete"
-        self.notice("Entry deleted" if deleted else "Entry saved", "SD write verified", target="main")
+        target = self.remote_return or "main"
+        self.remote_return = None
+        self.notice("Entry deleted" if deleted else "Entry saved", "SD write verified", target=target)
 
     def remote_save_failed(self):
         self.clear_session()
@@ -550,6 +563,8 @@ class App:
         self.input.reset()
 
     def remote_ended(self):
+        target = self.remote_return
+        self.remote_return = None
         self.remote_plan = None
         if self.state in ("remote_typing", "remote_focus") and self.sender is not None:
             try:
@@ -557,12 +572,13 @@ class App:
             except Exception:
                 pass
         if self.state in ("pair_wait", "remote_confirm", "update_wait", "remote_saving", "remote_countdown", "remote_typing", "remote_focus", "restore_pin"):
-            self.route("main" if self.unlocked else "locked")
+            self.route(target or ("main" if self.unlocked else "locked"))
 
     def action(self, action):
         if action == "back":
             target = {"locked": "locked", "main": "main", "accounts": "main", "detail": "accounts",
-                      "folders": "accounts", "settings": "main", "timeout": "settings", "layout": "settings", "legacy": "boot",
+                      "entry_settings": "detail", "folders": "accounts", "settings": "main",
+                      "security": "settings", "typing": "settings", "timeout": "security", "layout": "typing", "legacy": "boot",
                       "welcome": "boot", "recovery": "boot", "reset_warning": "reset_cancel",
                       "companion_settings": "settings", "forget_confirm": "companion_settings",
                       "type_confirm": "detail", "delete_confirm": "detail", "save_entry": "cancel_edit"}.get(self.state, "locked")
@@ -634,31 +650,33 @@ class App:
             self.typing_config.save(enabled)
             self.notice("Instant typing: " + ("On" if enabled else "Off"),
                         "Local type skips ask" if enabled else "Local type asks first",
-                        "Uses focused app", "settings")
+                        "Uses focused app", "typing")
         elif action == "browser_focus":
             if not self.unlocked:
                 self.lock()
                 return
             enabled = not self.browser_config.enabled()
             self.browser_config.save(enabled)
-            self.notice("Firefox focus: " + ("On" if enabled else "Off"), "App + Firefox add-on" if enabled else "Username Tab Pass", "No Tab fallback" if enabled else "Then Enter", "settings")
+            self.notice("Firefox focus: " + ("On" if enabled else "Off"), "App + Firefox add-on" if enabled else "Username Tab Pass", "No Tab fallback" if enabled else "Then Enter", "typing")
         elif action == "update_pc":
             if not self.unlocked or self.companion is None:
                 return
             if self.pairing.read() is None:
-                self.notice("Pair a computer", "Settings > Companion", target="detail")
+                self.notice("Pair a computer", "Settings > PC connection", target="detail")
                 return
             entry = self.entries[self.entry_index]
             if any(ord(c) < 32 or ord(c) > 126 for c in entry["site"]):
                 self.notice("Name needs ASCII", "Edit name on Pico", target="detail")
                 return
             self.companion.open_update((self.entry_index, self.store.generation))
+            self.remote_return = "entry_settings"
             self.state = "update_wait"
             self.screen = None
         elif action == "pair_pc":
             if not self.unlocked or self.companion is None or self.pairing.read() is not None:
                 return
             self.companion.open_pairing()
+            self.remote_return = "companion_settings"
             self.state = "pair_wait"
             self.screen = None
         elif action == "forget_pc":
@@ -671,7 +689,7 @@ class App:
             if self.companion is not None:
                 self.companion.cancel()
             self.pairing.forget()
-            self.notice("Computer forgotten", "Pair again to save", target="settings")
+            self.notice("Computer forgotten", "Pair again to save", target="companion_settings")
         elif action == "maintenance_sd":
             if not self.unlocked:
                 self.lock()
@@ -689,12 +707,12 @@ class App:
             settings["auto_lock_seconds"] = int(action.split(":")[1])
             self.save_payload(settings=settings)
             seconds = settings["auto_lock_seconds"]
-            self.notice("Auto-lock saved", str(seconds) + " seconds" if seconds else "Off", target="settings")
+            self.notice("Auto-lock saved", str(seconds) + " seconds" if seconds else "Off", target="security")
         elif action.startswith("layout:"):
             settings = dict(self.settings)
             settings["keyboard_layout"] = action.split(":")[1]
             self.save_payload(settings=settings)
-            self.notice("Layout saved", settings["keyboard_layout"], "Test in scratch app", "settings")
+            self.notice("Layout saved", settings["keyboard_layout"], "Test in scratch app", "typing")
         elif action == "recover":
             self.recovery = True
             self.route("unlock")
@@ -702,7 +720,7 @@ class App:
             if self.reset.pending():
                 self.notice("Reset unfinished", "Vault stays locked", "Reboot to retry")
             else:
-                self.route("settings")
+                self.route("security")
         else:
             self.route(action)
 
@@ -763,10 +781,13 @@ class App:
         elif self.state in ("update_wait", "remote_saving"):
             if event in ("click", "hold"):
                 self.companion.cancel()
-                self.route("main")
+                target = self.remote_return or "main"
+                self.remote_return = None
+                self.route(target)
         elif self.state == "pair_wait":
             if event in ("click", "hold"):
                 self.companion.cancel()
+                self.remote_return = None
                 self.route("companion_settings")
         elif self.state == "remote_confirm":
             if not self.remote_armed:
@@ -789,11 +810,13 @@ class App:
                 if self.state == "remote_confirm":
                     item = self.companion.pending
                     result = item["state"] if item else "cancelled"
+                    target = self.remote_return or "main"
+                    self.remote_return = None
                     if item is not None and item["kind"] == "pair" and result == "rejected":
                         self.notice("Pairing rejected", "Turn to Approve", "Short click; retry", target="companion_settings")
                     else:
                         self.notice({"saved": "Entry saved", "paired": "Computer paired", "rejected": "Request rejected"}.get(result, "Not completed"),
-                                    "SD write verified" if result == "saved" else "Return to app", target="main")
+                                    "SD write verified" if result == "saved" else "Return to app", target=target)
         elif self.state == "notice":
             if event in ("click", "hold"):
                 self.route(self.notice_return)
@@ -830,7 +853,7 @@ class App:
                     self.companion.cancel()
                     self.clear_transfer_editor()
                 elif state in ("pin_current", "pin_new", "pin_confirm"):
-                    self.route("settings" if self.unlocked else "locked")
+                    self.route("security" if self.unlocked else "locked")
                 elif state == "folder_edit":
                     self.route("detail")
                 elif state == "edit_field":

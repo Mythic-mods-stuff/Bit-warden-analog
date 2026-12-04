@@ -1,6 +1,10 @@
-# v2.9 / v0.9 validation — 13 November 2026
+# v2.10 validation status
 
-Prepared locally without inspecting a real vault, opening real serial ports, flashing firmware or changing browser registration. Previous releases remain preserved by immutable release tags; publishing this update does not install firmware.
+The v2.10 interface changes have not been tested on hardware or by the host test suite. The OLED replacement is not available, and this UI redesign targets the existing 20×4 character LCD. Before installing, run the inherited v2.9 firmware and v0.9 companion checks below, add display layout coverage, and verify every screen with the physical LCD and encoder. No firmware has been installed or published by this preparation.
+
+## Inherited v2.9 / v0.9 validation — 13 November 2026
+
+Prepared locally without inspecting a real vault, opening real serial ports, flashing firmware or changing browser registration. Previous releases remain intact and GitHub is still at v2.8/v0.8.
 
 ## Executed host checks
 
@@ -14,8 +18,8 @@ Prepared locally without inspecting a real vault, opening real serial ports, fla
 Reproduce from the development root (or install requirements-test.txt in the new launcher's environment):
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.9/.venv/bin/python -m unittest discover -s Pico/v2.9/tests
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.9/.venv/bin/python -m unittest discover -s PC/v0.9/tests
+PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.8/.venv/bin/python -m unittest discover -s v2.9/tests
+PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.8/.venv/bin/python -m unittest discover -s companion-app-v0.9/tests
 ```
 
 Detailed SHA-256 source comparisons and ZIP checks are local build artifacts, excluded from release source clutter. Unchanged bundled libraries and browser implementation remain copied byte-for-byte. Component ZIPs preserve executable modes and adapt only packaging paths/update wrappers; implementations match the prepared source.
@@ -29,7 +33,3 @@ Change PIN with wrong current PIN, mismatched confirmation and a valid new PIN. 
 Use an empty text editor/test form to check Username → Enter → Wait 2s → Password, explicit Enter and Shift+Tab, US/DE per-entry layouts, inherited and overridden starting delays, cancellation during a wait and a fresh subsequent action. Verify no implicit Enter and that unsupported characters fail before output. Custom typing with Firefox focus On must be refused; existing assisted combined typing must still work. Auto-lock remains active and can stop a long sequence.
 
 For the guided updater, check invalid ZIP, wrong/unmounted target and maintenance-mode instructions. Install must stay disabled after a failed check or changed mount. A successful install requires a second explicit click and verified device check. Interrupting the UI/USB must not be reported as success. Eject/reconnect normally afterwards. Verify that reconnection never repeats any save, restore or HID action and that Manual Disconnect stops reconnect attempts.
-
-## Production publication-layout check
-
-Before publishing v2.9/v0.9, the organized Pico/PC checkout passed all 197 firmware tests in 68.012 seconds and all 147 companion tests in 105.128 seconds, including GTK with no reported skips. All 11 release-tool tests passed in 0.050 seconds. Implementation files/libraries match the tested development folders byte-for-byte. Only documentation, updater paths and two companion fixture imports were adapted for the published layout. Device deployment, real-card power-loss acceptance and near-capacity heap/latency measurements remain unperformed.
