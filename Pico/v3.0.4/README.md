@@ -1,8 +1,8 @@
-# Pico Vault v3.0.3 (development)
+# Pico Vault v3.0.4 (development)
 
-v3.0.3 continues the SH1106 128×64 I²C OLED redesign for the Raspberry Pi Pico WH (RP2040). The OLED remains the only display; the 20×4 character LCD is not part of this hardware target. Pico 2 WH support is planned separately and is not included in this work.
+v3.0.4 continues the SH1106 128×64 I²C OLED redesign for the Raspberry Pi Pico WH (RP2040). The OLED remains the only display; the 20×4 character LCD is not part of this hardware target. Pico 2 WH support is planned separately and is not included in this work.
 
-The standalone OLED tester has confirmed display output. v3.0.3 inherits v3.0.2's bottom-row, menu alignment and typing fixes. It keeps all OLED labels at fixed width, including trailing spaces, so shorter replacement text redraws the previous full label area and addresses right-edge pixel remnants seen in the integrated app. The redraw fix needs hardware confirmation. If USB HID fails mid-send, the UI reports that some text may have been sent and keeps the vault unlocked. Treat this folder as a development build: do not install it on a vault device until the checks in [validation](docs/validation.md) are complete and a release is explicitly prepared.
+The standalone OLED tester has confirmed display output. v3.0.4 inherits the OLED cleanup in v3.0.3 and batches all seven label changes before requesting one display refresh. This should prevent visible line-by-line screen updates while retaining the fixed-width redraw that clears right-edge remnants. Confirm refresh speed and artifact cleanup on hardware. If USB HID fails mid-send, the UI reports that some text may have been sent and keeps the vault unlocked. Treat this folder as a development build: do not install it on a vault device until the checks in [validation](docs/validation.md) are complete and a release is explicitly prepared.
 
 ## Display and controls
 
@@ -16,4 +16,4 @@ The planned main menu is Credentials, Settings and Lock. Credentials combines sa
 
 The firmware is being adapted from v2.10. The intended target is the existing Pico WH running CircuitPython, with OLED display support and the existing encoder, SD and USB HID behavior. Pico 2 WH support is a later task. Existing vaults must remain readable; opening a vault should preserve credential site, username and password while dropping retired per-entry UI/typing metadata only as specified by the migration implementation.
 
-No device installation, SD formatting, GitHub publication or Pico 2 WH implementation is implied by this development snapshot. Read [current build](docs/current-build.md), [display contract](docs/display-contract.md), [UI navigation](docs/ui-navigation.md), [rollback](docs/rollback.md) and [validation](docs/validation.md) before hardware use. Companion compatibility remains based on the v2.9/v0.9 protocol until a separate companion release is prepared.
+This publication provides firmware source only; it does not install a device, format the SD card or implement Pico 2 WH support. Read [current build](docs/current-build.md), [display contract](docs/display-contract.md), [UI navigation](docs/ui-navigation.md), [rollback](docs/rollback.md) and [validation](docs/validation.md) before hardware use. Companion v0.9 remains the protocol compatibility reference; no companion implementation change is included here.

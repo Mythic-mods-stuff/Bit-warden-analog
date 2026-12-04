@@ -2,15 +2,15 @@
 
 A physical password vault built around a Raspberry Pi Pico WH, rotary encoder, microSD card and 128×64 SH1106 I²C OLED. Credentials stay encrypted on the Pico's SD card and are typed over USB as keyboard input. The Linux desktop companion supports approved credential actions.
 
-**Current firmware: [v3.0.3](Pico/v3.0.3/README.md)** · **Companion: [v0.9](PC/v0.9/README.md)**
+**Current firmware: [v3.0.4](Pico/v3.0.4/README.md)** · **Companion: [v0.9](PC/v0.9/README.md)**
 
-**[Download Firmware-v3.0.3.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.3-v0.9/Firmware-v3.0.3.zip)** · **[Download Companion-v0.9.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.3-v0.9/Companion-v0.9.zip)**
+**[Download Firmware-v3.0.4.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.9/Firmware-v3.0.4.zip)** · **[Download Companion-v0.9.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.9/Companion-v0.9.zip)**
 
 Extract both downloads into the same folder so their `Bit-warden-analog` directories merge. These are CircuitPython source and a Linux Python/GTK application, not UF2 or Windows installers. Every preserved version is in [GitHub Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases); each release also includes GitHub's complete source archives and separate named component downloads.
 
 ## Current firmware
 
-Keeps OLED text labels at fixed width; owner confirmed the right-edge residual pixel spot disappeared. The fixed-width redraw caused visible line-by-line refresh; v3.0.4 batches the updates. Hardware validation remains incomplete. Read [firmware instructions](Pico/v3.0.3/README.md), [validation status](Pico/v3.0.3/docs/validation.md) and [rollback notes](Pico/v3.0.3/docs/rollback.md) before updating. Publishing source does not install firmware on a device.
+Batches seven fixed-width OLED label updates into one manual refresh to avoid visible line-by-line updates while clearing stale pixels. The batched refresh has not yet been checked on hardware. Automated tests were not run for this patch; use the version validation guide before relying on it. Read [firmware instructions](Pico/v3.0.4/README.md), [validation status](Pico/v3.0.4/docs/validation.md) and [rollback notes](Pico/v3.0.4/docs/rollback.md) before updating. Publishing source does not install firmware on a device.
 
 The OLED/Pico WH build preserves the simpler UI: visible menu options, explicit Back choices, masked secrets and keyboard layout in Settings. Pico 2 WH support is separate work. The app is companion v0.9; with v3.0+ firmware, use its basic username, password and User + Pass actions. Custom sequences and Firefox-assisted typing are not supported by this firmware UI.
 
@@ -43,8 +43,8 @@ If the Pico remembers a different computer, use **Forget paired PC** on the Pico
 Close the companion. Hold the encoder button while connecting USB to enter maintenance mode. From this folder, preview the update and then install:
 
 ```sh
-./Pico/v3.0.3/update.sh --dry-run
-./Pico/v3.0.3/update.sh
+./Pico/v3.0.4/update.sh --dry-run
+./Pico/v3.0.4/update.sh
 ```
 
 Use `--target /your/CIRCUITPY` for a different mount. The updater verifies the maintenance target, copies only changed firmware files and verifies installed bytes. It preserves the PIN, SD contents, pairing, preferences and device `settings.toml`. Do not format the SD card for an update. Read the selected firmware's rollback notes before downgrading; newer vault metadata may not be readable by older firmware.
@@ -53,32 +53,32 @@ Use `--target /your/CIRCUITPY` for a different mount. The updater verifies the m
 
 Companion v0.9 is the compatibility reference. The OLED firmware's local Type actions and basic companion username/password/User + Pass actions are supported. Custom typing sequences and Firefox focus are not part of the v3.0 UI. PIN entry and vault unlock stay on the Pico; the companion does not download stored passwords or vault keys.
 
-Use dummy credentials and a spare SD card for acceptance. Current firmware validation and outstanding hardware checks are listed in [Pico/v3.0.3/docs/validation.md](Pico/v3.0.3/docs/validation.md). Firmware release history and compatibility summaries are in [CHANGELOG.md](CHANGELOG.md). Historical releases preserve their own hardware target and instructions.
+Use dummy credentials and a spare SD card for acceptance. Current firmware validation and outstanding hardware checks are listed in [Pico/v3.0.4/docs/validation.md](Pico/v3.0.4/docs/validation.md). Firmware release history and compatibility summaries are in [CHANGELOG.md](CHANGELOG.md). Historical releases preserve their own hardware target and instructions.
 
 ## Repository layout
 
 ```text
-Pico/v3.0.3/   Current firmware, libraries, tests and instructions
+Pico/v3.0.4/   Current firmware, libraries, tests and instructions
 PC/v0.9/      Current desktop companion and setup/recovery guidance
 tools/        Release tooling and line-count generator
 ```
 
 ## Lines of code
 
-Current firmware **v3.0.3** and companion **v0.9**. Counts include every tracked project source file once by path, including comments and blank lines.
+Current firmware **v3.0.4** and companion **v0.9**. Counts include every tracked project source file once by path, including comments and blank lines.
 
 | Part | Files | Lines |
 |---|---:|---:|
-| Pico firmware | 25 | 2,873 |
+| Pico firmware | 25 | 2,875 |
 | Desktop companion | 14 | 2,422 |
 | Firefox extension | 2 | 100 |
 | Firefox native helper | 1 | 75 |
 | Setup and update scripts | 6 | 401 |
 | Tests | 30 | 5,522 |
 | Release tooling and CI | 3 | 372 |
-| **Total project code** | **81** | **11,765** |
+| **Total project code** | **81** | **11,767** |
 
-**Application code subtotal:** 5,470 lines across firmware, companion, extension and native helper.
+**Application code subtotal:** 5,472 lines across firmware, companion, extension and native helper.
 
 Counts use Python, JavaScript, shell and workflow YAML files from the current checkout. Documentation, JSON manifests, bundled third-party libraries/binary .mpy files, environments, caches and previous release versions are excluded. Setup scripts include each shipped copy of the trusted firmware updater.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Firmware v3.0.4 / Companion v0.9 — Batched OLED refresh
+
+- Batches all OLED label updates and requests one refresh per screen update.
+- Source and hardware validation status are documented in the version README and validation guide. Repository publication does not install firmware.
+
 ## Firmware v3.0.3 / Companion v0.9 — OLED stale-pixel redraw fix
 
 - Keeps OLED labels at fixed width so shortening text clears right-edge residual pixels.

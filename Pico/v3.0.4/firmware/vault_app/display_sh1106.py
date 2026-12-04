@@ -15,6 +15,7 @@ class OLED:
         displayio.release_displays()
         bus = i2cdisplaybus.I2CDisplayBus(i2c, device_address=address)
         self.display = SH1106(bus, width=128, height=64)
+        self.display.auto_refresh = False
         group = displayio.Group()
         self.labels = []
         for row in range(self.rows):
@@ -26,3 +27,4 @@ class OLED:
     def show(self, lines):
         for label, text in zip(self.labels, text_rows(lines, self.columns, self.rows)):
             label.text = text
+        self.display.refresh()
