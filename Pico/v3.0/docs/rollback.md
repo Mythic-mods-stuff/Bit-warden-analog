@@ -1,0 +1,7 @@
+# Rollback from v3.0 development
+
+Keep a tested off-card backup and its PIN. Existing three-field entries and v2.8 metadata remain readable without conversion, but saving typing_layout/typing_delay or dictionary wait steps makes that payload incompatible with v2.8. Do not downgrade a vault containing them. A backup retains the PIN and contents at the time it was made; using an older backup loses newer edits.
+
+v3.0 is not an installation-ready release. If a development build has been installed and display or application behavior prevents use, use the preserved v2.10 release updater in maintenance, provided the vault payload is compatible. Preserve the SD card and settings. Complete any staged PIN change/restore with the firmware that created it first. Never remove replace.pending, replacement.json or write.pending to suppress recovery. In explicit saved-copy recovery, the new/backup PIN can finish the staged replacement. The old PIN works only while an authentic old snapshot remains. Host checks do not model every physical SD/FAT failure.
+
+Only downgrade a vault known to contain a compatible payload and no unfinished transaction, using the preserved v2.10 updater in maintenance and a compatible companion. A completed PIN change keeps its new PIN; it is not undone by firmware rollback. Old backups still require their old PIN. Do not format a live vault to test rollback. Extra unused Python modules left by the nondeleting updater are harmless. Already sent keys/completed writes cannot be undone by downgrading.

@@ -46,17 +46,17 @@ def maintenance_lines(hardware, config=None, reset=None):
     if reset is None:
         from vault_app.reset import Reset
         reset = Reset(hardware)
-    lines = ["Maintenance mode", "Pico files: ready", "SD access: Off", "Unplug to exit"]
+    lines = ["MAINTENANCE", "Pico files ready", "SD access off", "", "Unplug to exit"]
     try:
         if reset.pending():
-            lines[2] = "SD: reset pending"
+            lines[2] = "SD reset pending"
         elif config.enabled():
             # In CircuitPython 10, readonly=True grants USB host write ownership
             # and denies CircuitPython writes. No vault files are opened here.
             hardware.connect_sd(readonly=True)
-            lines[2] = "SD files: ready"
-            lines[3] = "Eject both, unplug"
+            lines[2] = "SD files ready"
+            lines[3] = "Eject drives, unplug"
     except Exception:
-        lines[2] = "SD: check card"
+        lines[2] = "SD check card"
         lines[3] = "Replug to retry"
     return lines

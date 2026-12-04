@@ -1,5 +1,10 @@
 # Changelog
 
+## Firmware v3.0 / Companion v0.9 — OLED UI redesign
+
+- Introduces the 128×64 SH1106 OLED UI for Pico WH and simplifies navigation.
+- Source and hardware validation status are documented in the version README and validation guide. Repository publication does not install firmware.
+
 ## Firmware v2.10 / Companion v0.9 — LCD menu simplification
 
 - Simplifies the 20×4 LCD menus while preserving vault and companion flows.

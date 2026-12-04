@@ -3,7 +3,7 @@ import busio
 import digitalio
 import rotaryio
 import supervisor
-from vault_app.display_lcd import LCD
+from vault_app.display_sh1106 import OLED
 
 # Measure the actual encoder before changing this calibration.
 ENCODER_COUNTS_PER_STEP = 1
@@ -12,7 +12,7 @@ ENCODER_COUNTS_PER_STEP = 1
 class Hardware:
     def __init__(self):
         self.i2c = busio.I2C(board.GP1, board.GP0, frequency=100000)
-        self.display = LCD(self.i2c)
+        self.display = OLED(self.i2c)
         self.encoder = rotaryio.IncrementalEncoder(board.GP2, board.GP3)
         self.button = digitalio.DigitalInOut(board.GP4)
         self.button.switch_to_input(pull=digitalio.Pull.UP)

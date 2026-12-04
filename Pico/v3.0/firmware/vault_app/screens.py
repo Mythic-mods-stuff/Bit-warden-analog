@@ -22,13 +22,13 @@ class Menu:
 
     def lines(self):
         rows = [self.title] if self.show_title else []
-        available = 4 - len(rows) - (1 if self.show_controls else 0)
+        available = 8 - len(rows) - (1 if self.show_controls else 0)
         start = min(max(0, self.selected - available + 1), max(0, len(self.items) - available))
         for index in range(start, min(start + available, len(self.items))):
             rows.append((">" if index == self.selected else " ") + self.items[index][0])
         if self.show_controls:
             rows.append("Click=Open Hold=Back")
-        return rows[:4] + [""] * max(0, 4 - len(rows))
+        return rows[:8]
 
 
 class Editor:
@@ -147,17 +147,22 @@ class Editor:
                 self.notice = "Limit: " + str(self.limit)
         return None
 
-    def lines(self, width=20):
+    def lines(self, width=21):
         if self.random_length is not None:
-            return ["Random value", "Length: " + str(self.random_length), "Turn=Adjust", "Click=Make Hold=Back"]
+            return ["Random password", "Length " + str(self.random_length), "Turn to adjust", "Click to make", "Hold to cancel"]
         if self.moving_cursor:
             start = max(0, self.cursor - width + 1)
             preview = self.value[start:start + width]
             shown = "*" * len(preview) if self.secret else preview
-            heading = self.title[:width]
-            return [heading, shown, "Cursor " + str(self.cursor + 1), "Turn=Move Click=Done"]
+            return [self.title, shown, "Cursor " + str(self.cursor + 1), "Turn to move", "Click when done", "Hold to cancel"]
         start = max(0, self.cursor - width)
         shown = "*" * min(width, len(self.value)) if self.secret else self.value[start:start + width]
         value_label = "PIN: " if self.pin else ""
         selection = self.notice or "Pick: " + self.options()[self.choice]
-        return [self.title, value_label + shown, selection[:width], "Turn=Next Click=Use"]
+        options = self.options()
+        visible = 5
+        first = min(max(0, self.choice - visible + 1), max(0, len(options) - visible))
+        rows = [self.title, value_label + shown]
+        rows.extend((">" if index == self.choice else " ") + options[index] for index in range(first, min(first + visible, len(options))))
+        rows.append(selection[:width] if self.notice else "Turn / click / hold")
+        return rows[:8]

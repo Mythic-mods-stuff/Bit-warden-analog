@@ -5,9 +5,7 @@ from vault_app import crypto
 from vault_app.errors import failure_notice
 from vault_app.auth import Attempts
 from vault_app.companion import StatusProtocol
-from vault_app.hid import Sender, plan_output, OutputPlan, SequencePlan
-from vault_app.browser_config import BrowserConfig
-from vault_app.typing_config import TypingConfig
+from vault_app.hid import Sender, plan_output, OutputPlan
 from vault_app.input import Input
 from vault_app.maintenance import MaintenanceConfig
 from vault_app.pairing import Pairing
@@ -15,7 +13,6 @@ from vault_app.reset import Reset
 from vault_app.screens import Editor, Menu
 from vault_app.settings import AUTOLOCK, DEFAULT_SETTINGS, MAX_ENTRIES, MIN_PIN, MAX_PIN, VERSION, MAX_FIELD
 from vault_app.storage import Store
-from vault_app.entry_options import default_sequence, validate_options, step_label
 
 
 class App:
@@ -26,8 +23,6 @@ class App:
         self.reset = Reset(hardware)
         self.attempts = Attempts()
         self.maintenance = MaintenanceConfig()
-        self.browser_config = BrowserConfig()
-        self.typing_config = TypingConfig()
         self.store = Store()
         self.sender = None
         self.pairing = Pairing()
@@ -41,8 +36,6 @@ class App:
         self.screen = None
         self.selections = {}
         self.entries = []
-        self.folder_filter = None
-        self.favourites_only = False
         self.keys = None
         self.material = None
         self.settings = dict(DEFAULT_SETTINGS)
@@ -59,7 +52,7 @@ class App:
 
     def menu(self, state, title, items):
         self.state = state
-        hidden_titles = ("main", "accounts", "settings", "security", "typing", "entry_settings", "folders")
+        hidden_titles = ("main", "accounts", "settings", "security", "entry_settings")
         self.screen = Menu(title, items, self.selections.get(state, 0),
                            show_title=state not in hidden_titles, show_controls=state == "locked")
         self.input.reset()
@@ -81,8 +74,6 @@ class App:
         self.keys = None
         self.material = None
         self.entries = []
-        self.folder_filter = None
-        self.favourites_only = False
         self.draft = None
         self.pending_pin = ""
         self.import_entries = None
@@ -119,9 +110,9 @@ class App:
         self.delay_until = time.monotonic() + self.attempts.delay()
         status = self.store.status()
         if status == "new":
-            self.menu("welcome", "New vault", [("Create new PIN", "setup"), ("Device information", "info")])
+            self.menu("welcome", "New vault", [("Create PIN", "setup")])
         elif status == "legacy":
-            self.menu("legacy", "v1.1 vault found", [("Import into v2", "import"), ("Device information", "info")])
+            self.menu("legacy", "Old vault found", [("Import vault", "import")])
         elif status == "incomplete":
             self.notice("Vault files missing", "Keep the SD files", "Restore from backup")
         else:
@@ -131,52 +122,36 @@ class App:
         if state == "boot":
             self.initialize()
         elif state == "locked":
-            self.menu("locked", "Vault locked", [("Unlock", "unlock"), ("About", "info")])
+            self.menu("locked", "Vault locked", [("Unlock", "unlock")])
         elif state == "main":
-            self.menu("main", "Vault", [("Credentials", "accounts"),
-                                         ("Settings", "settings"), ("Lock", "lock")])
+            self.menu("main", "", [("Credentials", "accounts"), ("Settings", "settings"), ("Lock", "lock")])
         elif state == "accounts":
-            self.order = sorted([i for i, entry in enumerate(self.entries) if (self.folder_filter is None or entry.get("folder", "") == self.folder_filter) and (not self.favourites_only or entry.get("favourite", False))], key=lambda i: (not self.entries[i].get("favourite", False), self.entries[i]["site"].lower()))
-            items = [(("* " if self.entries[i].get("favourite", False) else "") + self.entries[i]["site"], "entry:" + str(i)) for i in self.order]
-            items.extend([("Add credential", "add"), ("Categories", "folders")])
+            self.order = sorted(range(len(self.entries)), key=lambda i: self.entries[i]["site"].lower())
+            items = [(self.entries[i]["site"], "entry:" + str(i)) for i in self.order]
+            items.append(("Add credential", "add"))
             self.menu("accounts", "Credentials", items)
-        elif state == "folders":
-            folders = sorted(set(entry.get("folder", "") for entry in self.entries if entry.get("folder", "")))
-            self.menu("folders", "Categories", [("All accounts", "folder_all"), ("Favourites: " + ("On" if self.favourites_only else "Off"), "favourites_filter"), ("Unfiled", "folder_filter:")] + [(name, "folder_filter:" + name) for name in folders])
         elif state == "detail":
             entry = self.entries[self.entry_index]
             self.menu("detail", entry["site"], [("Type username", "type:username"), ("Type password", "type:password"),
-                                                ("Both + Enter", "type:both"), ("More", "entry_settings")])
+                                                ("User + Pass", "type:both"), ("More", "entry_settings")])
         elif state == "entry_settings":
-            entry = self.entries[self.entry_index]
-            self.menu("entry_settings", "Entry options", [("Type custom", "type:custom"),
-                                                            ("Favourite: " + ("On" if entry.get("favourite", False) else "Off"), "favourite"),
-                                                            ("Folder", "folder_edit"), ("View username", "metadata"),
-                                                            ("Edit", "edit"), ("Update from PC", "update_pc"),
-                                                            ("Delete", "delete")])
+            self.menu("entry_settings", "More", [("View username", "metadata"), ("Edit", "edit"), ("Delete", "delete")])
         elif state == "settings":
-            self.menu("settings", "Settings", [("Security", "security"), ("Typing", "typing"),
+            self.menu("settings", "Settings", [("Security", "security"), ("Keyboard layout", "layout"),
                                                 ("PC connection", "companion_settings"),
-                                                ("SD access: " + ("On" if self.maintenance.enabled() else "Off"), "maintenance_sd"),
-                                                ("About", "info")])
+                                                ("SD access in maint.", "maintenance_sd")])
         elif state == "security":
             self.menu("security", "Security", [("Auto-lock", "timeout"), ("Change PIN", "change_pin"), ("Erase SD card", "reset_warning")])
-        elif state == "typing":
-            self.menu("typing", "Typing", [("Keyboard: " + self.settings["keyboard_layout"], "layout"),
-                                             ("Instant typing: " + ("On" if self.typing_config.enabled() else "Off"), "instant_typing"),
-                                             ("Firefox focus: " + ("On" if self.browser_config.enabled() else "Off"), "browser_focus")])
         elif state == "companion_settings":
             paired = self.pairing.read() is not None
             items = [("Forget paired PC", "forget_pc")] if paired else [("Pair computer", "pair_pc")]
             self.menu("companion_settings", "PC: " + ("Paired" if paired else "Not paired"), items)
         elif state == "timeout":
             items = [("Off" if seconds == 0 else str(seconds) + " seconds", "seconds:" + str(seconds)) for seconds in AUTOLOCK]
+            items.append(("Custom", "custom_timeout"))
             self.menu("timeout", "Auto-lock", items)
         elif state == "layout":
-            self.menu("layout", "Keyboard layout", [("US", "layout:US"), ("German ISO", "layout:DE")])
-        elif state == "info":
-            target = "settings" if self.unlocked else "boot"
-            self.notice("Pico vault " + VERSION, "RP2040 / LCD 20x4", "USB companion v0.9", target)
+            self.menu("layout", "Keyboard layout", [("US", "layout:US"), ("German", "layout:DE")])
         elif state == "change_pin":
             if not self.unlocked:
                 self.lock()
@@ -251,7 +226,7 @@ class App:
                 self.failed_pin("unlock")
                 return
             self.state = "pin_new"
-            self.screen = Editor("New PIN (6-10)", limit=MAX_PIN, minimum=MIN_PIN, secret=True, pin=True)
+            self.screen = Editor("New PIN (6-128)", limit=MAX_PIN, minimum=MIN_PIN, secret=True, pin=True)
         elif self.state == "pin_new":
             self.pending_pin = value
             self.state = "pin_confirm"
@@ -353,20 +328,6 @@ class App:
             self.unlocked = True
             self.last_activity = time.monotonic()
             self.route("main")
-        elif self.state == "folder_edit":
-            entry = dict(self.entries[self.entry_index])
-            entry["folder"] = value
-            try:
-                validate_options(entry)
-            except ValueError:
-                self.state = "folder_edit"
-                self.screen = Editor("Folder (ASCII)", value=value, limit=20)
-                self.screen.notice = "Use plain ASCII"
-                return
-            entries = list(self.entries)
-            entries[self.entry_index] = entry
-            self.save_payload(entries=entries)
-            self.notice("Folder saved", value or "Unfiled", target="detail")
         elif self.state == "edit_field":
             field = ("site", "username", "password")[self.field_index]
             if field == "site" and not value.strip():
@@ -392,11 +353,8 @@ class App:
             self.notice("No password saved", "Edit this entry", "Nothing sent", "detail")
             return
         try:
-            if self.typing_mode in ("both", "custom") and self.browser_config.enabled():
-                self.notice("Firefox focus is On", "Disable for custom" if self.typing_mode == "custom" else "Use companion + add-on", "No Tab fallback", "detail")
-                return
             layout = self.entry_layout(entry)
-            plan = SequencePlan(entry, layout) if self.typing_mode == "custom" else OutputPlan(entry["username"], entry["password"], self.typing_mode, layout)
+            plan = OutputPlan(entry["username"], entry["password"], self.typing_mode, layout)
         except ValueError as exc:
             reason = exc.args[0] if exc.args else None
             if reason == "UNSUPPORTED_CHARACTER":
@@ -408,7 +366,7 @@ class App:
             return
         if self.sender is None:
             self.sender = Sender(self.hw.connect_keyboard())
-        self.local_due = time.monotonic() + (entry.get("typing_delay") or 0)
+        self.local_due = time.monotonic()
         self.sender.start(plan, self.local_due)
         self.state = "typing"
         self.screen = None
@@ -423,8 +381,6 @@ class App:
         self.attempts.clear()
         self.pairing.forget()
         self.maintenance.save(False)
-        self.browser_config.save(False)
-        self.typing_config.save(True)
         self.reset.finish()
         self.store = Store()
         self.settings = dict(DEFAULT_SETTINGS)
@@ -442,8 +398,6 @@ class App:
                 raise ValueError("DUPLICATE")
         if any(ord(c) > 126 for c in entry["site"]):
             raise ValueError("UNSUPPORTED_CHARACTER")
-        if "sequence" in entry:
-            SequencePlan(entry, self.entry_layout(entry))
         OutputPlan(entry["username"], entry["password"], "password", self.entry_layout(entry))
         if entry["username"]:
             OutputPlan(entry["username"], entry["password"], "username", self.entry_layout(entry))
@@ -475,7 +429,7 @@ class App:
 
     def typing_plan(self, target, mode):
         entry = self.validate_selected(target, selected=False)
-        return SequencePlan(entry, self.entry_layout(entry)) if mode == "custom" else OutputPlan(entry["username"], entry["password"], mode, self.entry_layout(entry))
+        return OutputPlan(entry["username"], entry["password"], mode, self.entry_layout(entry))
 
     def start_remote_typing(self, target, mode, delay):
         self.validate_selected(target)
@@ -484,42 +438,8 @@ class App:
         self.state = "remote_countdown"
         self.screen = None
 
-    def request_browser_focus(self, phase):
-        self.remote_plan = None
-        item = self.companion.pending
-        item['state'] = 'focus'
-        item['focus_phase'] = phase
-        item['focus_ticket'] = crypto.hex_encode(crypto.random_bytes(16))
-        item['focus_until'] = time.monotonic() + 15
-        self.state = 'remote_focus'
-        self.screen = None
-
-    def confirm_browser_focus(self, ticket, phase):
-        item = self.companion.pending
-        if self.state != 'remote_focus' or item is None or item.get('state') != 'focus' or item.get('focus_phase') != phase or item.get('focus_ticket') != ticket or time.monotonic() >= item['focus_until']:
-            raise ValueError('FOCUS_EXPIRED')
-        self.validate_selected(item['target'])
-        entry = self.entries[item['target'][0]]
-        plan = OutputPlan(entry['username'], entry['password'], phase, self.entry_layout(entry), enter=phase == 'password')
-        if self.sender is None:
-            self.sender = Sender(self.hw.connect_keyboard())
-        self.sender.start(plan, time.monotonic())
-        item['state'] = 'typing'
-        item['started'] = True
-        item['sent_phase'] = phase
-        item.pop('focus_ticket', None)
-        self.state = 'remote_typing'
-
-    def review_username(self, username, extra=""):
-        safe = "".join(c if 32 <= ord(c) <= 126 else "\\u%04x" % ord(c) for c in username)
-        self.remote_details = [safe[i:i + 40] for i in range(0, len(safe), 40)] or ["(empty username)"]
-        if extra:
-            self.remote_details.extend(extra[i:i + 40] for i in range(0, len(extra), 40))
-        self.remote_page = 0
-        self.remote_option = 0
-
     def validate_update(self, changes, target, selected=True):
-        if not self.unlocked or not isinstance(changes, dict) or not changes or not set(changes).issubset({"username", "password", "folder", "favourite", "sequence", "typing_delay", "typing_layout"}):
+        if not self.unlocked or not isinstance(changes, dict) or not changes or not set(changes).issubset({"username", "password"}):
             raise ValueError("BAD_REQUEST")
         index, generation = target
         if (selected and self.entry_index != index) or self.store.generation != generation or not 0 <= index < len(self.entries):
@@ -936,8 +856,7 @@ class App:
             time.sleep(0.01)
 
     def entry_layout(self, entry):
-        layout = entry.get("typing_layout", "default")
-        return self.settings["keyboard_layout"] if layout == "default" else layout
+        return self.settings["keyboard_layout"]
 
     def begin_restore_pin(self):
         if time.monotonic() < self.delay_until:
