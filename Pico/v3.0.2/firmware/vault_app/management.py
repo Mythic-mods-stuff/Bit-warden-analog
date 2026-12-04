@@ -95,12 +95,10 @@ class Management:
             mode, delay = operation['mode'], operation['delay']
             if self.protocol.v29 and entry.get('typing_delay') is not None:
                 delay = entry['typing_delay']
-            if mode not in ('username', 'password', 'both', 'custom') or type(delay) is not int or not 0 <= delay <= 30:
+            if mode not in ('username', 'password', 'both') or type(delay) is not int or not 0 <= delay <= 30:
                 raise ValueError('BAD_REQUEST')
-            if mode == 'custom' and (not self.protocol.extended or app.browser_config.enabled()):
-                raise ValueError('SEQUENCE_FOCUS')
             app.typing_plan(target, mode)
-            pending.update({'kind': 'type', 'mode': mode, 'delay': delay, 'assisted': mode == 'both' and app.browser_config.enabled()})
+            pending.update({'kind': 'type', 'mode': mode, 'delay': delay, 'assisted': False})
             title = {'username': 'Username + Enter', 'password': 'Password + Enter', 'both': 'User+Tab+Pass+Enter', 'custom': 'Custom sequence'}[mode]
         app.entry_index = target[0]
         self.protocol.pending = pending

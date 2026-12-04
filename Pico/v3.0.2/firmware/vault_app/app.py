@@ -364,10 +364,19 @@ class App:
             else:
                 self.notice("Cannot type entry", "Check entry fields", "Nothing sent", "detail")
             return
-        if self.sender is None:
-            self.sender = Sender(self.hw.connect_keyboard())
-        self.local_due = time.monotonic()
-        self.sender.start(plan, self.local_due)
+        try:
+            if self.sender is None:
+                self.sender = Sender(self.hw.connect_keyboard())
+            self.local_due = time.monotonic()
+            self.sender.start(plan, self.local_due)
+        except Exception:
+            try:
+                self.sender.cancel()
+            except Exception:
+                pass
+            self.sender = None
+            self.notice("Typing failed", "Check keyboard USB", "Nothing sent", "detail")
+            return
         self.state = "typing"
         self.screen = None
 
@@ -555,29 +564,9 @@ class App:
             self.notice(entry["site"], entry["username"] or "No username", "Password hidden", "detail")
         elif action.startswith("type:"):
             self.typing_mode = action.split(":")[1]
-            if self.typing_config.enabled():
-                self.start_typing()
-            else:
-                self.menu("type_confirm", "Custom sequence?" if self.typing_mode == "custom" else self.typing_mode + " + Enter?", [("Cancel", "detail"), ("Send to focused app", "send")])
-                self.screen.selected = 0
+            self.start_typing()
         elif action == "send":
             self.start_typing()
-        elif action == "instant_typing":
-            if not self.unlocked:
-                self.lock()
-                return
-            enabled = not self.typing_config.enabled()
-            self.typing_config.save(enabled)
-            self.notice("Instant typing: " + ("On" if enabled else "Off"),
-                        "Local type skips ask" if enabled else "Local type asks first",
-                        "Uses focused app", "typing")
-        elif action == "browser_focus":
-            if not self.unlocked:
-                self.lock()
-                return
-            enabled = not self.browser_config.enabled()
-            self.browser_config.save(enabled)
-            self.notice("Firefox focus: " + ("On" if enabled else "Off"), "App + Firefox add-on" if enabled else "Username Tab Pass", "No Tab fallback" if enabled else "Then Enter", "typing")
         elif action == "update_pc":
             if not self.unlocked or self.companion is None:
                 return
@@ -680,24 +669,42 @@ class App:
                 if item is None or item["state"] != "countdown":
                     self.remote_ended()
                     return
-                self.validate_selected(item["target"])
-                if item.get("assisted"):
-                    self.request_browser_focus("username")
-                    return
-                item["state"] = "typing"
-                item["started"] = True
-                if self.sender is None:
-                    self.sender = Sender(self.hw.connect_keyboard())
-                self.sender.start(self.remote_plan, now)
-                self.remote_plan = None
-                self.state = "remote_typing"
-            elif self.state == "remote_typing" and self.sender.tick(now):
+                try:
+                    self.validate_selected(item["target"])
+                    if self.sender is None:
+                        self.sender = Sender(self.hw.connect_keyboard())
+                    self.sender.start(self.remote_plan, now)
+                except Exception:
+                    try:
+                        if self.sender is not None:
+                            self.sender.cancel()
+                    except Exception:
+                        pass
+                    self.sender = None
+                    self.remote_plan = None
+                    item["state"] = "cancelled"
+                    self.notice("Typing failed", "Check keyboard USB", "Nothing sent", "main")
+                else:
+                    item["state"] = "typing"
+                    item["started"] = True
+                    self.remote_plan = None
+                    self.state = "remote_typing"
+            elif self.state == "remote_typing":
                 item = self.companion.pending
-                if item.get("assisted") and item.get("sent_phase") == "username":
-                    self.request_browser_focus("password")
-                    return
-                self.companion.pending["state"] = "typed"
-                self.notice("Sequence complete" if self.companion.pending.get("mode") == "custom" else "Typed + Enter", "Check focused app", target="main")
+                try:
+                    complete = self.sender.tick(now)
+                except Exception:
+                    try:
+                        self.sender.cancel()
+                    except Exception:
+                        pass
+                    self.sender = None
+                    item["state"] = "uncertain"
+                    self.notice("Typing uncertain", "Check target app", "Some text may be sent", "main")
+                else:
+                    if complete:
+                        item["state"] = "typed"
+                        self.notice("Typed + Enter", "Check focused app", target="main")
         elif self.state in ("update_wait", "remote_saving"):
             if event in ("click", "hold"):
                 self.companion.cancel()
@@ -747,12 +754,27 @@ class App:
                 self.route("boot")
         elif self.state == "typing":
             if movement or event == "hold":
-                self.sender.cancel()
+                try:
+                    self.sender.cancel()
+                except Exception:
+                    pass
+                self.sender = None
                 self.notice("Typing stopped", "Some text may remain", target="detail")
             elif not connected:
                 self.lock()
-            elif self.sender.tick(now):
-                self.notice("Sequence complete" if self.typing_mode == "custom" else "Sent + Enter", "Check target app", target="detail")
+            else:
+                try:
+                    complete = self.sender.tick(now)
+                except Exception:
+                    try:
+                        self.sender.cancel()
+                    except Exception:
+                        pass
+                    self.sender = None
+                    self.notice("Typing failed", "Check target app", "Some text may be sent", "detail")
+                else:
+                    if complete:
+                        self.notice("Sequence complete", "Check target app", target="detail")
         elif self.state == "reset_hold":
             if movement:
                 self.action("reset_cancel")
@@ -788,8 +810,14 @@ class App:
                 self.action(action)
 
     def frame(self, now):
+        display_rows = getattr(self.hw.display, "rows", 8)
         if self.screen is not None:
-            lines = self.screen.lines(width=getattr(self.hw.display, "columns", 20)) if isinstance(self.screen, Editor) else self.screen.lines()
+            if isinstance(self.screen, Editor):
+                lines = self.screen.lines(width=getattr(self.hw.display, "columns", 20), max_rows=display_rows)
+            elif isinstance(self.screen, Menu):
+                lines = self.screen.lines(max_rows=display_rows)
+            else:
+                lines = []
         elif self.state == "update_wait":
             site = self.entries[self.entry_index]["site"]
             lines = ["Update from PC (60s)", site[:20], site[20:], "Send in app / Cancel"]

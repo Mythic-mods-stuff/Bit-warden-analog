@@ -1,4 +1,4 @@
-def text_rows(lines, columns=21, rows=8):
+def text_rows(lines, columns=21, rows=7):
     if columns < 1 or rows < 1:
         raise ValueError("DISPLAY_SIZE")
     result = []

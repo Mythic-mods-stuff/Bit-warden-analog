@@ -1,5 +1,10 @@
 # Changelog
 
+## Firmware v3.0.2 / Companion v0.9 — OLED row, alignment and typing fixes
+
+- Limits rendering to seven full rows, aligns menu labels and fixes local typing actions.
+- Source and hardware validation status are documented in the version README and validation guide. Repository publication does not install firmware.
+
 ## Firmware v3.0.1 / Companion v0.9 — OLED alignment adjustment
 
 - Moves OLED text one pixel right to correct the reported slight left shift.

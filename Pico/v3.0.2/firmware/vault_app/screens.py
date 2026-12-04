@@ -20,15 +20,15 @@ class Menu:
             return self.items[self.selected][1]
         return None
 
-    def lines(self):
+    def lines(self, max_rows=8):
         rows = [self.title] if self.show_title else []
-        available = 8 - len(rows) - (1 if self.show_controls else 0)
+        available = max(1, max_rows - len(rows) - (1 if self.show_controls else 0))
         start = min(max(0, self.selected - available + 1), max(0, len(self.items) - available))
         for index in range(start, min(start + available, len(self.items))):
-            rows.append((">" if index == self.selected else " ") + self.items[index][0])
+            rows.append(("> " if index == self.selected else "  ") + self.items[index][0])
         if self.show_controls:
             rows.append("Click=Open Hold=Back")
-        return rows[:8]
+        return rows[:max_rows]
 
 
 class Editor:
@@ -147,7 +147,7 @@ class Editor:
                 self.notice = "Limit: " + str(self.limit)
         return None
 
-    def lines(self, width=21):
+    def lines(self, width=21, max_rows=8):
         if self.random_length is not None:
             return ["Random password", "Length " + str(self.random_length), "Turn to adjust", "Click to make", "Hold to cancel"]
         if self.moving_cursor:
@@ -160,9 +160,9 @@ class Editor:
         value_label = "PIN: " if self.pin else ""
         selection = self.notice or "Pick: " + self.options()[self.choice]
         options = self.options()
-        visible = 5
+        visible = max(1, max_rows - 3)
         first = min(max(0, self.choice - visible + 1), max(0, len(options) - visible))
         rows = [self.title, value_label + shown]
         rows.extend((">" if index == self.choice else " ") + options[index] for index in range(first, min(first + visible, len(options))))
         rows.append(selection[:width] if self.notice else "Turn / click / hold")
-        return rows[:8]
+        return rows[:max_rows]

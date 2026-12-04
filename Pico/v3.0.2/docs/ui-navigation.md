@@ -1,6 +1,6 @@
 # OLED navigation
 
-The 128×64 OLED shows several choices at once. Turn the encoder to move the `>` selection, click to open, and use the explicit Back option in menus. The click/hold hint appears only on the locked unlock screen. Ordinary menus have no position counter and hide most section titles.
+The 128×64 OLED shows several choices at once. Turn the encoder to move the `>` selection, click to open, and use the explicit Back option in menus. A two-character gutter (`> ` for the current choice, two spaces for others) keeps labels aligned. The click/hold hint appears only on the locked unlock screen. Ordinary menus have no position counter and hide most section titles.
 
 ## Locked
 

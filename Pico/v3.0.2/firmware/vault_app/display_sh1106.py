@@ -9,7 +9,7 @@ from vault_app.display import text_rows
 
 class OLED:
     columns = 21
-    rows = 8
+    rows = 7
 
     def __init__(self, i2c, address=0x3C):
         displayio.release_displays()
