@@ -1,3 +1,9 @@
+## Companion v0.12 — Linux dependency setup and simpler UI
+
+- Copied from v0.11. Adds `install-deps.sh` for apt, dnf/yum, pacman, zypper, apk, xbps and emerge; prepares Python/GTK/PyGObject, pyserial and the companion environment, then runs the existing Pico-specific serial permission helper.
+- Removes folder/favourite UI and the bundled Firefox extension/native helper. Legacy folder/favourite metadata is ignored by the interface; focus-assisted typing is cancelled before output.
+- Companion updater targets the v3.0.4 firmware release. No automated tests were run and no hardware was updated.
+
 ## Companion v0.11 — GTK binding preflight
 
 - Copied from v0.10. Detects an incomplete `gi` namespace before loading the interface and checks GTK 4 during setup.

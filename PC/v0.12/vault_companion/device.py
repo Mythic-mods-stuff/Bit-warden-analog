@@ -8,7 +8,6 @@ from vault_companion.errors import LocalDataError, local_message, connection_mes
 from vault_companion.pairing import PairStore
 from vault_companion.outcomes import Outcomes
 from vault_companion.generator import generate
-from vault_companion.focus_bridge import FocusBridge, FocusError
 
 from vault_companion.protocol import Cancelled, ProtocolError, ResponseTimeout, Session, RequestRejected
 
@@ -59,7 +58,6 @@ class Connection:
         self.pair_store = pair_store if pair_store is not None else PairStore()
         self.outcomes = Outcomes(self.pair_store)
         self.catalog_dirty = True
-        self.focus = FocusBridge()
 
     def local_call(self, method, *args):
         try:
@@ -99,7 +97,6 @@ class Connection:
         try:
             session.authenticated({'op': 'lock', 'operation': secrets.token_hex(16)})
         finally:
-            self.focus.close()
             self.catalog_dirty = True
             while not self.commands.empty():
                 try:
@@ -132,8 +129,8 @@ class Connection:
                 self.check_lock(session)
                 row = session.authenticated({'op': 'catalog_get', 'operation': operation, 'catalog': header['catalog'], 'index': index})
                 entry = {'catalog': row['catalog'], 'target': row['target'], 'site': row['site'], 'username': row['username']}
-                if 'folder' in row:
-                    entry.update(folder=row['folder'], favourite=row['favourite'], sequence=row['sequence'])
+                if 'sequence' in row:
+                    entry.update(sequence=row['sequence'])
                 if 'typing_layout' in row:
                     entry.update(typing_layout=row['typing_layout'], typing_delay=row['typing_delay'])
                 entries.append(entry)
@@ -159,7 +156,6 @@ class Connection:
         deadline = time.monotonic() + 420
         submitted = False
         began = False
-        assisted = False
         try:
             self.check_lock(session)
             if kind == 'catalog':
@@ -215,36 +211,12 @@ class Connection:
             while value['state'] in ('pending', 'saving', 'countdown', 'typing', 'focus'):
                 self.check_lock(session)
                 if value['state'] == 'focus':
-                    try:
-                        self.emit({'kind': 'operation', 'stage': 'focus', 'message': 'Firefox: confirming the ' + value['phase'] + ' field…'})
-                        self.focus.request(value['phase'], operation_id, {'username': value['username_length'], 'password': value['password_length']})
-                        if self.stop.is_set():
-                            raise Cancelled()
-                        if self.cancel_event.is_set():
-                            result = session.authenticated({'op': 'entry_cancel', 'operation': operation_id})
-                            if result['state'] in ('cancelled', 'rejected', 'typed'):
-                                self.local_call(self.outcomes.clear, self.device.serial_number)
-                            self.emit({'kind': 'result', 'operation': kind, 'state': result['state']})
-                            return
-                        session.authenticated({'op': 'entry_focus', 'operation': operation_id, 'ticket': value['ticket'], 'phase': value['phase']})
-                        assisted = True
-                    except FocusError as exc:
-                        result = session.authenticated({'op': 'entry_cancel', 'operation': operation_id})
-                        if result['state'] in ('cancelled', 'rejected'):
-                            self.local_call(self.outcomes.clear, self.device.serial_number)
-                            submitted = False
-                        self.emit({'kind': 'operation_error', 'message': str(exc), 'uncertain': submitted})
-                        return
-                elif value['state'] == 'typing' and assisted:
-                    try:
-                        self.focus.request('check', operation_id)
-                    except FocusError as exc:
-                        result = session.authenticated({'op': 'entry_cancel', 'operation': operation_id})
-                        if result['state'] == 'typed':
-                            self.local_call(self.outcomes.clear, self.device.serial_number)
-                            self.emit({'kind': 'result', 'operation': kind, 'state': 'typed'})
-                            return
-                        self.emit({'kind': 'operation_error', 'message': str(exc) + ' Typing stopped; check the page.', 'uncertain': True})
+                    result = session.authenticated({'op': 'entry_cancel', 'operation': operation_id})
+                    if result['state'] in ('cancelled', 'rejected'):
+                        self.local_call(self.outcomes.clear, self.device.serial_number)
+                        submitted = False
+                    self.emit({'kind': 'operation_error', 'message': 'Firefox-assisted typing was removed. Disable Firefox focus on the Pico and retry basic typing.', 'uncertain': submitted})
+                    return
                         return
                 if value['state'] == 'countdown':
                     self.emit({'kind': 'operation', 'stage': 'countdown', 'message': 'Typing in ' + str(value.get('remaining', entry_delay)) + ' seconds. Focus the login field now.'})
@@ -262,11 +234,6 @@ class Connection:
                     prefix = 'entry_' if kind in ('manage_update', 'delete', 'type') else 'update_' if kind == 'update' else 'save_'
                     value = session.authenticated({'op': prefix + ('cancel' if cancel else 'poll'), 'operation': operation_id})
             state = value['state']
-            if assisted:
-                try:
-                    self.focus.request('finish', operation_id)
-                except FocusError:
-                    pass
             if kind == 'pair' and state == 'paired':
                 record = {'client': client, 'key': value['key']}
                 self.local_call(self.pair_store.save, self.device.serial_number, record)
@@ -364,7 +331,6 @@ class Connection:
         except Exception as exc:
             self.emit({'kind': 'error', 'message': connection_message(exc, phase)})
         finally:
-            self.focus.close()
             while not self.commands.empty():
                 try:
                     self.commands.get_nowait()

@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "current": "v3.0.4-v0.11",
+  "current": "v3.0.4-v0.12",
   "repository": "Mythic-mods-stuff/Bit-warden-analog",
   "releases": [
     {
@@ -202,6 +202,13 @@
       "firmware": "3.0.4",
       "companion": "0.11",
       "summary": "Fixes GTK binding diagnosis on incomplete Python gi namespace installations with an explicit GTK 4 preflight check."
+    },
+    {
+      "id": "v3.0.4-v0.12",
+      "tag": "release-v3.0.4-v0.12",
+      "firmware": "3.0.4",
+      "companion": "0.12",
+      "summary": "Adds cross-distribution Linux dependency setup and removes folders, favourites and the Firefox extension from the desktop companion."
     }
   ],
   "legacy_tag": "archive-legacy-20261110"

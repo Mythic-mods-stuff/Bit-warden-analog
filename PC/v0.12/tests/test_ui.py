@@ -599,37 +599,13 @@ class WindowTests(unittest.TestCase):
         window.update_controls()
         return window
 
-    def test_v08_filters_favourites_and_folder_without_changing_entry_targets(self):
-        window = self.advanced_window()
-        window.receive(0, {'kind': 'catalog', 'entries': [
-            {'catalog': 'aa'*16, 'target': 'bb'*16, 'site': 'Mail', 'username': 'alice', 'folder': 'Work', 'favourite': False, 'sequence': ['password']},
-            {'catalog': 'aa'*16, 'target': 'cc'*16, 'site': 'Game', 'username': 'bob', 'folder': 'Personal', 'favourite': True, 'sequence': ['username', 'tab', 'password']}]})
-        self.assertEqual(window.entry_list.get_first_child().metadata['target'], 'cc'*16)
-        window.folder_filter.set_selected(window.folder_choices.index('Work'))
-        self.assertEqual(window.entry_list.get_first_child().metadata['target'], 'bb'*16)
-        window.favourites_filter.set_active(True)
-        self.assertIsNone(window.entry_list.get_first_child())
-
-    def test_v08_edit_metadata_without_requesting_password(self):
-        window = self.advanced_window()
-        window.start_edit()
-        window.edit_selector.set_selected(1)
-        window.change_options.set_active(True)
-        window.folder_entry.set_text('Work')
-        window.favourite_entry.set_active(True)
-        window.sequence_entry.set_text('password, tab')
-        window.send_entry()
-        window.connection.submit.assert_called_once_with('manage_update', {'catalog': 'aa'*16, 'target': 'bb'*16, 'changes': {'folder': 'Work', 'favourite': True, 'sequence': ['password', 'tab']}})
-
     def test_v08_lock_button_clears_drafts_and_requests_urgent_lock_while_busy(self):
         window = self.advanced_window()
         window.entry_fields['password'].set_text('TemporarySecret!')
-        window.folder_entry.set_text('Work')
         window.busy = True
         window.lock_pico()
         window.connection.submit.assert_called_once_with('lock')
         self.assertEqual(window.entry_fields['password'].get_text(), '')
-        self.assertEqual(window.folder_entry.get_text(), '')
         self.assertEqual(window.credentials, [])
         self.assertFalse(window.unlocked)
         window.receive(0, {'kind': 'locked'})

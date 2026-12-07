@@ -1,21 +1,23 @@
 # Setup and connection troubleshooting
 
-These instructions describe the original RP2040 Pico, CircuitPython and native Arch/Omarchy Linux. Run the companion as your normal desktop user. The app and `check-setup.sh` never elevate privileges or change system permissions automatically.
+These instructions describe the Pico, CircuitPython and Linux. Run the companion as your normal desktop user. `install-deps.sh` uses sudo/doas to install OS packages and may use Polkit to add device-specific access to the connected Pico serial port. The app itself never runs as root.
 
 ## First PC setup
 
-Install runtime prerequisites if missing:
+Install prerequisites and prepare the companion environment with:
 
 ```sh
-sudo pacman -S --needed python python-pip gtk4 python-gobject
+./PC/v0.12/install-deps.sh
 ```
 
-From the project root:
+The installer supports apt (Debian/Ubuntu), dnf/yum (Fedora/RHEL), pacman (Arch), zypper (openSUSE), apk (Alpine), xbps (Void) and emerge (Gentoo). It installs Python, GTK 4, PyGObject and Polkit using the detected package manager, creates the companion virtual environment and installs pyserial. If a supported Pico is connected, it runs the existing Pico-specific permission helper. It does not set world-writable serial permissions or change browser registrations.
+
+From the project root, check setup and start the app:
 
 ```sh
-./companion-app-v0.11/check-setup.sh
-./companion-app-v0.11/run.sh --help
-./companion-app-v0.11/run.sh
+./PC/v0.12/check-setup.sh
+./PC/v0.12/run.sh --help
+./PC/v0.12/run.sh
 ```
 
 The launcher creates its own `.venv` with system packages enabled and installs pinned pyserial from `requirements.txt` when needed. Do not copy a virtual environment from another PC. GTK and PyGObject come from the OS. The setup checker verifies that GTK 4 and its Python bindings actually import; it never opens a port or reads pairing/vault data.
@@ -28,7 +30,7 @@ If startup ends with `AttributeError: module 'gi' has no attribute 'require_vers
 sudo pacman -S --needed gtk4 python-gobject
 ```
 
-Do not use `pip install gi` or install PyGObject into the companion virtual environment. The venv intentionally shares OS packages for GTK. After installing, close any running companion and run `./companion-app-v0.11/check-setup.sh`, then `./companion-app-v0.11/run.sh` from the project root. If the check still fails, close the app and remove only `companion-app-v0.11/.venv`, then launch again to recreate it; this does not remove vault or pairing files.
+Do not use `pip install gi` or install PyGObject into the companion virtual environment. The venv intentionally shares OS packages for GTK. After installing, close any running companion and run `./PC/v0.12/check-setup.sh`, then `./PC/v0.12/run.sh` from the project root. If the check still fails, close the app and remove only `PC/v0.12/.venv`, then launch again to recreate it; this does not remove vault or pairing files.
 
 ## Serial access denied
 
@@ -48,7 +50,7 @@ sudo usermod -aG uucp "$USER"
 
 Save your work, log out of the desktop completely, and log back in. Close/reopen the companion. Opening another terminal or unplugging the Pico does not activate supplementary group membership in an existing desktop session. `id` shows this process's active groups; `id "$USER"` shows configured account membership. The companion distinguishes configured-but-inactive membership from missing membership. If uucp is already effective, inspect device ownership/ACLs and your distribution's serial policy rather than repeatedly adding the group.
 
-Do not run the companion as root or use `chmod 666` on ports. A temporary device ACL disappears when a port is recreated. On this PC a device-specific rule at `/etc/udev/rules.d/70-pico-vault-serial.rules` grants the active local user access to Pico serial `E660583883545D31`; it is system configuration, not part of the release or something to copy to another user's machine. The uucp membership also remains configured. Other Linux distributions may use another group such as dialout; follow their instructions.
+Do not run the companion as root or use `chmod 666` on ports. A temporary device ACL disappears when a port is recreated. The installer can create a device-specific udev rule for the connected Pico serial number; that rule is system configuration, not part of the release. Other Linux distributions may use another group such as dialout; follow their instructions.
 
 ## Pairing on a new computer
 
@@ -75,31 +77,31 @@ Pairing records are in `~/.config/pico-vault-companion/` with a private director
 Close the companion. Hold the encoder button while connecting the Pico, then release it. Mount CIRCUITPY if your desktop does not mount it automatically. From the project root:
 
 ```sh
-./v2.9/update.sh --dry-run
-./v2.9/update.sh
+./Pico/v3.0.4/update.sh --dry-run
+./Pico/v3.0.4/update.sh
 ```
 
 For a different mount point:
 
 ```sh
-./v2.9/update.sh --target /your/CIRCUITPY --dry-run
-./v2.9/update.sh --target /your/CIRCUITPY
+./Pico/v3.0.4/update.sh --target /your/CIRCUITPY --dry-run
+./Pico/v3.0.4/update.sh --target /your/CIRCUITPY
 ```
 
-`./companion-app-v0.11/update.sh` forwards the same arguments to the v2.9 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
+`./PC/v0.12/update.sh` forwards the same arguments to the v3.0.4 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
 
-## Firefox and development checks
+## Development checks
 
-The v0.5/v0.6 Firefox helper remains compatible and is copied unchanged. Keep its existing registered directory; do not reinstall it for this update. Reload a temporary extension after a Firefox restart. New installs can follow `../firefox/README.md`; no registration happens automatically.
+Firefox integration is not bundled with v0.12. Any previously registered native host is outside this version and is left unchanged.
 
 From the project root, after preparing the companion launcher:
 
 ```sh
-./companion-app-v0.11/.venv/bin/python -m pip install -r companion-app-v0.11/requirements-test.txt
-PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.11/.venv/bin/python -m unittest discover -s v2.9/tests
-PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.11/.venv/bin/python -m unittest discover -s companion-app-v0.11/tests
+./PC/v0.12/.venv/bin/python -m pip install -r PC/v0.12/requirements-test.txt
+PYTHONDONTWRITEBYTECODE=1 ./PC/v0.12/.venv/bin/python -m unittest discover -s Pico/v3.0.4/tests
+PYTHONDONTWRITEBYTECODE=1 ./PC/v0.12/.venv/bin/python -m unittest discover -s PC/v0.12/tests
 ```
 
-Host tests require cryptography; GTK tests require an available display. Browser DOM tests additionally require Selenium and Firefox and are separate from the ordinary suite. Never test saves/deletion/reset with real credentials. See the release validation record for actual executed checks.
+Host tests require GTK and an available display. Never test saves/deletion/reset with real credentials. See the release validation record for actual executed checks.
 
-The v0.11 Settings page additionally offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow. Read ../README.md before using them. Manual update commands target v2.9; no update or backup is sent automatically.
+The v0.12 Settings page offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow when supported firmware is connected. Read ../README.md before using them. Manual update commands target v3.0.4; no update or backup is sent automatically.

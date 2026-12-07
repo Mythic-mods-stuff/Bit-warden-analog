@@ -160,16 +160,6 @@ class MainWindow(Gtk.ApplicationWindow):
         self.catalog_button.connect('clicked', self.refresh_catalog)
         self.browser_toolbar.append(self.catalog_button)
         browse.append(self.browser_toolbar)
-        self.folder_choices = [None, '']
-        self.folder_model = Gtk.StringList.new(['All folders', 'Unfiled'])
-        self.folder_filter = Gtk.DropDown(model=self.folder_model)
-        self.folder_filter.connect('notify::selected', lambda *args: self.render_catalog(update_editor=False))
-        self.favourites_filter = Gtk.CheckButton(label='Favourites only')
-        self.favourites_filter.connect('toggled', lambda *args: self.render_catalog(update_editor=False))
-        self.filters = Gtk.Box(spacing=8)
-        self.filters.append(self.folder_filter)
-        self.filters.append(self.favourites_filter)
-        browse.append(self.filters)
         self.list_note = Gtk.Label(label='Open Connection, connect your Pico, then unlock it.', xalign=0, wrap=True)
         browse.append(self.list_note)
         self.entry_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
@@ -198,9 +188,6 @@ class MainWindow(Gtk.ApplicationWindow):
         self.delete_button.connect('clicked', self.delete_selected)
         actions.append(self.type_button)
         actions.append(self.delete_button)
-        self.favourite_button = Gtk.Button(label='Toggle favourite')
-        self.favourite_button.connect('clicked', self.toggle_favourite)
-        actions.append(self.favourite_button)
         self.selection_actions.append(actions)
         browse.append(self.selection_actions)
         editor = page('editor', 'Edit')
@@ -241,13 +228,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self.change_options.connect('toggled', lambda *args: self.update_controls())
         editor.append(self.change_options)
         self.options_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        self.folder_entry = Gtk.Entry(max_length=20, placeholder_text='Folder (empty = Unfiled)')
-        self.favourite_entry = Gtk.CheckButton(label='Favourite')
         self.sequence_entry = Gtk.Entry(max_length=180, placeholder_text='username, tab, password, enter')
         self.sequence_entry.set_text('username, tab, password, enter')
         self.options_box.append(Gtk.Label(label='Saved custom sequence: exact steps; no automatic Enter', xalign=0, wrap=True))
-        self.options_box.append(self.folder_entry)
-        self.options_box.append(self.favourite_entry)
         self.options_box.append(self.sequence_entry)
         sequence_buttons = Gtk.Box(spacing=8)
         self.sequence_step = Gtk.DropDown.new_from_strings(['Username', 'Password', 'Tab', 'Enter', 'Shift+Tab', 'Wait'])
@@ -271,9 +254,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.profile_layout.connect('notify::selected', lambda *args: self.update_controls())
         self.override_delay.connect('toggled', lambda *args: self.update_controls())
         self.profile_delay.connect('value-changed', lambda *args: self.update_controls())
-        self.folder_entry.connect('changed', lambda *args: self.update_controls())
         self.sequence_entry.connect('changed', lambda *args: self.update_controls())
-        self.favourite_entry.connect('toggled', lambda *args: self.update_controls())
         self.reveal = Gtk.CheckButton(label='Show password')
         self.reveal.connect('toggled', lambda widget: self.entry_fields['password'].set_visibility(widget.get_active()))
         editor.append(self.reveal)
@@ -314,7 +295,6 @@ class MainWindow(Gtk.ApplicationWindow):
         self.save_preferences_button.connect('clicked', self.save_preferences)
         settings.append(self.save_preferences_button)
         settings.append(Gtk.Separator())
-        settings.append(Gtk.Label(label='Firefox field assistance is optional: enable Firefox focus in the Pico settings, install the helper from this release, and focus the username input during the countdown. If Firefox cannot confirm a suitable password field, typing stops. With the option off, combined typing remains username → Tab → password → Enter.', xalign=0, wrap=True))
         self.backup_button = Gtk.Button(label='Back up encrypted vault…')
         self.backup_button.connect('clicked', lambda button: self.choose_backup(False))
         self.restore_button = Gtk.Button(label='Restore encrypted backup…')
@@ -386,8 +366,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.sequence_entry.set_text(', '.join(self.sequence_entry.get_text().split(',')[:-1]).strip())
 
     def entry_options(self):
-        value = {'folder': self.folder_entry.get_text(), 'favourite': self.favourite_entry.get_active(),
-                 'sequence': [({'wait': int(step.strip().lower().split(':', 1)[1])} if step.strip().lower().startswith('wait:') else step.strip().lower()) for step in self.sequence_entry.get_text().split(',')]}
+        value = {'sequence': [({'wait': int(step.strip().lower().split(':', 1)[1])} if step.strip().lower().startswith('wait:') else step.strip().lower()) for step in self.sequence_entry.get_text().split(',')]}
         if self.modern and (self.profile_layout.get_selected() != 0 or self.override_delay.get_active() or (self.edit_selection is not None and ('typing_layout' in self.edit_selection or 'typing_delay' in self.edit_selection))):
             value.update(typing_layout=('default', 'US', 'DE')[self.profile_layout.get_selected()], typing_delay=self.profile_delay.get_value_as_int() if self.override_delay.get_active() else None)
         elif any(isinstance(step, dict) or step == 'shift_tab' for step in value['sequence']):
@@ -406,17 +385,10 @@ class MainWindow(Gtk.ApplicationWindow):
             self.operation_message.set_text('Lock requested. Waiting for the Pico to confirm.')
             self.update_controls()
 
-    def toggle_favourite(self, button=None):
-        entry = self.selected_entry()
-        if entry is not None and self.advanced:
-            self.manage_entry('manage_update', {'changes': {'favourite': not entry.get('favourite', False)}})
-
     def clear_private_fields(self):
         for field in self.entry_fields.values():
             field.set_text('')
         self.search.set_text('')
-        self.folder_entry.set_text('')
-        self.favourite_entry.set_active(False)
         self.sequence_entry.set_text('username, tab, password, enter')
         self.profile_layout.set_selected(0)
         self.override_delay.set_active(False)
@@ -427,9 +399,6 @@ class MainWindow(Gtk.ApplicationWindow):
     def clear_catalog(self):
         self.credentials = []
         self.edit_selection = None
-        self.folder_choices = [None, '']
-        self.folder_model.splice(0, self.folder_model.get_n_items(), ['All folders', 'Unfiled'])
-        self.folder_filter.set_selected(0)
         self.render_catalog()
         if self.mode.get_selected() == 1:
             self.entry_fields['username'].set_text('')
@@ -441,19 +410,15 @@ class MainWindow(Gtk.ApplicationWindow):
         while self.entry_list.get_first_child() is not None:
             self.entry_list.remove(self.entry_list.get_first_child())
         query = self.search.get_text().casefold()
-        for entry in sorted(self.credentials, key=lambda item: (not item.get('favourite', False), item['site'].casefold(), item['username'].casefold())):
-            selected_folder = self.folder_filter.get_selected()
-            folder = self.folder_choices[selected_folder] if selected_folder < len(self.folder_choices) else None
-            if folder is not None and entry.get('folder', '') != folder or self.favourites_filter.get_active() and not entry.get('favourite', False):
-                continue
-            if query and query not in (entry['site'] + ' ' + entry['username'] + ' ' + entry.get('folder', '')).casefold():
+        for entry in sorted(self.credentials, key=lambda item: (item['site'].casefold(), item['username'].casefold())):
+            if query and query not in (entry['site'] + ' ' + entry['username']).casefold():
                 continue
             row = Gtk.ListBoxRow()
             row.metadata = entry
             content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
             for side in ('top', 'bottom', 'start', 'end'):
                 getattr(content, 'set_margin_' + side)(10)
-            title = Gtk.Label(label=('★ ' if entry.get('favourite', False) else '') + entry['site'] + (' · ' + entry['folder'] if entry.get('folder') else ''), xalign=0, wrap=True)
+            title = Gtk.Label(label=entry['site'], xalign=0, wrap=True)
             title.add_css_class('heading')
             content.append(title)
             username = Gtk.Label(label=entry['username'] or '(no username)', xalign=0, wrap=True)
@@ -464,7 +429,7 @@ class MainWindow(Gtk.ApplicationWindow):
         if update_editor:
             previous = self.edit_selection
             self.updating_editor = True
-            self.edit_choices = sorted(self.credentials, key=lambda item: (not item.get('favourite', False), item['site'].casefold(), item['username'].casefold()))
+            self.edit_choices = sorted(self.credentials, key=lambda item: (item['site'].casefold(), item['username'].casefold()))
             labels = ['Choose an entry…'] + [entry['site'] + ' · ' + (entry['username'] or '(no username)') for entry in self.edit_choices]
             self.edit_model.splice(0, self.edit_model.get_n_items(), labels)
             selected = next((i + 1 for i, entry in enumerate(self.edit_choices) if previous is not None and (entry['catalog'], entry['target']) == (previous['catalog'], previous['target'])), 0)
@@ -506,8 +471,6 @@ class MainWindow(Gtk.ApplicationWindow):
             self.profile_layout.set_selected(('default', 'US', 'DE').index(selected.get('typing_layout', 'default')) if selected else 0)
             self.override_delay.set_active(selected is not None and selected.get('typing_delay') is not None)
             self.profile_delay.set_value((selected.get('typing_delay') or 0) if selected else 0)
-            self.folder_entry.set_text(selected.get('folder', '') if selected else '')
-            self.favourite_entry.set_active(selected.get('favourite', False) if selected else False)
             self.sequence_entry.set_text(', '.join(step_label(step) for step in selected.get('sequence', default_sequence(selected))) if selected else 'username, tab, password, enter')
         self.update_controls()
 
@@ -520,11 +483,9 @@ class MainWindow(Gtk.ApplicationWindow):
             self.edit_selection = None
             for field in self.entry_fields.values():
                 field.set_text('')
-            self.folder_entry.set_text('')
             self.profile_layout.set_selected(0)
             self.override_delay.set_active(False)
             self.profile_delay.set_value(0)
-            self.favourite_entry.set_active(False)
             self.sequence_entry.set_text('username, tab, password, enter')
             self.change_options.set_active(False)
             self.reveal.set_active(False)
@@ -584,8 +545,6 @@ class MainWindow(Gtk.ApplicationWindow):
             widget.set_sensitive(self.modern and not self.busy)
         self.lock_button.set_visible(self.connection is not None and self.paired and self.advanced and not self.demo)
         self.lock_button.set_sensitive(self.connection is not None and self.paired and self.advanced)
-        self.filters.set_visible(self.advanced and self.unlocked)
-        self.favourite_button.set_visible(self.advanced)
         usable = self.unlocked and (self.demo or (ready and self.paired))
         updating = self.mode.get_selected() == 1
         selected = self.selected_entry()
@@ -593,7 +552,6 @@ class MainWindow(Gtk.ApplicationWindow):
         self.selection_actions.set_visible(usable and selected is not None and not self.busy and not self.check_required)
         self.delete_button.set_sensitive(allowed)
         self.type_button.set_sensitive(allowed and (self.typing_mode.get_selected() != 3 or self.advanced))
-        self.favourite_button.set_sensitive(allowed and self.advanced)
         self.typing_mode.set_sensitive(not self.busy)
         self.typing_delay.set_sensitive(not self.busy)
         effective_delay = selected.get('typing_delay') if selected is not None else None
@@ -602,7 +560,7 @@ class MainWindow(Gtk.ApplicationWindow):
         if selected is not None and selected.get('typing_layout', 'default') != 'default':
             hint += ' Entry layout: ' + selected['typing_layout'] + '.'
         if self.typing_mode.get_selected() == 3 and selected is not None:
-            hint += ' Steps: ' + ' → '.join(step_label(step).title() for step in selected.get('sequence', default_sequence(selected))) + '. No implicit Enter. Requires Firefox focus Off.'
+            hint += ' Steps: ' + ' → '.join(step_label(step).title() for step in selected.get('sequence', default_sequence(selected))) + '. No implicit Enter.'
         self.typing_hint.set_text(hint)
         self.catalog_button.set_visible(usable and not self.demo and not self.busy)
         self.catalog_button.set_sensitive(ready and self.paired and not self.busy)
@@ -756,7 +714,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 try:
                     entry.update(self.entry_options())
                 except ValueError:
-                    self.show_feedback('Use a folder of up to 20 ASCII characters and 1–12 sequence steps including Username or Password.')
+                    self.show_feedback('Use 1–12 sequence steps including Username or Password.')
                     return
             if not entry:
                 self.show_feedback('Select the fields or entry options to change.')
@@ -775,7 +733,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 if not entry['username'] and entry['sequence'] == ['username', 'tab', 'password', 'enter']:
                     entry['sequence'] = ['password', 'enter']
             except ValueError:
-                self.show_feedback('Use a folder of up to 20 ASCII characters and 1–12 sequence steps including Username or Password.')
+                self.show_feedback('Use 1–12 sequence steps including Username or Password.')
                 return
         if any(ord(c) < 32 or ord(c) == 127 for value in entry.values() if isinstance(value, str) for c in value):
             self.show_feedback('Control characters are not supported.')
@@ -916,12 +874,6 @@ class MainWindow(Gtk.ApplicationWindow):
                 self.catalog_feedback = None
             if self.unlocked:
                 self.credentials = list(event['entries'])
-                folders = sorted(set(entry.get('folder', '') for entry in self.credentials if entry.get('folder', '')))
-                old_index = self.folder_filter.get_selected()
-                old_folder = self.folder_choices[old_index] if old_index < len(self.folder_choices) else None
-                self.folder_choices = [None, ''] + folders
-                self.folder_model.splice(0, self.folder_model.get_n_items(), ['All folders', 'Unfiled'] + folders)
-                self.folder_filter.set_selected(self.folder_choices.index(old_folder) if old_folder in self.folder_choices else 0)
                 self.render_catalog()
                 self.list_note.set_text(str(len(self.credentials)) + ' entries · account names and usernames only')
         elif kind == 'catalog_error':

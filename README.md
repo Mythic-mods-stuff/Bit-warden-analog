@@ -2,9 +2,9 @@
 
 A physical password vault built around a Raspberry Pi Pico WH, rotary encoder, microSD card and 128×64 SH1106 I²C OLED. Credentials stay encrypted on the Pico's SD card and are typed over USB as keyboard input. The Linux desktop companion supports approved credential actions.
 
-**Current firmware: [v3.0.4](Pico/v3.0.4/README.md)** · **Companion: [v0.11](PC/v0.11/README.md)**
+**Current firmware: [v3.0.4](Pico/v3.0.4/README.md)** · **Companion: [v0.12](PC/v0.12/README.md)**
 
-**[Download Firmware-v3.0.4.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.11/Firmware-v3.0.4.zip)** · **[Download Companion-v0.11.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.11/Companion-v0.11.zip)**
+**[Download Firmware-v3.0.4.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12/Firmware-v3.0.4.zip)** · **[Download Companion-v0.12.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12/Companion-v0.12.zip)**
 
 Extract both downloads into the same folder so their `Bit-warden-analog` directories merge. These are CircuitPython source and a Linux Python/GTK application, not UF2 or Windows installers. Every preserved version is in [GitHub Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases); each release also includes GitHub's complete source archives and separate named component downloads.
 
@@ -12,23 +12,23 @@ Extract both downloads into the same folder so their `Bit-warden-analog` directo
 
 Batches seven fixed-width OLED label updates into one manual refresh to avoid visible line-by-line updates while clearing stale pixels. The batched refresh has not yet been checked on hardware. Automated tests were not run for this patch; use the version validation guide before relying on it. Read [firmware instructions](Pico/v3.0.4/README.md), [validation status](Pico/v3.0.4/docs/validation.md) and [rollback notes](Pico/v3.0.4/docs/rollback.md) before updating. Publishing source does not install firmware on a device.
 
-The OLED/Pico WH build preserves the simpler UI: visible menu options, explicit Back choices, masked secrets and keyboard layout in Settings. Pico 2 WH support is separate work. The app is companion v0.11; with v3.0+ firmware, use its basic username, password and User + Pass actions. Custom sequences and Firefox-assisted typing are not supported by this firmware UI.
+The OLED/Pico WH build preserves the simpler UI: visible menu options, explicit Back choices, masked secrets and keyboard layout in Settings. Pico 2 WH support is separate work. The app is companion v0.12; with v3.0+ firmware, use its basic username, password and User + Pass actions. The app no longer includes folder/favourite controls or a Firefox extension.
 
 ## Hardware and wiring
 
 The current firmware targets the Raspberry Pi Pico WH (RP2040). OLED: VCC→3V3, GND→GND, SDA→GP0, SCL→GP1 (address 0x3C). The rotary encoder uses GP2/GP3/button GP4; SPI microSD uses GP10 SCK, GP11 MOSI, GP12 MISO and GP13 CS. These are GPIO numbers, not physical header pins. Review the module's voltage requirements before wiring. Older LCD releases remain preserved in the release history.
 
-## Start the companion on Arch Linux
+## Start the companion on Linux
 
-Install Python, GTK4 and PyGObject if needed, then from the extracted repository root run:
+Install system dependencies and prepare the companion environment from the extracted repository root:
 
 ```sh
-sudo pacman -S --needed python python-pip gtk4 python-gobject
-./PC/v0.11/check-setup.sh
-./PC/v0.11/run.sh
+./PC/v0.12/install-deps.sh
+./PC/v0.12/check-setup.sh
+./PC/v0.12/run.sh
 ```
 
-Run the companion as your normal desktop user. The setup checker is read-only. For serial permission or dependency issues, follow [setup and troubleshooting](PC/v0.11/docs/setup.md).
+The installer supports apt, dnf/yum, pacman, zypper, apk, xbps and emerge. It installs Python/GTK/PyGObject/Polkit, creates the app environment, installs pyserial and applies the existing Pico-specific serial permission helper when needed. Run the companion as your normal desktop user. See [setup and troubleshooting](PC/v0.12/docs/setup.md).
 
 ## Pair the computer
 
@@ -36,7 +36,7 @@ Run the companion as your normal desktop user. The setup checker is read-only. F
 2. Open **Settings → Companion PC → Pair computer** on the Pico, then choose Pair this computer in the app.
 3. Compare the six-digit codes, select **Approve** on the Pico and click. Pairing does not unlock the vault.
 
-If the Pico remembers a different computer, use **Forget paired PC** on the Pico and pair again. See the [companion protocol and usage guide](PC/v0.11/README.md).
+If the Pico remembers a different computer, use **Forget paired PC** on the Pico and pair again. See the [companion protocol and usage guide](PC/v0.12/README.md).
 
 ## Update the Pico
 
@@ -51,7 +51,7 @@ Use `--target /your/CIRCUITPY` for a different mount. The updater verifies the m
 
 ## Compatibility and validation
 
-Companion v0.11 is the compatibility reference. The OLED firmware's local Type actions and basic companion username/password/User + Pass actions are supported. Custom typing sequences and Firefox focus are not part of the v3.0 UI. PIN entry and vault unlock stay on the Pico; the companion does not download stored passwords or vault keys.
+Companion v0.12 is the compatibility reference. The OLED firmware's local Type actions and basic companion username/password/User + Pass actions are supported. Custom typing sequences and Firefox focus are not part of the v3.0 UI. PIN entry and vault unlock stay on the Pico; the companion does not download stored passwords or vault keys.
 
 Use dummy credentials and a spare SD card for acceptance. Current firmware validation and outstanding hardware checks are listed in [Pico/v3.0.4/docs/validation.md](Pico/v3.0.4/docs/validation.md). Firmware release history and compatibility summaries are in [CHANGELOG.md](CHANGELOG.md). Historical releases preserve their own hardware target and instructions.
 
@@ -59,26 +59,24 @@ Use dummy credentials and a spare SD card for acceptance. Current firmware valid
 
 ```text
 Pico/v3.0.4/   Current firmware, libraries, tests and instructions
-PC/v0.11/      Current desktop companion and setup/recovery guidance
+PC/v0.12/      Current desktop companion and setup/recovery guidance
 tools/        Release tooling and line-count generator
 ```
 
 ## Lines of code
 
-Current firmware **v3.0.4** and companion **v0.11**. Counts include every tracked project source file once by path, including comments and blank lines.
+Current firmware **v3.0.4** and companion **v0.12**. Counts include every tracked project source file once by path, including comments and blank lines.
 
 | Part | Files | Lines |
 |---|---:|---:|
 | Pico firmware | 25 | 2,875 |
-| Desktop companion | 16 | 2,547 |
-| Firefox extension | 2 | 100 |
-| Firefox native helper | 1 | 75 |
-| Setup and update scripts | 6 | 413 |
-| Tests | 30 | 5,522 |
+| Desktop companion | 15 | 2,359 |
+| Setup and update scripts | 6 | 441 |
+| Tests | 27 | 5,173 |
 | Release tooling and CI | 3 | 377 |
-| **Total project code** | **83** | **11,909** |
+| **Total project code** | **76** | **11,225** |
 
-**Application code subtotal:** 5,597 lines across firmware, companion, extension and native helper.
+**Application code subtotal:** 5,234 lines across firmware, companion, extension and native helper.
 
 Counts use Python, JavaScript, shell and workflow YAML files from the current checkout. Documentation, JSON manifests, bundled third-party libraries/binary .mpy files, environments, caches and previous release versions are excluded. Setup scripts include each shipped copy of the trusted firmware updater.
 

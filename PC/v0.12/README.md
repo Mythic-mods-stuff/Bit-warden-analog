@@ -1,14 +1,14 @@
-# Pico Vault Companion v0.11
+# Pico Vault Companion v0.12
 
-Copied from v0.10. Adds an explicit GTK 4/PyGObject preflight check so incomplete `gi` namespace installations fail with actionable setup instructions. Use firmware v2.9 for encrypted backup/restore, Wait/Shift+Tab steps and per-entry layout/delay. Includes same-device automatic reconnection and a guided firmware updater. This companion update is prepared locally and has not been published; starting the app does not flash hardware.
+Companion v0.12 Removes folder and favourite controls plus the bundled Firefox extension/native helper. The credential list is a simple alphabetical list with search. Legacy folder/favourite metadata is ignored by the UI and left unchanged on the Pico. Use the current OLED firmware v3.0.4 for basic companion actions; older v2.9 firmware remains compatible for its supported features. Starting the app does not flash hardware.
 
 ## Run and edit
 
-Close older instances, then run ./check-setup.sh and ./run.sh. The launcher creates its own .venv; GTK4/PyGObject come from the OS. See [setup](docs/setup.md) for permissions, pairing and maintenance instructions. Never run as root.
+Close older instances, then run ./install-deps.sh once, followed by ./check-setup.sh and ./run.sh. The installer supports apt, dnf/yum, pacman, zypper, apk, xbps and emerge. It installs OS-level Python/GTK/PyGObject/polkit dependencies, creates the app's .venv and installs pyserial. If a Pico is connected, it invokes the existing device-specific permission helper. See [setup](docs/setup.md) for supported package managers and serial permissions. Never run the companion as root.
 
-If the launcher reports that Python found a `gi` namespace but PyGObject is missing, install `gtk4` and `python-gobject` with pacman. Do not install `gi` or PyGObject with pip. If you installed the OS package while this companion was open, close it and start it again.
+The installer targets major Linux package managers; it does not support Windows, macOS or declarative NixOS configuration. Do not install `gi` or PyGObject with pip. If you installed OS packages while the companion was open, close it and start it again.
 
-In an entry's editor enable Change folder, favourite or sequence. Build steps using the picker or enter tokens such as `username, enter, wait:2, password, enter`; `shift_tab` moves backwards. Set the Wait seconds control before adding a Wait step. There may be 1–12 steps, at least one username/password step and at most 60 seconds of waits; each wait is 1–30 whole seconds. Custom output still requires Firefox focus Off. No Enter is added implicitly.
+Custom typing sequences remain available with compatible firmware. Build steps using the picker or enter tokens such as `username, enter, wait:2, password, enter`; `shift_tab` moves backwards. Set the Wait seconds control before adding a Wait step. There may be 1–12 steps, at least one username/password step and at most 60 seconds of waits; each wait is 1–30 whole seconds. No Enter is added implicitly.
 
 The entry layout defaults to the Pico's global layout. Check Override starting delay for this entry to set 0–30 seconds; uncheck to inherit the companion focus delay. Profile settings also apply to standalone output, whose inherited delay is zero. Metadata saves still need physical approval and are encrypted on the SD card. Long output can be stopped by auto-lock or physical input.
 
@@ -26,10 +26,10 @@ In Settings choose an official firmware ZIP. The app disconnects and stops autom
 
 The ZIP must contain exactly one firmware/boot.py plus code.py and its required libraries. Old v1/v1.1 prototype ZIPs have no supported automatic install layout. A failed/interrupted update is not success: stay in maintenance and review/retry before normal use. No root/system-permission changes or automatic CircuitPython flashing occur.
 
-Alternatively ./update.sh --dry-run and ./update.sh forward to ../v2.9/update.sh. Existing vault data, PIN, pairing, preferences and device settings.toml are preserved.
+Alternatively ./update.sh --dry-run and ./update.sh forward to ../v3.0.4/update.sh. Existing vault data, PIN, pairing, preferences and device settings.toml are preserved.
 
-## Reconnection and browser support
+## Reconnection and supported features
 
 Reconnect this Pico automatically starts On. It is armed only after a successful connection, selects a unique match for the same nonempty USB serial, and tries at most five reconnects. Missing/ambiguous serials require manual selection. Manual Disconnect and firmware update disarm it. New sessions drop queued commands and do not resend passwords, changes, restore requests or approvals. Uncertain-action markers remain until checked.
 
-Existing Firefox helpers remain compatible; keep their registered directory and reload temporary add-ons after Firefox restarts. No browser registration is changed by this release. New installations: [Firefox instructions](firefox/README.md). Backup/profiles/wait controls require new capabilities; ordinary supported older-firmware workflows remain available. See [protocol](PROTOCOL.md) and [validation](../v2.9/docs/validation.md).
+Firefox integration is removed from this version. Existing native-host registrations are left untouched; remove them manually only if no longer needed. Backup/profiles/wait controls require matching firmware capabilities. See [protocol](PROTOCOL.md).
