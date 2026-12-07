@@ -1,7 +1,8 @@
 # Project development instructions
 
 - Always create a new version folder for firmware or companion updates. Preserve all earlier releases in frozen tags and documented GitHub Releases. Main contains only the current firmware/companion release folders; original development workspaces may retain earlier folders locally.
-- Use `Pico/vX.Y/` for Pico firmware and `PC/vX.Y/` for the desktop app in this GitHub checkout. Current releases are `Pico/v3.0.4/` and `PC/v0.9/`. The original owner workspace uses `vX.Y/` and `companion-app-vX.Y/`; the README shows the current GitHub layout.
+- Use `Pico/vX.Y/` for Pico firmware and `PC/vX.Y/` for the desktop app in this GitHub checkout. Current releases are `Pico/v3.0.4/` and `PC/v0.10/`. The original owner workspace uses `vX.Y/` and `companion-app-vX.Y/`; the README shows the current GitHub layout.
+- Every companion fix or update creates the next `PC/vX.Y/` version by copying the preceding companion release. Never patch an earlier companion version for a new fix.
 - Start each release by copying the previous complete release using filesystem copy operations. Edit only files that actually need changes. Unchanged files must remain byte-identical; do not regenerate or reformat them.
 - Preserve the existing release structure, including firmware, bundled libraries, tests, current usage documentation, launchers and update scripts. Exclude machine-local virtual environments, caches, runtime records and secrets from release copies.
 - Never write new code comments. Preserve comments already present in copied files. Explain behavior in Markdown documentation.

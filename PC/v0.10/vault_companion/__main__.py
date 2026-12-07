@@ -3,7 +3,7 @@ import sys
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Pico Vault Companion v0.9: encrypted backup/restore, typing profiles and guided firmware updates')
+    parser = argparse.ArgumentParser(description='Pico Vault Companion v0.10: encrypted backup/restore, typing profiles and guided firmware updates')
     parser.add_argument('--demo', action='store_true', help='preview without opening a serial port')
     args = parser.parse_args()
     try:

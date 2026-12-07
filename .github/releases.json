@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "current": "v3.0.4-v0.9",
+  "current": "v3.0.4-v0.10",
   "repository": "Mythic-mods-stuff/Bit-warden-analog",
   "releases": [
     {
@@ -151,14 +151,14 @@
       "tag": "release-v2.10-v0.9",
       "firmware": "2.10",
       "companion": "0.9",
-      "summary": "Simplifies the 20\u00d74 LCD menus while preserving vault and companion flows."
+      "summary": "Simplifies the 20×4 LCD menus while preserving vault and companion flows."
     },
     {
       "id": "v3.0-v0.9",
       "tag": "release-v3.0-v0.9",
       "firmware": "3.0",
       "companion": "0.9",
-      "summary": "Introduces the 128\u00d764 SH1106 OLED UI for Pico WH and simplifies navigation."
+      "summary": "Introduces the 128×64 SH1106 OLED UI for Pico WH and simplifies navigation."
     },
     {
       "id": "v3.0.1-v0.9",
@@ -188,6 +188,13 @@
       "companion": "0.9",
       "summary": "Batches all OLED label updates and requests one refresh per screen update.",
       "validation": "No v3.0.4 automated tests were run. The owner confirmed the fixed-width v3.0.3 redraw removed the right-edge spot. The v3.0.4 batched refresh has not yet been checked on hardware. Pico 2 WH support is not included; use dummy data and a spare card for any acceptance checks."
+    },
+    {
+      "id": "v3.0.4-v0.10",
+      "tag": "release-v3.0.4-v0.10",
+      "firmware": "3.0.4",
+      "companion": "0.10",
+      "summary": "Companion update adds automatic device-specific Pico serial access setup using Polkit."
     }
   ],
   "legacy_tag": "archive-legacy-20261110"

@@ -7,8 +7,8 @@ import threading
 import unittest
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / 'Pico/v2.9/tests'))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'v2.9/tests'))
 from test_vault import App, Hardware
 from vault_app import crypto
 from vault_app.companion import StatusProtocol

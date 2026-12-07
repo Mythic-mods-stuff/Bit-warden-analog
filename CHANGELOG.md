@@ -1,3 +1,8 @@
+## Companion v0.10 — Automatic Pico serial access setup
+
+- Copied from v0.9. Adds automatic device-specific Pico serial access setup using Polkit.
+- No automated tests were run.
+
 # Changelog
 
 ## Firmware v3.0.4 / Companion v0.9 — Batched OLED refresh

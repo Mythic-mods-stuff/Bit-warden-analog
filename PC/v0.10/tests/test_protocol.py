@@ -9,9 +9,9 @@ import types
 import unittest
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(ROOT/'Pico/v2.9/firmware'))
+sys.path.insert(0, str(ROOT/'v2.9/firmware'))
 from vault_companion.device import Connection, Device, discover
 from vault_companion.protocol import Cancelled, ProtocolError, ResponseTimeout, Session, decode_response, encode_request
 from vault_app.companion import StatusProtocol

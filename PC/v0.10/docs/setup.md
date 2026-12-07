@@ -13,9 +13,9 @@ sudo pacman -S --needed python python-pip gtk4 python-gobject
 From the project root:
 
 ```sh
-./PC/v0.9/check-setup.sh
-./PC/v0.9/run.sh --help
-./PC/v0.9/run.sh
+./companion-app-v0.10/check-setup.sh
+./companion-app-v0.10/run.sh --help
+./companion-app-v0.10/run.sh
 ```
 
 The launcher creates its own `.venv` with system packages enabled and installs pinned pyserial from `requirements.txt` when needed. Do not copy a virtual environment from another PC. GTK and PyGObject come from the OS. The setup checker only reports dependencies, group state and port access; it never opens a port or reads pairing/vault data.
@@ -65,18 +65,18 @@ Pairing records are in `~/.config/pico-vault-companion/` with a private director
 Close the companion. Hold the encoder button while connecting the Pico, then release it. Mount CIRCUITPY if your desktop does not mount it automatically. From the project root:
 
 ```sh
-./v2.8/update.sh --dry-run
-./v2.8/update.sh
+./v2.9/update.sh --dry-run
+./v2.9/update.sh
 ```
 
 For a different mount point:
 
 ```sh
-./v2.8/update.sh --target /your/CIRCUITPY --dry-run
-./v2.8/update.sh --target /your/CIRCUITPY
+./v2.9/update.sh --target /your/CIRCUITPY --dry-run
+./v2.9/update.sh --target /your/CIRCUITPY
 ```
 
-`./PC/v0.9/update.sh` forwards the same arguments to the v2.8 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
+`./companion-app-v0.10/update.sh` forwards the same arguments to the v2.9 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
 
 ## Firefox and development checks
 
@@ -85,11 +85,11 @@ The v0.5/v0.6 Firefox helper remains compatible and is copied unchanged. Keep it
 From the project root, after preparing the companion launcher:
 
 ```sh
-./PC/v0.9/.venv/bin/python -m pip install -r PC/v0.9/requirements-test.txt
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.9/.venv/bin/python -m unittest discover -s Pico/v2.9/tests
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.9/.venv/bin/python -m unittest discover -s PC/v0.9/tests
+./companion-app-v0.10/.venv/bin/python -m pip install -r companion-app-v0.10/requirements-test.txt
+PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.10/.venv/bin/python -m unittest discover -s v2.9/tests
+PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.10/.venv/bin/python -m unittest discover -s companion-app-v0.10/tests
 ```
 
 Host tests require cryptography; GTK tests require an available display. Browser DOM tests additionally require Selenium and Firefox and are separate from the ordinary suite. Never test saves/deletion/reset with real credentials. See the release validation record for actual executed checks.
 
-The v0.9 Settings page additionally offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow. Read ../README.md before using them. Manual update commands target v2.9; no update or backup is sent automatically.
+The v0.10 Settings page additionally offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow. Read ../README.md before using them. Manual update commands target v2.9; no update or backup is sent automatically.

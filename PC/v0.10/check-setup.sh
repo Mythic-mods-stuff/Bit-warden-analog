@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import sys
 
-print('Pico Vault Companion v0.9 setup check (read-only; no serial commands sent)')
+print('Pico Vault Companion v0.10 setup check (read-only; no serial commands sent)')
 print('Python:', sys.version.split()[0])
 for command in ('python3', 'udevadm', 'findmnt'):
     print(command + ':', shutil.which(command) or 'missing')
