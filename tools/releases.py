@@ -82,8 +82,9 @@ def build_downloads(record, output):
         prefix = ('Pico/' if component == 'firmware' else 'PC/') + 'v' + version
         label = 'Firmware' if component == 'firmware' else 'Companion'
         target = folder / (label + '-v' + version + '.zip')
+        files = component_archive(record, component)
         with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
-            for original, data in component_archive(record, component):
+            for original, data in files:
                 path = Path(original.filename).relative_to(prefix)
                 if any(part in ('baseline', 'tests', '__pycache__', '.venv', 'System Volume Information') for part in path.parts):
                     continue
@@ -105,7 +106,11 @@ def build_downloads(record, output):
                 else:
                     guide += 'Close the companion. Hold the encoder button while connecting USB to enter maintenance. From the extracted Bit-warden-analog folder run:\n\n```sh\n./' + prefix + '/update.sh --dry-run\n./' + prefix + '/update.sh\n```\n\nUse --target /your/CIRCUITPY for another mount point. Eject drives and reconnect normally. Do not format the SD card. Read ' + prefix + '/README.md and its rollback instructions before downgrading. Older firmware may reject newer entry metadata; follow the selected release’s rollback instructions.\n'
             else:
-                guide += 'On native Arch Linux install Python, GTK4 and PyGObject if missing. From the extracted Bit-warden-analog folder run:\n\n```sh\n./' + prefix + '/run.sh\n```\n\nThis launcher creates its own Python environment. Read ' + prefix + '/README.md and docs/setup.md when present. Do not run as root. Hardware updating also requires the firmware ZIP from this same release, extracted beside this component. The packaged update.sh points to that exact firmware version; application implementation files remain unchanged.\n'
+                if any(original.filename == prefix + '/install-deps.sh' for original, data in files):
+                    guide += 'On Linux, from the extracted Bit-warden-analog folder install system dependencies and prepare the companion environment with:\n\n```sh\n./' + prefix + '/install-deps.sh\n./' + prefix + '/run.sh\n```\n\nSee ' + prefix + '/docs/setup.md for supported package managers and serial permissions. Do not run as root. '
+                else:
+                    guide += 'On native Arch Linux install Python, GTK4 and PyGObject if missing. From the extracted Bit-warden-analog folder run:\n\n```sh\n./' + prefix + '/run.sh\n```\n\nThis launcher creates its own Python environment. Read ' + prefix + '/README.md and docs/setup.md when present. Do not run as root. '
+                guide += 'Hardware updating also requires the firmware ZIP from this same release, extracted beside this component. The packaged update.sh points to that exact firmware version; application implementation files remain unchanged.\n'
             guide += '\nThese component ZIPs omit tests, prototype baseline copies and administrative history. GitHub Source code downloads retain the complete original tagged tree. No UF2 or compiled desktop binary is implied; firmware uses the existing CircuitPython installation and the companion is a Python/GTK app.\n'
             info = zipfile.ZipInfo('Bit-warden-analog/' + label.upper() + '-START-HERE.md', (2026, 1, 1, 0, 0, 0))
             info.external_attr = 0o100644 << 16

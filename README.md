@@ -76,7 +76,7 @@ Current firmware **v3.0.4** and companion **v0.12**. Counts include every tracke
 | Release tooling and CI | 3 | 377 |
 | **Total project code** | **76** | **11,225** |
 
-**Application code subtotal:** 5,234 lines across firmware, companion, extension and native helper.
+**Application code subtotal:** 5,234 lines across firmware and desktop companion.
 
 Counts use Python, JavaScript, shell and workflow YAML files from the current checkout. Documentation, JSON manifests, bundled third-party libraries/binary .mpy files, environments, caches and previous release versions are excluded. Setup scripts include each shipped copy of the trusted firmware updater.
 
