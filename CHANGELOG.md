@@ -1,3 +1,8 @@
+## Companion v0.11 — GTK binding preflight
+
+- Copied from v0.10. Detects an incomplete `gi` namespace before loading the interface and checks GTK 4 during setup.
+- No automated tests were run.
+
 ## Companion v0.10 — Automatic Pico serial access setup
 
 - Copied from v0.9. Adds automatic device-specific Pico serial access setup using Polkit.

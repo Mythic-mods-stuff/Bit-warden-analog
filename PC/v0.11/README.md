@@ -1,10 +1,12 @@
-# Pico Vault Companion v0.10
+# Pico Vault Companion v0.11
 
-Copied from v0.9. Adds per-device automatic serial permission setup through Polkit, while retaining same-device reconnection and the guided firmware updater. Compatible with firmware v2.9 and later supported releases. Starting the app does not flash hardware.
+Copied from v0.10. Adds an explicit GTK 4/PyGObject preflight check so incomplete `gi` namespace installations fail with actionable setup instructions. Use firmware v2.9 for encrypted backup/restore, Wait/Shift+Tab steps and per-entry layout/delay. Includes same-device automatic reconnection and a guided firmware updater. This companion update is prepared locally and has not been published; starting the app does not flash hardware.
 
 ## Run and edit
 
-Close older instances, then run ./check-setup.sh and ./run.sh. The launcher creates its own .venv; GTK4/PyGObject come from the OS. If Pico serial access needs setup, the launcher requests a device-specific Polkit rule. See [setup](docs/setup.md) for permissions, pairing and maintenance instructions. Never run as root.
+Close older instances, then run ./check-setup.sh and ./run.sh. The launcher creates its own .venv; GTK4/PyGObject come from the OS. See [setup](docs/setup.md) for permissions, pairing and maintenance instructions. Never run as root.
+
+If the launcher reports that Python found a `gi` namespace but PyGObject is missing, install `gtk4` and `python-gobject` with pacman. Do not install `gi` or PyGObject with pip. If you installed the OS package while this companion was open, close it and start it again.
 
 In an entry's editor enable Change folder, favourite or sequence. Build steps using the picker or enter tokens such as `username, enter, wait:2, password, enter`; `shift_tab` moves backwards. Set the Wait seconds control before adding a Wait step. There may be 1–12 steps, at least one username/password step and at most 60 seconds of waits; each wait is 1–30 whole seconds. Custom output still requires Firefox focus Off. No Enter is added implicitly.
 

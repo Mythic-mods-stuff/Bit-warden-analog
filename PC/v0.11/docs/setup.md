@@ -13,12 +13,22 @@ sudo pacman -S --needed python python-pip gtk4 python-gobject
 From the project root:
 
 ```sh
-./companion-app-v0.10/check-setup.sh
-./companion-app-v0.10/run.sh --help
-./companion-app-v0.10/run.sh
+./companion-app-v0.11/check-setup.sh
+./companion-app-v0.11/run.sh --help
+./companion-app-v0.11/run.sh
 ```
 
-The launcher creates its own `.venv` with system packages enabled and installs pinned pyserial from `requirements.txt` when needed. Do not copy a virtual environment from another PC. GTK and PyGObject come from the OS. The setup checker only reports dependencies, group state and port access; it never opens a port or reads pairing/vault data.
+The launcher creates its own `.venv` with system packages enabled and installs pinned pyserial from `requirements.txt` when needed. Do not copy a virtual environment from another PC. GTK and PyGObject come from the OS. The setup checker verifies that GTK 4 and its Python bindings actually import; it never opens a port or reads pairing/vault data.
+
+### GTK 4 / PyGObject import error
+
+If startup ends with `AttributeError: module 'gi' has no attribute 'require_version'`, Python found a `gi` namespace directory but the PyGObject package that provides `require_version()` is missing. On Arch Linux install the OS packages:
+
+```sh
+sudo pacman -S --needed gtk4 python-gobject
+```
+
+Do not use `pip install gi` or install PyGObject into the companion virtual environment. The venv intentionally shares OS packages for GTK. After installing, close any running companion and run `./companion-app-v0.11/check-setup.sh`, then `./companion-app-v0.11/run.sh` from the project root. If the check still fails, close the app and remove only `companion-app-v0.11/.venv`, then launch again to recreate it; this does not remove vault or pairing files.
 
 ## Serial access denied
 
@@ -76,7 +86,7 @@ For a different mount point:
 ./v2.9/update.sh --target /your/CIRCUITPY
 ```
 
-`./companion-app-v0.10/update.sh` forwards the same arguments to the v2.9 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
+`./companion-app-v0.11/update.sh` forwards the same arguments to the v2.9 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
 
 ## Firefox and development checks
 
@@ -85,11 +95,11 @@ The v0.5/v0.6 Firefox helper remains compatible and is copied unchanged. Keep it
 From the project root, after preparing the companion launcher:
 
 ```sh
-./companion-app-v0.10/.venv/bin/python -m pip install -r companion-app-v0.10/requirements-test.txt
-PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.10/.venv/bin/python -m unittest discover -s v2.9/tests
-PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.10/.venv/bin/python -m unittest discover -s companion-app-v0.10/tests
+./companion-app-v0.11/.venv/bin/python -m pip install -r companion-app-v0.11/requirements-test.txt
+PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.11/.venv/bin/python -m unittest discover -s v2.9/tests
+PYTHONDONTWRITEBYTECODE=1 ./companion-app-v0.11/.venv/bin/python -m unittest discover -s companion-app-v0.11/tests
 ```
 
 Host tests require cryptography; GTK tests require an available display. Browser DOM tests additionally require Selenium and Firefox and are separate from the ordinary suite. Never test saves/deletion/reset with real credentials. See the release validation record for actual executed checks.
 
-The v0.10 Settings page additionally offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow. Read ../README.md before using them. Manual update commands target v2.9; no update or backup is sent automatically.
+The v0.11 Settings page additionally offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow. Read ../README.md before using them. Manual update commands target v2.9; no update or backup is sent automatically.

@@ -6,7 +6,7 @@ An existing v0.5 helper installation is compatible. Keep it registered; its dire
 
 ## Install for testing
 
-1. Close older companion versions and start companion v0.10 normally.
+1. Close older companion versions and start companion v0.11 normally.
 2. For a new installation only, register the native helper explicitly from the companion release directory:
 
 ```sh

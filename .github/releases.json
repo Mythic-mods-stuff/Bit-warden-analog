@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "current": "v3.0.4-v0.10",
+  "current": "v3.0.4-v0.11",
   "repository": "Mythic-mods-stuff/Bit-warden-analog",
   "releases": [
     {
@@ -195,6 +195,13 @@
       "firmware": "3.0.4",
       "companion": "0.10",
       "summary": "Companion update adds automatic device-specific Pico serial access setup using Polkit."
+    },
+    {
+      "id": "v3.0.4-v0.11",
+      "tag": "release-v3.0.4-v0.11",
+      "firmware": "3.0.4",
+      "companion": "0.11",
+      "summary": "Fixes GTK binding diagnosis on incomplete Python gi namespace installations with an explicit GTK 4 preflight check."
     }
   ],
   "legacy_tag": "archive-legacy-20261110"

@@ -8,5 +8,6 @@ fi
 if ! .venv/bin/python -c 'import serial' >/dev/null 2>&1; then
     .venv/bin/python -m pip install --requirement requirements.txt
 fi
+.venv/bin/python -m vault_companion.gtk_check
 .venv/bin/python -m vault_companion.port_access
 exec .venv/bin/python -m vault_companion "$@"

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
+app_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd -- "$app_dir"
 exec python3 - <<'PY'
-import importlib.util
 import os
 from pathlib import Path
 import shutil
 import sys
 
-print('Pico Vault Companion v0.10 setup check (read-only; no serial commands sent)')
+print('Pico Vault Companion v0.11 setup check (read-only; no serial commands sent)')
 print('Python:', sys.version.split()[0])
 for command in ('python3', 'udevadm', 'findmnt'):
     print(command + ':', shutil.which(command) or 'missing')
@@ -30,7 +31,16 @@ if not ports:
     print('No serial ports found. Check the data cable and connect the Pico in normal mode.')
 for port in ports:
     print(str(port) + ': current user read/write access=' + str(os.access(port, os.R_OK | os.W_OK)))
-print('GTK Python bindings:', 'available' if importlib.util.find_spec('gi') else 'missing')
+try:
+    from vault_companion.gtk_check import diagnose
+    gtk_error = diagnose()
+except (ImportError, OSError) as exc:
+    gtk_error = str(exc)
+if gtk_error:
+    print('GTK 4/PyGObject: unavailable')
+    print(gtk_error)
+else:
+    print('GTK 4/PyGObject: available')
 print('The launcher prepares its own pyserial environment. See docs/setup.md for full setup.')
 print('This checks access permissions only; it does not prove a port is free or the Pico is responding.')
 PY
