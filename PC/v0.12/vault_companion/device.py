@@ -217,7 +217,6 @@ class Connection:
                         submitted = False
                     self.emit({'kind': 'operation_error', 'message': 'Firefox-assisted typing was removed. Disable Firefox focus on the Pico and retry basic typing.', 'uncertain': submitted})
                     return
-                        return
                 if value['state'] == 'countdown':
                     self.emit({'kind': 'operation', 'stage': 'countdown', 'message': 'Typing in ' + str(value.get('remaining', entry_delay)) + ' seconds. Focus the login field now.'})
                 elif value['state'] == 'typing':

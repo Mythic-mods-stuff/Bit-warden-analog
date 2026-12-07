@@ -205,10 +205,12 @@
     },
     {
       "id": "v3.0.4-v0.12",
-      "tag": "release-v3.0.4-v0.12",
+      "tag": "release-v3.0.4-v0.12-source-r1",
       "firmware": "3.0.4",
       "companion": "0.12",
-      "summary": "Adds cross-distribution Linux dependency setup and removes folders, favourites and the Firefox extension from the desktop companion."
+      "summary": "Adds cross-distribution Linux dependency setup and removes folders, favourites and the Firefox extension from the desktop companion.",
+      "previous_tag": "release-v3.0.4-v0.12",
+      "refresh_summary": "This v0.12 source refresh removes an extra indented return that caused an IndentationError at startup. The owner confirmed the corrected companion starts successfully. The original release tag remains preserved."
     }
   ],
   "legacy_tag": "archive-legacy-20261110"

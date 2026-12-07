@@ -4,7 +4,7 @@ A physical password vault built around a Raspberry Pi Pico WH, rotary encoder, m
 
 **Current firmware: [v3.0.4](Pico/v3.0.4/README.md)** · **Companion: [v0.12](PC/v0.12/README.md)**
 
-**[Download Firmware-v3.0.4.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12/Firmware-v3.0.4.zip)** · **[Download Companion-v0.12.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12/Companion-v0.12.zip)**
+**[Download Firmware-v3.0.4.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12-source-r1/Firmware-v3.0.4.zip)** · **[Download Companion-v0.12.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12-source-r1/Companion-v0.12.zip)**
 
 Extract both downloads into the same folder so their `Bit-warden-analog` directories merge. These are CircuitPython source and a Linux Python/GTK application, not UF2 or Windows installers. Every preserved version is in [GitHub Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases); each release also includes GitHub's complete source archives and separate named component downloads.
 
@@ -70,13 +70,13 @@ Current firmware **v3.0.4** and companion **v0.12**. Counts include every tracke
 | Part | Files | Lines |
 |---|---:|---:|
 | Pico firmware | 25 | 2,875 |
-| Desktop companion | 15 | 2,359 |
+| Desktop companion | 15 | 2,358 |
 | Setup and update scripts | 6 | 441 |
 | Tests | 27 | 5,173 |
 | Release tooling and CI | 3 | 377 |
-| **Total project code** | **76** | **11,225** |
+| **Total project code** | **76** | **11,224** |
 
-**Application code subtotal:** 5,234 lines across firmware and desktop companion.
+**Application code subtotal:** 5,233 lines across firmware and desktop companion.
 
 Counts use Python, JavaScript, shell and workflow YAML files from the current checkout. Documentation, JSON manifests, bundled third-party libraries/binary .mpy files, environments, caches and previous release versions are excluded. Setup scripts include each shipped copy of the trusted firmware updater.
 

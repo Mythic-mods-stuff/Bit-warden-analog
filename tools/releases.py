@@ -144,7 +144,7 @@ def release_notes(registry, record):
     if record['id'] == registry['current']:
         text += record.get('validation', 'See the version documentation for executed validation and remaining hardware checks.') + '\n'
         if record.get('previous_tag'):
-            text += 'This packaging refresh removes administrative reports and duplicate baselines without changing implementation files. The original release tag remains preserved.\n'
+            text += record.get('refresh_summary', 'This packaging refresh removes administrative reports and duplicate baselines without changing implementation files. The original release tag remains preserved.') + '\n'
     else:
         text += 'Retrospectively packaged from preserved source; original dates and hardware acceptance are not reconstructed. Historical source/documentation remains unchanged at its immutable tag. Use the current release for normal installation.\n'
     return title, text

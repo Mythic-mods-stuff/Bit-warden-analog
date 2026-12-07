@@ -3,6 +3,7 @@
 - Copied from v0.11. Adds `install-deps.sh` for apt, dnf/yum, pacman, zypper, apk, xbps and emerge; prepares Python/GTK/PyGObject, pyserial and the companion environment, then runs the existing Pico-specific serial permission helper.
 - Removes folder/favourite UI and the bundled Firefox extension/native helper. Legacy folder/favourite metadata is ignored by the interface; focus-assisted typing is cancelled before output.
 - Companion updater targets the v3.0.4 firmware release. No automated tests were run and no hardware was updated.
+- The v0.12 source refresh removes a stray over-indented `return` that caused an `IndentationError` at startup. The owner confirmed the corrected companion starts successfully; no new companion version was created.
 
 ## Companion v0.11 — GTK binding preflight
 
