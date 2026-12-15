@@ -1,6 +1,6 @@
 # Pico Vault Companion v0.12
 
-Companion v0.12 Removes folder and favourite controls plus the bundled Firefox extension/native helper. The credential list is a simple alphabetical list with search. Legacy folder/favourite metadata is ignored by the UI and left unchanged on the Pico. Use the current OLED firmware v3.0.4 for basic companion actions; older v2.9 firmware remains compatible for its supported features. Starting the app does not flash hardware.
+Companion v0.12 Removes folder and favourite controls plus the bundled Firefox extension/native helper. The credential list is a simple alphabetical list with search. Legacy folder/favourite metadata is ignored by the UI and left unchanged on the Pico. Use the current OLED firmware v3.0.5 for basic companion actions; older v2.9 firmware remains compatible for its supported features. Starting the app does not flash hardware.
 
 ## Run and edit
 
@@ -26,7 +26,7 @@ In Settings choose an official firmware ZIP. The app disconnects and stops autom
 
 The ZIP must contain exactly one firmware/boot.py plus code.py and its required libraries. Old v1/v1.1 prototype ZIPs have no supported automatic install layout. A failed/interrupted update is not success: stay in maintenance and review/retry before normal use. No root/system-permission changes or automatic CircuitPython flashing occur.
 
-Alternatively ./update.sh --dry-run and ./update.sh forward to ../v3.0.4/update.sh. Existing vault data, PIN, pairing, preferences and device settings.toml are preserved.
+Alternatively ./update.sh --dry-run and ./update.sh forward to ../v3.0.5/update.sh. Existing vault data, PIN, pairing, preferences and device settings.toml are preserved.
 
 ## Reconnection and supported features
 

@@ -77,18 +77,18 @@ Pairing records are in `~/.config/pico-vault-companion/` with a private director
 Close the companion. Hold the encoder button while connecting the Pico, then release it. Mount CIRCUITPY if your desktop does not mount it automatically. From the project root:
 
 ```sh
-./Pico/v3.0.4/update.sh --dry-run
-./Pico/v3.0.4/update.sh
+./Pico/v3.0.5/update.sh --dry-run
+./Pico/v3.0.5/update.sh
 ```
 
 For a different mount point:
 
 ```sh
-./Pico/v3.0.4/update.sh --target /your/CIRCUITPY --dry-run
-./Pico/v3.0.4/update.sh --target /your/CIRCUITPY
+./Pico/v3.0.5/update.sh --target /your/CIRCUITPY --dry-run
+./Pico/v3.0.5/update.sh --target /your/CIRCUITPY
 ```
 
-`./PC/v0.12/update.sh` forwards the same arguments to the v3.0.4 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
+`./PC/v0.12/update.sh` forwards the same arguments to the v3.0.5 updater. The updater only writes changed/new firmware and verifies it. It preserves SD data, PIN, pairing, device settings.toml and preferences. Do not format the card or reinstall CircuitPython for this upgrade. Eject CIRCUITPY and any visible SD drive, unplug, then reconnect normally. If interrupted, stay in maintenance and rerun the updater before normal use.
 
 ## Development checks
 
@@ -98,10 +98,10 @@ From the project root, after preparing the companion launcher:
 
 ```sh
 ./PC/v0.12/.venv/bin/python -m pip install -r PC/v0.12/requirements-test.txt
-PYTHONDONTWRITEBYTECODE=1 ./PC/v0.12/.venv/bin/python -m unittest discover -s Pico/v3.0.4/tests
+PYTHONDONTWRITEBYTECODE=1 ./PC/v0.12/.venv/bin/python -m unittest discover -s Pico/v3.0.5/tests
 PYTHONDONTWRITEBYTECODE=1 ./PC/v0.12/.venv/bin/python -m unittest discover -s PC/v0.12/tests
 ```
 
 Host tests require GTK and an available display. Never test saves/deletion/reset with real credentials. See the release validation record for actual executed checks.
 
-The v0.12 Settings page offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow when supported firmware is connected. Read ../README.md before using them. Manual update commands target v3.0.4; no update or backup is sent automatically.
+The v0.12 Settings page offers encrypted backup/restore and a guided firmware ZIP dry run/install workflow when supported firmware is connected. Read ../README.md before using them. Manual update commands target v3.0.5; no update or backup is sent automatically.

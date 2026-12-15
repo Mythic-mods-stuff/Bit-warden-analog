@@ -17,6 +17,12 @@
 
 # Changelog
 
+## Firmware v3.0.5 / Companion v0.12 — Pico 2 WH SD mount fix
+
+- Creates the `/sd` mount-point directory when missing and includes it in fresh file-copy installs, fixing the Pico 2 WH “Mount point directory missing” failure after successful SD initialization.
+- The owner confirmed v3.0.5 works perfectly on Pico 2 WH running CircuitPython 10.3.2. Companion v0.12 remains unchanged except its updater now targets firmware v3.0.5.
+- Automated tests were not run for this firmware patch. Publishing does not install firmware.
+
 ## Firmware v3.0.4 / Companion v0.9 — Batched OLED refresh
 
 - Batches all OLED label updates and requests one refresh per screen update.

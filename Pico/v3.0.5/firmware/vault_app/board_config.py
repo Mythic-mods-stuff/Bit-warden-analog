@@ -1,6 +1,7 @@
 import board
 import busio
 import digitalio
+import os
 import rotaryio
 import supervisor
 from vault_app.display_sh1106 import OLED
@@ -32,6 +33,10 @@ class Hardware:
                 self.spi.deinit()
                 raise
         if not self.mounted:
+            try:
+                os.stat("/sd")
+            except OSError:
+                os.mkdir("/sd")
             self.vfs = storage.VfsFat(self.sd)
             storage.mount(self.vfs, "/sd", readonly=readonly)
             self.mounted = True
@@ -44,6 +49,10 @@ class Hardware:
         if self.mounted:
             storage.umount("/sd")
             self.mounted = False
+        try:
+            os.stat("/sd")
+        except OSError:
+            os.mkdir("/sd")
         # Invalidate the old partition table/boot sector so mkfs cannot reuse
         # just one old partition and leave another partition accessible.
         blank = bytes(512)

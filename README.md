@@ -1,22 +1,22 @@
 # Bit warden analog
 
-A physical password vault built around a Raspberry Pi Pico WH, rotary encoder, microSD card and 128×64 SH1106 I²C OLED. Credentials stay encrypted on the Pico's SD card and are typed over USB as keyboard input. The Linux desktop companion supports approved credential actions.
+A physical password vault built around a Raspberry Pi Pico WH or Pico 2 WH, rotary encoder, microSD card and 128×64 SH1106 I²C OLED. Credentials stay encrypted on the Pico's SD card and are typed over USB as keyboard input. The Linux desktop companion supports approved credential actions.
 
-**Current firmware: [v3.0.4](Pico/v3.0.4/README.md)** · **Companion: [v0.12](PC/v0.12/README.md)**
+**Current firmware: [v3.0.5](Pico/v3.0.5/README.md)** · **Companion: [v0.12](PC/v0.12/README.md)**
 
-**[Download Firmware-v3.0.4.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12-source-r1/Firmware-v3.0.4.zip)** · **[Download Companion-v0.12.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.4-v0.12-source-r1/Companion-v0.12.zip)**
+**[Download Firmware-v3.0.5.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.5-v0.12/Firmware-v3.0.5.zip)** · **[Download Companion-v0.12.zip](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases/download/release-v3.0.5-v0.12/Companion-v0.12.zip)**
 
 Extract both downloads into the same folder so their `Bit-warden-analog` directories merge. These are CircuitPython source and a Linux Python/GTK application, not UF2 or Windows installers. Every preserved version is in [GitHub Releases](https://github.com/Mythic-mods-stuff/Bit-warden-analog/releases); each release also includes GitHub's complete source archives and separate named component downloads.
 
 ## Current firmware
 
-Batches seven fixed-width OLED label updates into one manual refresh to avoid visible line-by-line updates while clearing stale pixels. The batched refresh has not yet been checked on hardware. Automated tests were not run for this patch; use the version validation guide before relying on it. Read [firmware instructions](Pico/v3.0.4/README.md), [validation status](Pico/v3.0.4/docs/validation.md) and [rollback notes](Pico/v3.0.4/docs/rollback.md) before updating. Publishing source does not install firmware on a device.
+Creates the `/sd` mount point when missing, fixing fresh Pico 2 WH installs where the SD card initialized but mount failed. The owner confirmed v3.0.5 works on Pico 2 WH running CircuitPython 10.3.2. Read [firmware instructions](Pico/v3.0.5/README.md), [validation status](Pico/v3.0.5/docs/validation.md) and [rollback notes](Pico/v3.0.5/docs/rollback.md) before updating. Publishing source does not install firmware on a device.
 
-The OLED/Pico WH build preserves the simpler UI: visible menu options, explicit Back choices, masked secrets and keyboard layout in Settings. Pico 2 WH support is separate work. The app is companion v0.12; with v3.0+ firmware, use its basic username, password and User + Pass actions. The app no longer includes folder/favourite controls or a Firefox extension.
+The OLED firmware preserves the simpler UI: visible menu options, explicit Back choices, masked secrets and keyboard layout in Settings. The app is companion v0.12; with v3.0+ firmware, use its basic username, password and User + Pass actions. The app no longer includes folder/favourite controls or a Firefox extension.
 
 ## Hardware and wiring
 
-The current firmware targets the Raspberry Pi Pico WH (RP2040). OLED: VCC→3V3, GND→GND, SDA→GP0, SCL→GP1 (address 0x3C). The rotary encoder uses GP2/GP3/button GP4; SPI microSD uses GP10 SCK, GP11 MOSI, GP12 MISO and GP13 CS. These are GPIO numbers, not physical header pins. Review the module's voltage requirements before wiring. Older LCD releases remain preserved in the release history.
+The current firmware targets Raspberry Pi Pico WH (RP2040) and Pico 2 WH (RP2350). OLED: VCC→3V3, GND→GND, SDA→GP0, SCL→GP1 (address 0x3C). The rotary encoder uses GP2/GP3/button GP4; SPI microSD uses GP10 SCK, GP11 MOSI, GP12 MISO and GP13 CS. These are GPIO numbers, not physical header pins. Review the module's voltage requirements before wiring. Older LCD releases remain preserved in the release history.
 
 ## Start the companion on Linux
 
@@ -43,8 +43,8 @@ If the Pico remembers a different computer, use **Forget paired PC** on the Pico
 Close the companion. Hold the encoder button while connecting USB to enter maintenance mode. From this folder, preview the update and then install:
 
 ```sh
-./Pico/v3.0.4/update.sh --dry-run
-./Pico/v3.0.4/update.sh
+./Pico/v3.0.5/update.sh --dry-run
+./Pico/v3.0.5/update.sh
 ```
 
 Use `--target /your/CIRCUITPY` for a different mount. The updater verifies the maintenance target, copies only changed firmware files and verifies installed bytes. It preserves the PIN, SD contents, pairing, preferences and device `settings.toml`. Do not format the SD card for an update. Read the selected firmware's rollback notes before downgrading; newer vault metadata may not be readable by older firmware.
@@ -53,30 +53,30 @@ Use `--target /your/CIRCUITPY` for a different mount. The updater verifies the m
 
 Companion v0.12 is the compatibility reference. The OLED firmware's local Type actions and basic companion username/password/User + Pass actions are supported. Custom typing sequences and Firefox focus are not part of the v3.0 UI. PIN entry and vault unlock stay on the Pico; the companion does not download stored passwords or vault keys.
 
-Use dummy credentials and a spare SD card for acceptance. Current firmware validation and outstanding hardware checks are listed in [Pico/v3.0.4/docs/validation.md](Pico/v3.0.4/docs/validation.md). Firmware release history and compatibility summaries are in [CHANGELOG.md](CHANGELOG.md). Historical releases preserve their own hardware target and instructions.
+Use dummy credentials and a spare SD card for acceptance. Current firmware validation and outstanding hardware checks are listed in [Pico/v3.0.5/docs/validation.md](Pico/v3.0.5/docs/validation.md). Firmware release history and compatibility summaries are in [CHANGELOG.md](CHANGELOG.md). Historical releases preserve their own hardware target and instructions.
 
 ## Repository layout
 
 ```text
-Pico/v3.0.4/   Current firmware, libraries, tests and instructions
+Pico/v3.0.5/   Current firmware, libraries, tests and instructions
 PC/v0.12/      Current desktop companion and setup/recovery guidance
 tools/        Release tooling and line-count generator
 ```
 
 ## Lines of code
 
-Current firmware **v3.0.4** and companion **v0.12**. Counts include every tracked project source file once by path, including comments and blank lines.
+Current firmware **v3.0.5** and companion **v0.12**. Counts include every tracked project source file once by path, including comments and blank lines.
 
 | Part | Files | Lines |
 |---|---:|---:|
-| Pico firmware | 25 | 2,875 |
+| Pico firmware | 25 | 2,884 |
 | Desktop companion | 15 | 2,358 |
 | Setup and update scripts | 6 | 441 |
 | Tests | 27 | 5,173 |
 | Release tooling and CI | 3 | 377 |
-| **Total project code** | **76** | **11,224** |
+| **Total project code** | **76** | **11,233** |
 
-**Application code subtotal:** 5,233 lines across firmware and desktop companion.
+**Application code subtotal:** 5,242 lines across firmware and desktop companion.
 
 Counts use Python, JavaScript, shell and workflow YAML files from the current checkout. Documentation, JSON manifests, bundled third-party libraries/binary .mpy files, environments, caches and previous release versions are excluded. Setup scripts include each shipped copy of the trusted firmware updater.
 

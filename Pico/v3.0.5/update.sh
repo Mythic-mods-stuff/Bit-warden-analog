@@ -66,7 +66,7 @@ def verify_target(target, firmware):
 def firmware_files(firmware):
     # Deliberately exclude settings.toml, README, SD files, counters, reset
     # markers, and the maintenance preference. Never mirror/delete a drive.
-    paths = [firmware / 'boot.py', firmware / 'code.py']
+    paths = [firmware / 'boot.py', firmware / 'code.py', firmware / 'sd' / '.keep']
     for folder in ('vault_app', 'lib'):
         root = firmware / folder
         if not root.is_dir() or root.is_symlink():

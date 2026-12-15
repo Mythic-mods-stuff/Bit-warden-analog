@@ -1,8 +1,16 @@
 {
   "schema": 2,
-  "current": "v3.0.4-v0.12",
+  "current": "v3.0.5-v0.12",
   "repository": "Mythic-mods-stuff/Bit-warden-analog",
   "releases": [
+    {
+      "id": "v3.0.5-v0.12",
+      "tag": "release-v3.0.5-v0.12",
+      "firmware": "3.0.5",
+      "companion": "0.12",
+      "summary": "Fixes fresh Pico 2 WH SD mounting by creating and packaging the missing /sd mount-point directory; the owner confirmed it works on hardware. Companion v0.12 updater now targets v3.0.5.",
+      "validation": "The owner confirms v3.0.5 works perfectly on Pico 2 WH running CircuitPython 10.3.2. The SD card had initialized successfully but the missing /sd mount point prevented mounting; v3.0.5 creates and packages that directory. Automated tests were not run for this patch."
+    },
     {
       "id": "v1",
       "tag": "release-v1",
